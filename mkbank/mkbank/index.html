@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>MK Bank</title>
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MK Bank">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0a0a0b;overflow:hidden}
+  body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+  iframe{display:block;width:100%;height:100%;border:0;background:#0a0a0b}
+  #sp{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse at 50% 40%,#2a1d06 0%,#0a0a0b 62%);transition:opacity .5s;font:italic 19px system-ui,-apple-system,sans-serif;color:#f6e7c4}
+  #sp.out{opacity:0;pointer-events:none}
+  .w{perspective:700px;width:min(46vw,190px);aspect-ratio:1}
+  .c{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:s 2.2s cubic-bezier(.45,.05,.55,.95) infinite}
+  .c i{position:absolute;inset:0;border-radius:50%;background:#000 url(moeda.jpg) center/cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 60px rgba(240,194,75,.45),0 0 0 2px rgba(240,194,75,.35)}
+  .c i+i{transform:rotateY(180deg)}
+  @keyframes s{to{transform:rotateY(360deg)}}
+  #off{display:none;font-style:normal;font-size:15px;color:#ffc9c9;text-align:center;max-width:280px}
+</style>
+</head>
+<body>
+<div id="sp"><div class="w"><div class="c"><i></i><i></i></div></div><span>As contas da nossa casa</span><span id="off">Sem ligação à internet. Ligue os dados ou o Wi-Fi e abra de novo.</span></div>
+<iframe id="app" title="MK Bank" allow="clipboard-write"></iframe>
+<script>
+{
+  // Link da app (Apps Script). Se um dia mudar, é só trocar aqui.
+  const APP = 'https://script.google.com/macros/s/AKfycbyCeLhtsO9Vc4_pyEjsiKMDiDhxlYPP1s0eoUdx9r_KlGEKPvBZVPtkj6kLTeOnMNYT/exec';
+  const f = document.getElementById('app'), sp = document.getElementById('sp');
+  if (!navigator.onLine) document.getElementById('off').style.display = 'block';
+  f.addEventListener('load', () => setTimeout(() => sp.classList.add('out'), 1800));
+  f.src = APP;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

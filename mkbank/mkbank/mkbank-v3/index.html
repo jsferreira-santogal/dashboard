@@ -24,20 +24,114 @@
   .c i+i{transform:rotateY(180deg)}
   @keyframes s{to{transform:rotateY(360deg)}}
   #off{display:none;font-style:normal;font-size:15px;color:#ffc9c9;text-align:center;max-width:280px}
+  #bio{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:30px;border:1px solid #f0c24b;background:#141210;color:#f0c24b;font:600 16px system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.6);white-space:nowrap}
+  #bio.on{display:flex}
+  #of{position:fixed;inset:0;z-index:4;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+  #of.on{display:flex}
+  #of div{width:100%;max-width:460px;box-sizing:border-box;background:#141210;border:1px solid #3a3020;border-radius:22px 22px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom));font:15px system-ui,-apple-system,sans-serif;color:#d9d3c5;text-align:center}
+  #of h3{margin:8px 0 6px;color:#f4efe4;font-size:19px}
+  #of button{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;font:600 16px system-ui,-apple-system,sans-serif;border:1px solid #f0c24b;background:#f0c24b;color:#1a1408}
+  #of button+button{background:none;color:#f0c24b}
+  #to{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;display:none;padding:10px 16px;border-radius:12px;background:#1f1b14;border:1px solid #3a3020;color:#f4efe4;font:14px system-ui,-apple-system,sans-serif}
 </style>
 </head>
 <body>
 <div id="sp"><div class="w"><div class="c"><i></i><i></i></div></div><span>As contas da nossa casa</span><span id="off">Sem ligação à internet. Ligue os dados ou o Wi-Fi e abra de novo.</span></div>
+<button id="bio" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 9.5A4 4 0 0 1 16 11v2a12 12 0 0 1-.8 4.3"/><path d="M5.5 15.5A12 12 0 0 0 6 11a6 6 0 0 1 9.4-4.9"/><path d="M18 9a6 6 0 0 1 .1 2v1.5"/><path d="M3.5 12a8.5 8.5 0 0 1 2-6.5"/><path d="M14 20.5c.5-1 .9-2.1 1.2-3.2"/></svg>Entrar com impressão digital</button>
+<div id="of"><div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 9.5A4 4 0 0 1 16 11v2a12 12 0 0 1-.8 4.3"/><path d="M5.5 15.5A12 12 0 0 0 6 11a6 6 0 0 1 9.4-4.9"/><path d="M18 9a6 6 0 0 1 .1 2v1.5"/><path d="M3.5 12a8.5 8.5 0 0 1 2-6.5"/><path d="M14 20.5c.5-1 .9-2.1 1.2-3.2"/></svg><h3 id="ofT">Ativar impressão digital?</h3><p id="ofP">Da próxima vez entra sem escrever o PIN.</p><button id="ofSim" type="button">Ativar</button><button id="ofNao" type="button">Agora não</button></div></div>
+<div id="to"></div>
 <iframe id="app" title="MK Bank" allow="clipboard-write"></iframe>
 <script>
 {
-  // Link da app (Apps Script). Se um dia mudar, é só trocar aqui.
-  const APP = 'https://script.google.com/macros/s/AKfycbyCeLhtsO9Vc4_pyEjsiKMDiDhxlYPP1s0eoUdx9r_KlGEKPvBZVPtkj6kLTeOnMNYT/exec';
-  const f = document.getElementById('app'), sp = document.getElementById('sp');
-  if (!navigator.onLine) document.getElementById('off').style.display = 'block';
-  f.addEventListener('load', () => setTimeout(() => sp.classList.add('out'), 1800));
+  // Link da app (Apps Script). Se um dia mudar, é só trocar aqui. O ?l=1 diz à app que abriu pela app instalada.
+  const APP = 'https://script.google.com/macros/s/AKfycbyCeLhtsO9Vc4_pyEjsiKMDiDhxlYPP1s0eoUdx9r_KlGEKPvBZVPtkj6kLTeOnMNYT/exec?l=1';
+  const $ = id => document.getElementById(id);
+  const f = $('app'), sp = $('sp'), bio = $('bio'), of = $('of');
+  if (!navigator.onLine) $('off').style.display = 'block';
+
+  /* Uma só moeda: fica a girar até a app mostrar o ecrã do PIN. */
+  let splash = true;
+  const tirarSplash = () => { if (!splash) return; splash = false; sp.classList.add('out'); setTimeout(() => sp.style.display = 'none', 520); };
+  f.addEventListener('load', () => setTimeout(tirarSplash, 12000)); // segurança, se a app não avisar
   f.src = APP;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* Impressão digital (WebAuthn no próprio telemóvel). Guarda neste telemóvel, protegido
+     pela impressão digital / Face ID, o PIN de quem a ativou. Nada sai do telemóvel. */
+  const K = 'mk_bio', KN = 'mk_bio_nao';
+  const ler = () => { try { return JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { return null; } };
+  const gravar = v => { try { v ? localStorage.setItem(K, JSON.stringify(v)) : localStorage.removeItem(K); } catch (e) {} };
+  const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+  const b64 = buf => btoa(String.fromCharCode.apply(null, new Uint8Array(buf)));
+  const deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const pSuporta = (async () => {
+    try { return !!(window.PublicKeyCredential && window.isSecureContext && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); }
+    catch (e) { return false; }
+  })();
+  let fonte = null, origem = null, ecra = '', tentouAuto = false;
+  const estado = async () => ler() ? 'ativa' : (await pSuporta) ? 'disponivel' : 'nao';
+  const enviar = m => { if (fonte) try { fonte.postMessage(Object.assign({ mk: 1 }, m), origem); } catch (e) {} };
+  const info = async () => enviar({ t: 'info', bio: await estado() });
+  const aviso = t => { const e = $('to'); e.textContent = t; e.style.display = 'block'; clearTimeout(aviso.t); aviso.t = setTimeout(() => e.style.display = 'none', 3500); };
+
+  async function entrarBio() {
+    const b = ler(); if (!b) return;
+    try {
+      await navigator.credentials.get({ publicKey: {
+        challenge: rnd(32), timeout: 60000, userVerification: 'required',
+        allowCredentials: [{ type: 'public-key', id: deB64(b.id), transports: ['internal'] }]
+      } });
+      bio.classList.remove('on');
+      enviar({ t: 'pin', pin: b.pin });
+    } catch (e) { /* cancelou ou falhou: fica o botão e o PIN */ }
+  }
+  async function ativarBio(nome, pin) {
+    try {
+      const c = await navigator.credentials.create({ publicKey: {
+        rp: { name: 'MK Bank' },
+        user: { id: rnd(16), name: nome, displayName: 'MK Bank · ' + nome },
+        challenge: rnd(32), timeout: 60000, attestation: 'none',
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }
+      } });
+      gravar({ id: b64(c.rawId), nome, pin });
+      try { localStorage.removeItem(KN); } catch (e) {}
+      aviso('Impressão digital ativa neste telemóvel');
+    } catch (e) { aviso('Não foi possível ativar. Continue com o PIN.'); }
+    info();
+  }
+  let oferta = null;
+  function oferecer(nome, pin, pedido) {
+    oferta = { nome, pin };
+    $('ofT').textContent = pedido ? 'Ativar impressão digital' : 'Entrar com impressão digital?';
+    $('ofP').textContent = nome + ', da próxima vez entra sem escrever o PIN (no iPhone pode ser o Face ID).';
+    of.classList.add('on');
+  }
+  $('ofSim').addEventListener('click', () => { of.classList.remove('on'); if (oferta) ativarBio(oferta.nome, oferta.pin); oferta = null; });
+  $('ofNao').addEventListener('click', () => { of.classList.remove('on'); oferta = null; try { localStorage.setItem(KN, '1'); } catch (e) {} });
+  bio.addEventListener('click', entrarBio);
+
+  window.addEventListener('message', async ev => {
+    let h = ''; try { h = new URL(ev.origin).hostname; } catch (e) { return; }
+    if (!/\.googleusercontent\.com$/.test(h)) return;          // só a app MK Bank
+    const m = ev.data; if (!m || m.mk !== 1) return;
+    fonte = ev.source; origem = ev.origin;
+    if (m.t === 'ola') info();
+    if (m.t === 'ecra') {
+      ecra = m.ecra + ':' + (m.modo || '');
+      tirarSplash();
+      const pinEntrar = m.ecra === 'pin' && m.modo === 'entrar' && !!ler();
+      bio.classList.toggle('on', pinEntrar);
+      if (pinEntrar && !tentouAuto && !document.hidden) { tentouAuto = true; setTimeout(entrarBio, 350); }
+      if (m.ecra === 'app') { tentouAuto = false; of.classList.remove('on'); }
+    }
+    if (m.t === 'oferecer' && (await pSuporta) && !ler()) { let nao = false; try { nao = localStorage.getItem(KN) === '1'; } catch (e) {} if (!nao) oferecer(m.nome, m.pin, false); }
+    if (m.t === 'bioAtivar' && (await pSuporta)) oferecer(m.nome, m.pin, true);
+    if (m.t === 'bioDesligar' || m.t === 'pinErrado') { gravar(null); bio.classList.remove('on'); info(); }
+    if (m.t === 'pinNovo') { const b = ler(); if (b && b.nome === m.nome) { b.pin = m.pin; gravar(b); } }
+  });
+  // Ao voltar à app depois de bloquear, tenta de novo a impressão digital automaticamente.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tentouAuto = false; });
 }
 </script>
 </body>

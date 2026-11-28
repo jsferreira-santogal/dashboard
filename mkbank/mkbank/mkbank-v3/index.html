@@ -23,8 +23,9 @@
   .c i{position:absolute;inset:0;border-radius:50%;background:#000 url(moeda.jpg) center/cover;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 80px rgba(240,194,75,.5),0 0 0 2px rgba(240,194,75,.35)}
   .c i+i{transform:rotateY(180deg)}
   @keyframes s{to{transform:rotateY(360deg)}}
+  #ver{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font:600 12px system-ui,-apple-system,sans-serif;font-style:normal;color:#9d978a;letter-spacing:.3px}
   #off{display:none;font-style:normal;font-size:15px;color:#ffc9c9;text-align:center;max-width:280px}
-  #bio{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:30px;border:1px solid #f0c24b;background:#141210;color:#f0c24b;font:600 16px system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.6);white-space:nowrap}
+  #bio{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:none;align-items:center;gap:10px;padding:14px 22px;border-radius:30px;border:1px solid #f0c24b;background:#141210;color:#f0c24b;font:600 16px system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.6);white-space:nowrap}
   #bio.on{display:flex}
   #of{position:fixed;inset:0;z-index:4;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
   #of.on{display:flex}
@@ -36,7 +37,7 @@
 </style>
 </head>
 <body>
-<div id="sp"><div class="w"><div class="c"><i></i><i></i></div></div><span>As contas da nossa casa</span><span id="off">Sem ligação à internet. Ligue os dados ou o Wi-Fi e abra de novo.</span></div>
+<div id="sp"><div class="w"><div class="c"><i></i><i></i></div></div><span>As contas da nossa casa</span><span id="ver"></span><span id="off">Sem ligação à internet. Ligue os dados ou o Wi-Fi e abra de novo.</span></div>
 <button id="bio" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 9.5A4 4 0 0 1 16 11v2a12 12 0 0 1-.8 4.3"/><path d="M5.5 15.5A12 12 0 0 0 6 11a6 6 0 0 1 9.4-4.9"/><path d="M18 9a6 6 0 0 1 .1 2v1.5"/><path d="M3.5 12a8.5 8.5 0 0 1 2-6.5"/><path d="M14 20.5c.5-1 .9-2.1 1.2-3.2"/></svg>Entrar com impressão digital</button>
 <div id="of"><div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.7"/><path d="M8.5 9.5A4 4 0 0 1 16 11v2a12 12 0 0 1-.8 4.3"/><path d="M5.5 15.5A12 12 0 0 0 6 11a6 6 0 0 1 9.4-4.9"/><path d="M18 9a6 6 0 0 1 .1 2v1.5"/><path d="M3.5 12a8.5 8.5 0 0 1 2-6.5"/><path d="M14 20.5c.5-1 .9-2.1 1.2-3.2"/></svg><h3 id="ofT">Ativar impressão digital?</h3><p id="ofP">Da próxima vez entra sem escrever o PIN.</p><button id="ofSim" type="button">Ativar</button><button id="ofNao" type="button">Agora não</button></div></div>
 <div id="to"></div>
@@ -48,6 +49,9 @@
   const $ = id => document.getElementById(id);
   const f = $('app'), sp = $('sp'), bio = $('bio'), of = $('of');
   if (!navigator.onLine) $('off').style.display = 'block';
+  // número da versão da app (a app diz-lho a cada abertura; fica guardado para a próxima)
+  const mostrarVersao = v => { if (v) $('ver').textContent = 'MK Bank v' + v; };
+  try { mostrarVersao(localStorage.getItem('mk_versao')); } catch (e) {}
 
   /* Uma só moeda: fica a girar até a app mostrar o ecrã do PIN. */
   let splash = true;
@@ -116,7 +120,7 @@
     if (!/\.googleusercontent\.com$/.test(h)) return;          // só a app MK Bank
     const m = ev.data; if (!m || m.mk !== 1) return;
     fonte = ev.source; origem = ev.origin;
-    if (m.t === 'ola') info();
+    if (m.t === 'ola') { info(); if (m.versao) { mostrarVersao(m.versao); try { localStorage.setItem('mk_versao', String(m.versao)); } catch (e) {} } }
     if (m.t === 'ecra') {
       ecra = m.ecra + ':' + (m.modo || '');
       tirarSplash();

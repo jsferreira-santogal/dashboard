@@ -1320,13 +1320,13 @@
   <div class="pnl-branch-grid" id="pnl-branch-grid"></div>
 
   <div class="subhead">Repartição de Margem de Viaturas — por balcão, mês a mês (2026)</div>
-  <p class="subtitle" style="margin-top:-8px; margin-bottom:14px;">Margem da venda de viaturas de frota, repartida por balcão. Mapa atualizado até Setembro 2026 (Outubro ainda por enviar).</p>
+  <p class="subtitle" style="margin-top:-8px; margin-bottom:14px;">Margem da venda de viaturas de frota, repartida por balcão. Mapa atualizado até Outubro 2026.</p>
   <div class="pnl-table-wrap">
     <table class="pnl-table" id="margem-table"></table>
   </div>
 
   <div class="subhead">Resultado sem Repartição de Margem — o peso da margem de viaturas no resultado</div>
-  <p class="subtitle" style="margin-top:-8px; margin-bottom:14px;">Resultado da Demonstração de Resultados 2026, balcão a balcão, retirando o valor da Repartição de Margem de cada mês — para perceber quanto do resultado financeiro vem da venda de viaturas de frota. A margem de Outubro ainda não está disponível, por isso o acumulado sem margem refere-se a Jan–Set.</p>
+  <p class="subtitle" style="margin-top:-8px; margin-bottom:14px;">Resultado da Demonstração de Resultados 2026, balcão a balcão, retirando o valor da Repartição de Margem de cada mês — para perceber quanto do resultado financeiro vem da venda de viaturas de frota. Acumulado Jan–Out 2026.</p>
   <div class="pnl-table-wrap">
     <table class="pnl-table" id="margem-diff-table"></table>
   </div>
@@ -1631,10 +1631,10 @@ const REP = {
     LISBOA:{n:24, apurado:14605.85, recebido:14605.85}
   },
   totals2026:{
-    CACEM:{n:37, nSeguro:29, nSemSeguro:8, apurado:24642.27, recebido:19875.98},
+    CACEM:{n:40, nSeguro:32, nSemSeguro:8, apurado:26004.00, recebido:19875.98},
     CASCAIS:{n:12, nSeguro:5, nSemSeguro:7, apurado:6183.50, recebido:6183.50},
-    LOURES:{n:48, nSeguro:44, nSemSeguro:4, apurado:30898.56, recebido:25210.14},
-    LISBOA:{n:30, nSeguro:23, nSemSeguro:7, apurado:18821.54, recebido:15869.27}
+    LOURES:{n:50, nSeguro:45, nSemSeguro:5, apurado:31453.60, recebido:25345.25},
+    LISBOA:{n:31, nSeguro:24, nSemSeguro:7, apurado:19893.00, recebido:15869.27}
   },
   ratio2025:{
     CACEM:{n:22, rec:11628.00, contratos:495},
@@ -1665,11 +1665,11 @@ const RECOND = {
 
 const MARGEM = {
   branches:['CACEM','CASCAIS','LOURES','LISBOA'],
-  m2026: { // Repartição de Margem de Viaturas (Frota) — Jan a Set 2026 (mapa atualizado a Setembro)
-    CACEM:   {vals:[-1707.04, 13872.48, -351.20, 432.05, 2628.24, 948.14, 648.16, 195.17, 1044.68]},
-    CASCAIS: {vals:[-621.91, 14666.62, 6775.65, 2594.00, -3285.65, -1053.38, 2322.05, 2197.62, 6121.13]},
-    LOURES:  {vals:[-3476.24, 17664.13, -1030.80, 80.24, 328.88, 3011.79, 477.57, 870.51, -2098.59]},
-    LISBOA:  {vals:[589.52, 16646.36, 1013.24, 1356.16, 646.88, -993.12, -438.42, -313.96, 318.08]}
+  m2026: { // Repartição de Margem de Viaturas (Frota) — Jan a Out 2026 (mapa atualizado a Outubro)
+    CACEM:   {vals:[-1707.04, 13872.48, -351.20, 432.05, 2628.24, 948.14, 648.16, 195.17, 1044.68, 7833.19]},
+    CASCAIS: {vals:[-621.91, 14666.62, 6775.65, 2594.00, -3285.65, -1053.38, 2322.05, 2197.62, 6121.13, 10973.84]},
+    LOURES:  {vals:[-3476.24, 17664.13, -1030.80, 80.24, 328.88, 3011.79, 477.57, 870.51, -2098.59, 4645.20]},
+    LISBOA:  {vals:[589.52, 16646.36, 1013.24, 1356.16, 646.88, -993.12, -438.42, -313.96, 318.08, 7813.74]}
   }
 };
 function fmtEUR(v){ return v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'; }
@@ -1756,7 +1756,7 @@ function pjCalc(){
   const fatYTD=sumTotal(2026,act,'fat'), fatYTD25=sumTotal(2025,act,'fat');
   const fat25Y=sumTotal(2025,PJ_M12,'fat'), q4_25=sumTotal(2025,q4,'fat');
   const resYTD=PNL.totals2026.vals.slice(0,9).reduce((a,b)=>a+b,0), res25Y=PNL.totals2025.acumAno; // Jan–Set (a Projeção parte do fecho de Setembro)
-  const margemYTD=MARGEM.branches.reduce((s,b)=>s+MARGEM.m2026[b].vals.reduce((a,v)=>a+v,0),0);
+  const margemYTD=MARGEM.branches.reduce((s,b)=>s+MARGEM.m2026[b].vals.slice(0,9).reduce((a,v)=>a+v,0),0); // Jan–Set (alinhado com resYTD)
   const resSemYTD=resYTD-margemYTD, shareSem=resSemYTD/resYTD;
   const rYTD=resYTD/fatYTD;
   const resQ3=PNL.totals2026.vals.slice(6,9).reduce((a,b)=>a+b,0);
@@ -2581,7 +2581,7 @@ function emailBranchCardPNL(b){
       `<tr><td style="padding:3px 0;">2026 (Jan–Out)</td><td style="padding:3px 0;text-align:right;font-weight:800;color:#170B3B;font-size:14px;">${fmtEUR0(d26.acum)}</td></tr>`+
       `<tr><td style="padding:3px 0;">ORC 2026</td><td style="padding:3px 0;text-align:right;">${fmtEUR0(d26.orc)}</td></tr>`+
       `<tr><td style="padding:3px 0;">Desvio vs ORC</td><td style="padding:3px 0;text-align:right;font-weight:700;color:${d26.desvio>=0?'#1FA866':'#E63950'};">${d26.desvio>=0?'+':''}${fmtEUR0(d26.desvio)}</td></tr>`+
-      `<tr><td style="padding:3px 0;border-top:1px solid #e3e1ec;">Resultado s/ Margem Viaturas (Jan–Set)</td><td style="padding:3px 0;border-top:1px solid #e3e1ec;text-align:right;font-weight:700;color:#170B3B;">${fmtEUR0(semMargemAcum)}</td></tr>`+
+      `<tr><td style="padding:3px 0;border-top:1px solid #e3e1ec;">Resultado s/ Margem Viaturas (Jan–Out)</td><td style="padding:3px 0;border-top:1px solid #e3e1ec;text-align:right;font-weight:700;color:#170B3B;">${fmtEUR0(semMargemAcum)}</td></tr>`+
     `</table>`+
     `<div style="margin-top:10px;text-align:center;background:${up?'#E8F8EF':'#FBE9EC'};color:${vColor};font-weight:800;font-size:12.5px;padding:7px;border-radius:7px;">Variação Acum. 2026 vs 2025: ${variacao>=0?'▲':'▼'} ${Math.abs(variacao)>=1000?'&gt;1000':Math.abs(variacao).toFixed(1)}%</div>`+
   `</div>`;
@@ -2628,11 +2628,11 @@ function buildPNLEmailHTML(){
   rows+=emailRow('Diferença 2026 vs 2025', (diff>=0?'+':'')+fmtEUR0(diff), diff>=0?'#1FA866':'#E63950');
   rows+=emailRow('ORC Acumulado 2026', fmtEUR0(t26.orc));
   rows+=emailRow('Desvio vs ORC 2026', (t26.desvio>=0?'+':'')+fmtEUR0(t26.desvio), t26.desvio>=0?'#1FA866':'#E63950');
-  rows+=emailRow('Resultado s/ Margem Viaturas (Jan–Set, Acum. Rede)', fmtEUR0(semMargemTotal));
+  rows+=emailRow('Resultado s/ Margem Viaturas (Jan–Out, Acum. Rede)', fmtEUR0(semMargemTotal));
   rows+=emailSubhead('Por balcão — Acumulado 2025 vs 2026');
   PNL.branches.forEach(b=>{ rows+=emailBranchCardPNL(b); });
   return emailWrap('Demonstração de Resultados — Jan a Out 2026', 'Resultado líquido por balcão · Free2Move Rent Santogal', rows,
-    'Comparação com 2025 no mesmo período (Jan–Out). "Resultado s/ Margem Viaturas" retira a Repartição de Margem de cada mês e, por a margem de Outubro ainda não estar disponível, refere-se a Jan–Set.');
+    'Comparação com 2025 no mesmo período (Jan–Out). "Resultado s/ Margem Viaturas" retira a Repartição de Margem de cada mês (Jan–Out).');
 }
 function buildPNLEmailText(){
   const t26=PNL.totals2026, t25=PNL.totals2025;
@@ -2646,7 +2646,7 @@ function buildPNLEmailText(){
   L.push('Diferença 2026 vs 2025: '+(diff>=0?'+':'')+fmtEUR0(diff));
   L.push('ORC Acumulado 2026: '+fmtEUR0(t26.orc));
   L.push('Desvio vs ORC 2026: '+(t26.desvio>=0?'+':'')+fmtEUR0(t26.desvio));
-  L.push('Resultado s/ Margem Viaturas (Jan–Set, Acum. Rede): '+fmtEUR0(emailSemMargemTotalAcum()));
+  L.push('Resultado s/ Margem Viaturas (Jan–Out, Acum. Rede): '+fmtEUR0(emailSemMargemTotalAcum()));
   L.push('');
   L.push('Por balcão — Acumulado 2025 vs 2026:');
   PNL.branches.forEach(b=>{
@@ -2658,7 +2658,7 @@ function buildPNLEmailText(){
     L.push('- '+DATA.names[b]+': 2025 '+fmtEUR0(d25.acumPeriodo)+' → 2026 '+fmtEUR0(d26.acum)+' | ORC '+fmtEUR0(d26.orc)+' | desvio '+(d26.desvio>=0?'+':'')+fmtEUR0(d26.desvio)+' | variação '+(Math.abs(variacao)>=1000?'>1000':(variacao>=0?'+':'')+variacao.toFixed(1))+'% | resultado s/ margem '+fmtEUR0(semMargemAcum));
   });
   L.push('');
-  L.push('Nota: comparação com 2025 no mesmo período (Jan–Out). Resultado s/ margem refere-se a Jan–Set (margem de Outubro ainda não disponível).');
+  L.push('Nota: comparação com 2025 no mesmo período (Jan–Out). Resultado s/ margem: Jan–Out.');
   return L.join('\n');
 }
 function emailBranchCardRep(b){
@@ -2827,7 +2827,7 @@ function renderPNL(){
 }
 
 function renderMargem(){
-  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set'];
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'];
   const monthsPNL=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out'];
 
   // Tabela: Repartição de Margem de Viaturas

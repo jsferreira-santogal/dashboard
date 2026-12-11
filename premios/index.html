@@ -241,6 +241,8 @@
   .month-btn-q1.active{background:var(--glow-cyan); color:#0A0726; border-color:transparent;}
   .month-btn-q3{font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-muted); padding:9px 20px; border-radius:20px; cursor:pointer; transition:all .2s ease;}
   .month-btn-q3.active{background:var(--glow-cyan); color:#0A0726; border-color:transparent;}
+  .month-btn-q4{font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-muted); padding:9px 20px; border-radius:20px; cursor:pointer; transition:all .2s ease;}
+  .month-btn-q4.active{background:var(--glow-cyan); color:#0A0726; border-color:transparent;}
 
   .grid4{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
   .b-card{background:var(--card-bg); border:1px solid var(--card-border); border-radius:20px; padding:22px 22px 20px; border-top:4px solid var(--branch-color, var(--glow-cyan)); transition:transform .25s ease;}
@@ -676,7 +678,7 @@
     <div class="sep"></div>
     <div class="santogal-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAACfCAYAAACsuk1hAAAgAElEQVR4Ae2dsdIdN3KF+QbSG0hvIL0BWeXcZGwHVLQpWc69UupNpMSx6HTLLjLYwHIiBUq8CTdwYm+gxFUuO1jtWrJX67Xruj5KTTWbAKYxA8yd4T2o+v+ZOwAajdONPgMM7tw7FyUhIASEgBAQAgdE4M4BdZJKQkAICAEhIAQuIig5gRAQAkJACBwSARHUIc0ipYSAEBACQkAEJR8QAkJACAiBQyIggjqkWaSUEBACQkAIiKDkA0JACAgBIXBIBERQhzSLlBICQkAICAERlHxACAgBISAEDomACOqQZpFSQkAICAEhIIKSDwgBISAEhMAhERBBHdIsUkoICAEhIAREUPIBISAEhIAQOCQCIqhDmkVKCQEhIASEgAhKPiAEhIAQEAKHREAEdUizSCkhIASEgBAQQckHhIAQEAJC4JAIiKAOaRYpJQSEgBAQAiIo+YAQEAJCQAgcEgER1CHNIqWEgBAQAkJABCUfEAJCQAgIgUMiIII6pFmklBAQAkJACIig5ANCQAgIASFwSAREUIc0i5QSAkJACAgBEZR8QAgIASEgBA6JgAjqkGaRUkJACAgBISCCkg8IASEgBITAIREQQR3SLFJKCAgBISAERFDyASEgBISAEDgkAiKoQ5pFSgkBISAEhIAISj4gBISAEBACh0RABHVIs0gpISAEhIAQEEHJB4SAEBACQuCQCIigDmkWKSUEhIAQEAIiKPmAEBACQkAIHBIBEdQhzSKlhIAQEAJCQAQlHxACQkAICIFDInA6gvq3b//38tlX313+5p/++/LTL7+5/MXn/3n581/89vInP//NK39cI48ylP3yX/9w+eYP/3dII0gpISAEhIAQeB2BUxAU5PKzX35bJKJITEuff/IPv7v89fP/uvzq3//ndTR0RQgIASEgBA6DwGEJipkSRHL/6devzIyWCKgnn1kWsyvNrA7jj1JECAgBIfASgcMRFMTEbKmHaLaWhQRpk7aVhIAQEAJC4BgIHIagmMUwY9pKNlvrM6NSEgJCQAgIgesjcAiC4hnTzKW8XtJi6U/PqK7vnNJACAiB20bgqgTFrGnv5bwestJs6rYHh3ovBITAdRG4GkH9+us/XthR10MY1yjLVnVtoriuk6p1ISAEbhOBqxAU5HSkJb0l4oNIRVK3OUDUayEgBK6HwO4ENYKc/uwXv7381T9+e/nbf/79i2dFkTz4zDMk/ijzl19+c/nTjdvVIVR0VxICQkAICIF9ENiVoLaQE6TELr8tW8FpHxlryQqSimS4j5nUihAQAkLg9hDYjaDWkhPE9PdffTfUMpAMGyCQvbS8F/O13DfUFBImBISAEKgisAtBQQi9GyKY5czeRYdea757xcYJJSEgBISAEJiLwC4E1buV/Cef/W7TUl4vZDyr6p1NzSbP3j6ovBAQAkLgTUNgOkHxJdy4TNb6zOaH2YnnWPGN6L0zPPpwpC/zPn/+/PLFF18M+UPWzFTS86uvvqo2SV6pjr/Wql8VvJBRwnShSirb673H+Qh7fv3116/ZYITcFGDJQiV7ofeRUsneLd8t9SnKiPUzdY6GS81GUwmKJbSe7eQst81K9typ9NMcLcJs5UFq10w45uPHjy/vvvvu5c6dO8P+7t69O7Rbz549u3zwwQeXt99+u6kj+Q8ePLg8efLk4gfQhx9+2KxH3ymzNaFnBs+antn2R9oqI2uNPfGtTz755IU9ltrA/8CNwLlnIhDT7vvvv7/oH/gV/YnBfKa++DC+vMX3sd0S/tH3M3U+//zzmV0fJnsqQfU835lFTrNfPss29r0Tjs/AXHLctflrAlrEAB0/+uijRVJq6cjAJqDMJKiRekYMap9bfZ6R12NPAte9e/dW+xbkDRHMTAT9LTdl9G9mgMZn8d0ttjTfz5CNCGqFt0EMrdmHz5u1rMfuP9/OjPO9t54TUDN3jFsGR09AK7nGVmKKumeCURykJb3iNQLp0qwu6tL6TFDBPkupJWNGXsaeI4Kq1x2bQSQj09OnTzcRk9ePc2ZVI2dUI252oo4Z/4y+nyG1mQQ90ubTZlCQToYQ2BAxI/VuzMjoWiuz14YJBlPGYaOT937OBLSSzfYgz1pf4iAt6WfX0HPLLKGmA9exD0tPrdSqPyNvyZ4E/ll+lSXtFl7kbZ2R1HCl359++ulS84v52Hz2jWOtD9H3RVAL5srOnthKTtmRac2W9hrxZK/vNYvaawAsBbSSvRigs4JcbWD663GQlnTkGnpmZmRedu/5UtDrlbe1fMuezCK3yl+qj99mZpYlm+1108Osf22aSfBL2JIffV8EtWDJ7LOnGTOPn375TWrmliWfbLnRXyaOEOOEGWcdUaYV0KJefCboj2h3i4w4SGt67kmitTvzLf1cU7dmz0ePHu1mN3DvJam9yMkwZZbWmyAnq3+tY/R9EdSCFTM79/je0ei057JeJK6ZO/oYqHsG1lpAK9lrr2XHpcEfB2nUFQxnz5xKOpbW+kvlZl4r2RPynNlmSXbvTGrWMmxJN7tWu6mI/sTna68amM7R90VQJWv9cC37vafRM45su5FYRn4evVxpMO8dTEoBzXTxx73vcG1Alo5xkHo9Od9reTTqxo0FgcynWGb252jPa854s7OUWc+cMliXbiq8/Ti/1g1PSf/o+yKoaC33ObM5Ysbsqff7TejAK4tYZoTc+NIt5+jPxo01xDVry/n9+/dTd7vvvffehWUbHHbLX/YukjZKA2bpGnoyiKjPMTOglmQiq5Y+/vjjTXqCKTZYqyczAZ+ytlnqM/kZWdGea2eS9B8cwIPzd955ZxWuLIu1EgSR6Xssgz7o5e311ltvdcsCHwiolR4+fNgtF32j7/M59qP3c/T9jJ9mSLjV/73yhu/iyxDF6O88QSw9hJJ59gVp9b71fNY7+jJ3/9FJZztQ79IegQIda9t6CQgE0rVBr9Z/5PYsj87Sc01AyASqXjv3kjXBrkUozMYghIyuVgYCaKWMv5ssjpBFnKV6+eifCdpeZs2fkNs7A8Wn8e0a6TEmsMsaMkXnqGumr2v80WO61/lQgsru3hu5FNbztgpmTT2vJ0I2vyXVQ34zDOcHTu28Fvhn6IPMnjtIytYGZ0m/3oBXGqQml8FbwyxeZ2D36Nkjeykom77+GPUrffbll857yZqgmU34X89sIM7qrB2ul/pZukZ7LWIymXZEdpYEWps6ep6N9fg+9ukZV4aJCMosvHDMfDF29PJepk0IhtkQhLMm9ZBUDwFmdTFHbB33JCgGUksXn8eAW5N6AhXtxUFqbWZnT3vo2ZqJmL7+6HGsnfvyS+dZTAniPYHf2sUvssvRNcLOzp4gJ9rrTfQrS1Ilgu6ZPYH3mtR7gxZ9XzOoCuqZpbbRb43IPPOCoLYQB8SWXe4bvfkDqDMDqjSYKmbafDkb6NYGfVOwZ6DGQYoMCKEW2P11BvSWBPZeXu28F4+aHH+9R+8seawNrOgCaWRnUpEEucnyfauds2S2hpwMq6xfQJYxzbJ1bAdfqfU/Xo++L4KKaP7wOTPTGL2RILOlfcQzr+wuwczzrQp81csZh8Np+bJhfNNx6/PaQZ4JdJDqWvkeiOwzqThIkZEd5CNmn5mgzGyuJ8VAVPqclYctSvXjNWy7NWU3OcSbqmzwH/H8ZK1vZGZ4WwkU/LFX5sYU+0Xfz8SLERhu9ZNM/aHPoNgksPS8ZstMJnYIWUvtkb92aS+2l9ndB0mPTjhgDCQjPzPoet70nGk7Dpq1mGRna6X2Mst7vbOaWj+yd+Vx1lCTx/UMzq36Pi+r3wiypt1MkKSMT2vq+Po959nZmp9NrqnTo1Msmx330fczON4kQWV28I0iC4yZIaiRz7wyb8iYsZMvOzAyAa1VhoDOLKw188nqQrkRKXvnHwcpbbf6ankjB2rmjrenPdOxdcxinAl2zAJHpcyNRZxRZmYncda1Rd/MrNf7FbZr2cLyWuOnR9/sWPM6Il8EVUE5M5upVF11OfPMa+SMJrMhYwZBZZ3OBsjWI4GidqefGaQscYxMmQEXB2n2Yfa19Wy1n7Fjq77PyxBUxNDX7z3P3lh4uZn+1vzSy8meZzDxM+yM7+OrI1MvidJ2Zrz03CiN7E+vrKFLfEckqJHPhDIztlkExd1U5g49M8gzZbi7LQWDawzSzDOvGFwzeo4m0kzAi3q2BmzGTq36Pi8TtHp087Jr5xn9/Uw7U77W1prrmVmeJ5yMfX35NTrFOmvslqkjgvr5b4rPh0Z+ByqzKYPNDaPSNQmKPmSfI2QGeqYMM6m4XNE7qEdgn9nNF4NrhqBGB5NMAIt6tvDJ2KhV3+dlgpZ/3uLrrj3P6O8DZab8Wl1K9Xp9JGNfP+Mqtdl7LWO36FOZOh73Xp32LL/7DGokYWR28EEqo9K1CYp+ZAgiM9CzZeKA6x3UI7DPDLg4SK+hZyaART1b+GRs1Krv87Djkrwe3bzs2vlSe+T7lCkfb5h8/d7zjL3wPUuZsefLW70txzW+n6kz8lnelv4t1X3VQ5ZKL+SzIWFpmW/Uklv2rRW//vqPC1rns49AUGjLTCq7/Toz6JfK+GWYTOCPgSePcLkkX+pc0jEG14yeo4NJJuBFPcs9/v7qUp97cM7oFm9GWrot5a15BphZwsb3R6UMaXsfyfhU7QvIa3XO7ESNPpVZcaDMGdJQgspsMx/1sxSZDQuQ5cjEd7iWCHjkpoyW7txJ4piZQZ0JdK0y0ZlbZS1vVCDJBro4SDPBxAefFtbZvAwJRD1bsg3L1rFV3+dldIu76nz93vNMkIy7BjN3/tEXe/Xy5TM3Pt5HMj6FrUrPbn272fPskn70qYytRxNptk+95YYSVOaZEAF+65d12aqeWd4b/XPymW3mo2aIPYZk4OCUDF4GVPYvS27RmTOzt/gG757++LKZu1yCQhykmWDig49vc+15JjBEPVtttYjJ8lr1fV6W6Ec8h+LmKXPnH2dsGVsjd8QyX2a5Doyjj2TGTOyXt0PPefadf9GnssTGGDl6GkpQmW3fEBTksmXpLfuruVuJMBqP2d/SDGrkM7bY/ujPDPRMUGCg+pS5O6bO1gGQDaq0FQepCMpb7PvzzI0FNyNbCSBD1NgszrKzgTXa+vWetq/Qv8zsCR0jQWXHy9ZZVMZ/0a/k+/Q+Q6TxxrON2nVyX408G3XIvg6IIE+wX/Ol3cwym5HIyB2D6GpyW8ctxLsR/lXVGazm6K2jJ5sscXC3u3ag9gSR0iDNDPAYfFYB6CplAnNPcG3Zw/Jc84un2RuLBw8eLMqqFciSDPqXiDATWKm7ZabX82OI0Uey/dtC9DzzzcxAzQdKPpX5agb1sz8gWbP37OtDCSobxC3AM5PKzjggm+zMCfmjv4+UeebFC2XPmDKDwRMUfczcjTMAGKi9JMUAzbxVwAYoxzhIRVCve2IGE8OUwFUikNel/ngF0sj4Em3U3vmXnaHQTi9J0Z8eckLPSFDIyJIoPuw3GP2IVP2MsZKd3Zmtou8jPbuEiYwjk9RQggKYzPvqjKDsCPH86j/K28Ehpr/7l9+nnjmZPI4jt5fTr8zztb02SNTduz+HAWeO3jpGkukZAASTpVcomeZPnjxJBzmvbxykmWAcg4/psPaIDl6n0nnUs9VWqX681qpfyqPPUUbtMwE23piUZK4J/LXAzfWaPqXrBNeaLK8r/ei96aG9ko9k7Gy64vv4dCYxRrIEb/I51nxqhq0z/RhZZjhBZTYSeCKJ5yz9MfvJ7AiMde3zaKLIbmkf/cxrpKFLsnjTeXbQlupnXsPiBxJ3ho8fP748e/bs5ayK4IIeXO+9c/Sy4yAVQZUsdnkRzD1umXN8hJcJYycjA86xIwTRG1SXNhH0EAD60z56QAToRYI0OUfvrI+XsCgRFPKzKwgm03wfnexmjyOfR/u+WT4zBkw/O3pbg+G103CC4hmMEcU1jiyzjXz2hIGyvzk1ul1zDnOeax1rg3TNAJjVBxGUecvyMfssaoatWB5bCnzkZ5fRZujoZdZ8P/ssysuadR5933tAzyxqi36+zZHnwwkK5TJf2J1FXtlnWlkQs7On0bM2r98WxxlRt/Wt8+xv+IzQoyUjDtIMedaCj8e+5zxz5x/1bMlv9dfyWvVreRBA7+zX2tt6xC6ZxOxia1sj6rd8JPu8bIQeLRktn9rL1hmbrikzhaCy281Hk9SMJbbsUuOMX9I1g7acc3Ze5o73CAM1DlIRlHlP+XiNWUrvpoae55yzxkGLoEB2rxlKq3/R96PFIfvZM9LY5qjPUwiK3XzZn0gfRVIjfjU3gprZuYf+I39zKurA55Zzzs7LBpXsttZZ+sZBKoIqedKr1/YIXGZvlhXXpGvP0JcIaq8ZiuFYOkbfL+E829alNkdcm0JQKJZ9brOVoCDCGbMXnqVl3laB/jPa98YtOeUe15YeZnsdOb/ms404SEVQ0Trlz7MDLHfu2Zucsobfv3ty9gygNp6WCMp0vuYqQvR90yke2eAya2k3tjXq8zSC4tnN7FkUW9pnfDGWGWDmrRGQE32cnWqDZ+Z1BibBqzcRjK4RTOIgFUH1WW7GzQU73bhzH5GQ07tzbsT4yBIUfTyK77fwZkzPWO1otbklbxpBodSsZ1Esqc2atfSQEwQ1elNGyZgjBlqPjN6ZU9SZQQBhbCUq6qNL5u5UBBWt0P8ZEiAg9/hKqSx22zprqmmP3BFERT8zfY1+VdPLruP7GX8t4eavgSE3DZkZT6+O6MoNXKb/XqfWufV/9HEqQaHsqB19zFRYNpxFTOjaS06j31ZRM27LMUbm4bA47qjEkkJ2kPl+EIB49mAzOAagzy+dx0GqGdR6K4IdQbb3BoNg6u22XoN2TfyCdnoDrAV9+y5X5nt30a/amv2Ya77fS6aUh4TN9zN9XKsj2q61dRyDP/Z87Nl0gsr8hlJ8DsWWbWZf/EFIM5bxIoy0kV3Ws6W9Wd97irpFZxjxmcGK8/PHYB+1FBN1t88MWNqBsKxdBiPnLDkwyBiYJYIkb6nPcZCKoAz5bUdwBFsIK9qNz2Y3C6jbWuuvTbv4DXrU9COPfngdM/6Bz/F9p62JsVXzfXA1DEtjkD71+v5afekrunhbL7Vt+WvbXKo3naBQoHepr+cdfUsdzORDgtkNEUamM2dyGZ1VRggIgfUIZH/KYn0LqjkCgV0ICkWz3ycyAuDIO/pYdpuVmAGt0YulRiUhIATOiQCzBLvzbx1rL7Q9Z6/PqfVuBPXi+c5ny7+n5AmKc2Y2fMdp5HIasn72y29XvZJp9I8gntNtpLUQOCcCLAe2SMnnUVbpugjsRlB0E5LasvUcUmHX3JpZFXU+++q7rp/siGQJOa1p+7omVutCQAjw/InfufIE1Drn+ajS9RHYlaDoLpsRRuzsY0MDMyt+ioOf6ij9kUeZns0PkZTss8jp+s4qDYRALwL2xvUWGZXy2EShdH0EdicouswshIBvwf/oR5HT9R1VGgiBLALZHXolYuIaO+eUjoHAVQiKrkNSazYo7E1m2hBxDEeVFkIgi8AWguLrF347erZNlZuDwNUIyrrTuwV9L4LiWZm2kpuVdBQC50FgLUFBTqXvIp2n52+eplcnKCB98SXZAy35MbMbuWvwzXMb9UgIHBeBtQSlXXvHs+khCMpg4fectuzy2zq7YvPGHu/Ws/7qKASEwHgEeglKM6fxNhgl8VAERad4NsWy355ENfPls6MMJTlCQAjkEOghKN4fqGdOOVyvUepwBGUgQFQ8A5q52493/uk5kyGuoxB4MxDIEJS9lPXN6PGb24vDEpSHnOdBLP9t3fXHrAxSQpaeMXmEdS4E3hwEWgRlb1x/c3r7ZvfkFAQVTcAb0pn5sBQI4UBcpT97KzrPlfZ4I3rUU5+FgBDYHwEjKHtjP+/U423i9jMb+2ukFtcicEqCWttZ1RMCQkAICIHzICCCOo+tpKkQEAJC4KYQEEHdlLnVWSEgBITAeRAQQZ3HVtJUCAgBIXBTCIigbsrc6qwQEAJC4DwIiKDOYytpKgSEgBC4KQREUDdlbnVWCAgBIXAeBERQ57GVNBUCQkAI3BQCIqibMrc6KwSEgBA4DwIiqPPYSpoKASEgBG4KARHUTZlbnRUCQkAInAcBEdR5bCVNhYAQEAI3hYAI6qbMrc4KASEgBM6DgAjqPLaSpkJACAiBm0JABHVT5lZnhYAQEALnQUAEdR5bFTX94osvLvann64uQqSLQkAInBQBEdQJDffs2bPLgwcPLnfu3Hnt7/3337988sknJ+zVWJUNmw8//HCsYEk7LALY2uzOjxYqnR8BEdSJbMgM6d69ey8HoQ3G0vHdd9+9PH/+/ES9G6uqYSKCGotrSxq+yd+nn37aKjYtTwQ1DdqrCRZBXQ36voYhm7fffvsVcnrnnXcujx49ujAw+bt79+4r+ZR/+vRpX0NvSOk3iaD4qfKPPvroxd+Rf7bcML/W7EUE9YYMXtcNEZQD46inzJxYurMA8NZbb1WJhwDmiQqSusWZlGFF0Dp7IuBbf64V/JcwxMfQEd+8VhJBXQv5ee2KoOZhO0yyH3jMmjJ30ffv338Z1Fh2ubVkAV0EtY/ljUTxu2slP06OSuTXwuas7YqgTmA5v7SXHXjMuiAzC9S3Nouyfoug9nNwfC5z8zRLIxHULGSvJ1cEdT3sUy3zDMmCbe/d6ccff/yyLs+qsokg8/jx4xcPvNkt+OTJkxdVITl/vfR8CwKtPS9p5dEA8qnLjO+DDz54sRuRoNdK6IaO1EE309UwKxEUMtnpSB3+aNPqtdqq5UV56M5Oy1IC2xo+Pg+s7DPyrD+cU7+0ESHajXJLNzT02+NAX2J/wIprtWR6ejmldtG5pjttkFfyKXSk3ya/po8Iqmah814XQR3cdn7QQTg9icBhgY3nUpkESfgZm9VnV6Cd+yOBwyevbwxSrTyCl5dr5zx7K83+uOafy1l5jgQy+0ybPtFOqX9WD8x6UkteSXcwMd0iPj4Pvf1nq2PHaE/I2fLikbwSwZTwA5sSPpQtyehpl5sk083L8n7qfZzrJR2RgY5g71PLv3w5nZ8HARHUwW21ddBZQIgBrdZtT0TvvffeK8uEXhYPw+2zD7QtfWt5fpaITNr18glGPqBxHoNorGO60aalSIK0QT0ry5H++7asbukY9Uae36CCvKi7Jx2PG/J9HnpDwsiLOiLX29PPsMhjadcv73KNWaZP3haULbXBNS/n4cOHXsSLHaTItr+SHG4WLNEfK+tnSn6mbzcI2MD7IvXos9eHa16O71PE1nTQ8VwIiKAObi8/6PxgzKptAcEHtFpdH0BsOZFA4YOC3bX6YOoDl9c3Bolanr9L9nWQa/pbu+jur3PuCQWMPLnRJokyntT8nTp5XmZmObRHHrItedx8X8n3eaZ3vN6qA6H4fIK9Jx7vP/gD2IKV4eftU7O/9cP7CjJa7XqszZc8JqYLulry9uDcdDQ8zMaQmCWvv9fH8nU8HwIiqIPbzN9d+qCVUdsHkQxBMaiNEHxbPlj4dq2sl90KErW8khza8Us/pg+BqlbedCth5mdPPmBaHY4+mPvrpXMvz3SL5SzwQoyWPMYxiPo8L9Nfj3W8bbB3TGBowdxIhzJG1t52vh3fvl+aM/n+WtSJMtjJ2vVtWD0jFm9PbxfTj6O9yssf/dKitY/O5ht2zfTV8ZwIiKAObjdPMjaosyr74OUHf61+LUD5ge/rWjDwAciXjUGilmdySjMXy6MvpJqOXq8Ssfm2yS8lX6YU7H2dTFlfxtr0+kd8fB51LfnrsY7NPpmZ1JIRpfcfw9Xbzrfj2/f9sDZMJiRUSxCitWNlvD9z7oneMPJlrH7raJh4Pe2atavjOREQQZ3Abv7O3geOlupxkNvgb9XpCVDIsaDhg1wrSNTyTE6pb5ZnbdR09P2ir1bPZPq2/XKRr+dnXksBzsurYVuS5/X3y5bo4fNM73g96mW+Yfj4/ti5kQmYWDJ8fL1a+76vVt9ketKzPDv6GyS7xtGW+cDHSMwv70XfNV1LR7txQa7XM+Lk29f5eRD40WPPo/PNaeoDB4PUP0sogcEAJ3DYgPbBrlTervl2fB0/8K0sR5Pvg5wvG4OELe9Qzwd1k+PbtHYsz9rwS0L+AbyV5wg+Vs+w8nfqds3X4dzv/vP6xXJ89vJqs1P/Ql/DooYxMr3eVp7rvk4kNQvw9LdEvFyz5TJPAoaP4Rrb8bbwNqUcyZNPCSvaNR+MszvzA9o23Xx7yLflwZqNv9fi1f9eT4/fq6X06UwIiKBOYi0fEAguBL8YGAgKfJfEBj3lCEqlwFXqtg+EPmD4ge/rlYKcD7LoaG1DmqZXXBYyOb5Na8fyfCD1WLCDzdqgDphYYKQdy+NoQY9lMY8deX4nnG/L9IhHL49+RdLDDqY7RwuY1LPr6MlnEkdbriMfvCz5GQUB2+qQ7/EuYeFlenIzHXxfe+zvy0ad0M+TfbSr74/p4ftLv1o2ps/mS578vJ8a3sjC1nx3ij+lcyEggjqRvfygtYHNQCUY+IBgeT3kBAw+6Pig4ge+h8va8UGOfNq1PNPPPnP0silvefG6z/NtEACNbKwu/ffBmOs+ICPLz3rIp3zEDbmevKhXS1EehIM8C56mG0cfMKMdYx3fV2vbY4o8ZFjy8gzviAX1fTLdfFu99vftIo9+RDxrPmjLfNTzJGM6YmNfxvplNx+mv78x8H5aw7s227V2dTwWAiKoY9ljURsGWAzONlj9kWUUf6e9KHggQXE37IOL18sHVtPJ8rMERT3aiEHb5IBPJCdrC/ysXDyic7yTt3q1YyQpL9Nj4AMmdoEYfFk7rwX0iKknFuRFsjB5HCkbfcHyvZxeggITW64zef5Yatdw9PVKdqccNwo1G9NOtHGNoLwM2lU6DwIiqPPY6qWmBBsCLc8fjKw4EhC4np0BvBT4wwlBEPQFZA8AAAG/SURBVBn8+cHPuV33dexaadCbjlaGAOqDdEmOb9PyrX6pDcpQBxysHEFqqf/kI8/qUL/UtumwdIzykE1fPW4l4vO6Z3QAU+rQxxIetAnO1q8M5l5Or/0NF9r1eNLuEp70hT7zx3kreZzoG22VbEw567vHG/2ybbX0UN7+CIig9sdcLQoBISAEhEACARFUAiQVEQJCQAgIgf0REEHtj7laFAJCQAgIgQQCIqgESCoiBISAEBAC+yMggtofc7UoBISAEBACCQREUAmQVEQICAEhIAT2R0AEtT/malEICAEhIAQSCIigEiCpiBAQAkJACOyPgAhqf8zVohAQAkJACCQQEEElQFIRISAEhIAQ2B8BEdT+mKtFISAEhIAQSCAggkqApCJCQAgIASGwPwIiqP0xV4tCQAgIASGQQEAElQBJRYSAEBACQmB/BERQ+2OuFoWAEBACQiCBgAgqAZKKCAEhIASEwP4IiKD2x1wtCgEhIASEQAIBEVQCJBURAkJACAiB/REQQe2PuVoUAkJACAiBBAIiqARIKiIEhIAQEAL7IyCC2h9ztSgEhIAQEAIJBERQCZBURAgIASEgBPZH4P8BiKlDapnfadsAAAAASUVORK5CYII=" alt="Santogal"></div>
   </div>
-  <div class="badge-sim">✅ DADOS FECHADOS — Q3 2026</div>
+  <div class="badge-sim">✅ DADOS FECHADOS — ATÉ NOVEMBRO 2026</div>
 </header>
 
 <nav class="tabs" id="tabs">
@@ -1015,7 +1017,7 @@
       </div>
       <div class="apr-item" data-i="5" onclick="aprMark(5)">
         <div class="apr-num">6</div>
-        <div class="apr-title">Visão consolidada e projeção a Dezembro<small>Resultados comerciais e financeiros Jan–Set, Q4 e fecho do ano com margem de segurança</small></div>
+        <div class="apr-title">Visão consolidada e projeção a Dezembro<small>Resultados comerciais e financeiros Jan–Nov, Dezembro e fecho do ano com margem de segurança</small></div>
         <button class="apr-go" onclick="event.stopPropagation(); aprMark(5); document.querySelector('.tab-btn[data-view=projecao]').click(); window.scrollTo(0,0);">Abrir Projeção →</button>
       </div>
       <div class="apr-item" data-i="6" onclick="aprMark(6)">
@@ -1089,7 +1091,7 @@
 
     <div class="prize-card">
       <h3>💰 Corrida ao Prémio Anual 2026</h3>
-      <p class="note">Prémio Maior Faturação 2026 — atribuído em Dezembro, ao balcão com maior faturação acumulada no ano completo. Posição atual com base no acumulado Jan–Set 2026 (fechado):</p>
+      <p class="note">Prémio Maior Faturação 2026 — atribuído em Dezembro, ao balcão com maior faturação acumulada no ano completo. Posição atual com base no acumulado Jan–Nov 2026 (fechado):</p>
       <div class="prize-amount" id="annual-prize-amount-q3">500,00€</div>
       <div class="annual-rank" id="annual-rank-q3"></div>
     </div>
@@ -1179,45 +1181,61 @@
   <div class="grid4" id="month-grid-q3"></div>
 </section>
 
-<!-- RESUMO Q4 (pendente) -->
+<!-- RESUMO Q4 (Outubro e Novembro fechados; Dezembro por fechar) -->
 <section class="view" id="view-resumoq4">
   <div class="hero">
     <div class="eyebrow">Free2Move Rent Santogal · 4 Balcões</div>
     <h1 class="title-xl">Resultados<br>4º Trimestre 2026</h1>
-    <p class="subtitle">Cacém, Cascais, Loures e Lisboa — comparação Outubro–Dezembro 2026 vs período homólogo de 2025.</p>
-    <div class="pending-card">
-      <div class="pending-ico">⏳</div>
-      <div class="pending-title">Dados de Q4 ainda não disponíveis</div>
-      <div class="pending-sub">Este separador é preenchido automaticamente assim que Marco enviar os fechos mensais de Outubro, Novembro e Dezembro.</div>
+    <p class="subtitle">Cacém, Cascais, Loures e Lisboa — Outubro e Novembro fechados, comparados com os mesmos meses de 2025. Dezembro entra aqui assim que fechar.</p>
+    <div class="ddv-badge" style="margin-top:18px;">DDV <span class="sub">· DINÂMICA DE VITÓRIA</span></div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num glow-num" id="hs-q4total">—</div><div class="lbl">Faturação Out–Nov 2026 (fechado)</div><div class="cmp">2025: <b id="hs-q4total25">—</b> &nbsp;<span class="delta" id="hs-q4delta">—</span></div></div>
+      <div class="hero-stat"><div class="num glow-num" id="hs-q4contratos">—</div><div class="lbl">Contratos Out–Nov 2026</div><div class="cmp">2025: <b id="hs-q4contratos25">—</b> &nbsp;<span class="delta" id="hs-q4contratosdelta">—</span></div></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num glow-num" id="hs-q4seguros">—</div><div class="lbl">Seguros vendidos Out–Nov</div><div class="cmp">2025: <b id="hs-q4seguros25">—</b> &nbsp;<span class="delta" id="hs-q4segurosdelta">—</span></div></div>
+      <div class="hero-stat"><div class="num glow-num" id="hs-q4ocup">—</div><div class="lbl">Ocupação média Out–Nov</div><div class="cmp">2025: <b id="hs-q4ocup25">—</b> &nbsp;<span class="delta" id="hs-q4ocupdelta">—</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- VENCEDOR Q4 (pendente) -->
+<!-- VENCEDOR Q4 (classificação provisória) -->
 <section class="view" id="view-vencedorq4">
-  <div class="sec-head">
+  <div class="sec-head" style="text-align:center; margin-bottom:18px;">
     <div class="eyebrow">Reconhecimento do trimestre</div>
-    <h2 class="title-md">Vencedor &amp; Prémio · 4º Trimestre 2026</h2>
+    <h2 style="font-size:15px; font-weight:600; color:var(--text-muted); max-width:600px; margin:0 auto 6px; line-height:1.4;">Quem lidera agora o 4º trimestre — e a corrida ao prémio anual</h2>
+    <p class="subtitle" style="margin:0 auto; font-size:12.5px; max-width:560px; opacity:.75;">Classificação provisória com Outubro e Novembro fechados. O vencedor do trimestre só fica definido quando Dezembro estiver fechado.</p>
   </div>
-  <div class="pending-card">
-    <div class="pending-ico">🏆</div>
-    <div class="pending-title">Ainda por atribuir</div>
-    <div class="pending-sub">O vencedor do trimestre e a atribuição do prémio DDV aparecem aqui assim que Q4 estiver fechado.</div>
+  <div class="winner-grid">
+    <div class="winner-wrap">
+      <div class="crown-pill" style="font-size:15px; padding:11px 24px;">🏆 LIDERA O 4º TRIMESTRE 2026 · PROVISÓRIO</div>
+      <div class="winner-name" id="w-name-q4">—</div>
+      <div class="winner-amount glow-num" id="w-amount-q4">—</div>
+      <div class="winner-tag">Maior faturação em Out–Nov entre os 4 balcões (dados fechados; Dezembro ainda por fechar). Reconhecimento simbólico, sem valor monetário associado.</div>
+      <div class="ranking" id="ranking-q4" style="margin-bottom:26px;"></div>
+    </div>
+    <div class="prize-card">
+      <h3>💰 Corrida ao Prémio Anual 2026</h3>
+      <p class="note">Prémio Maior Faturação 2026 — atribuído em Dezembro, ao balcão com maior faturação acumulada no ano completo. Posição atual com base no acumulado Jan–Nov 2026 (fechado):</p>
+      <div class="prize-amount">500,00€</div>
+      <div class="annual-rank" id="annual-rank-q4"></div>
+    </div>
   </div>
 </section>
 
-<!-- Q4 DETALHE (pendente) -->
+<!-- Q4 DETALHE (Outubro e Novembro) -->
 <section class="view" id="view-q4detalhe">
   <div class="sec-head">
     <div class="eyebrow">Lupa sobre o trimestre</div>
     <h2 class="title-md">2026 vs 2025, mês a mês — todos os KPIs</h2>
-    <p class="subtitle">Outubro, Novembro e Dezembro 2026 — comparação mês a mês por balcão.</p>
+    <p class="subtitle">Outubro e Novembro 2026 fechados, comparados com os mesmos meses de 2025, balcão a balcão. Dezembro entra assim que fechar.</p>
   </div>
-  <div class="pending-card">
-    <div class="pending-ico">📊</div>
-    <div class="pending-title">Detalhe mensal ainda por preencher</div>
-    <div class="pending-sub">Assim que os fechos mensais de Q4 chegarem, esta vista passa a mostrar Faturação, Ocupação, Contratos, Seguros e Resultado por balcão, mês a mês.</div>
+  <div class="month-toggle" id="month-toggle-q4">
+    <button class="month-btn-q4 active" data-month="OUTUBRO">Outubro</button>
+    <button class="month-btn-q4" data-month="NOVEMBRO">Novembro</button>
+    <button class="month-btn-q4" data-month="Q4TOTAL">Acumulado Q4 (Out–Nov)</button>
   </div>
+  <div class="grid4" id="month-grid-q4"></div>
 </section>
 
 <!-- SEMESTRE -->
@@ -1257,29 +1275,29 @@
 <section class="view" id="view-acumtotal">
   <div class="sec-head">
     <div class="eyebrow">Acumulado do ano</div>
-    <h2 class="title-md">Total Acumulado 2026 — Janeiro a Setembro</h2>
-    <p class="subtitle">Soma de todos os meses já fechados em 2026 (Q1 completo + Q2 completo + Q3 completo). Outubro entra aqui assim que fechar.</p>
+    <h2 class="title-md">Total Acumulado 2026 — Janeiro a Novembro</h2>
+    <p class="subtitle">Soma de todos os meses já fechados em 2026 (Q1, Q2 e Q3 completos + Outubro e Novembro). Dezembro entra aqui assim que fechar.</p>
   </div>
 
   <div class="hero-stats">
-    <div class="hero-stat"><div class="num glow-num" id="at-total">—</div><div class="lbl">Faturação Acumulada Jan–Set 2026</div><div class="cmp">2025: <b id="at-total25">—</b> &nbsp;<span class="delta" id="at-delta">—</span></div></div>
+    <div class="hero-stat"><div class="num glow-num" id="at-total">—</div><div class="lbl">Faturação Acumulada Jan–Nov 2026</div><div class="cmp">2025: <b id="at-total25">—</b> &nbsp;<span class="delta" id="at-delta">—</span></div></div>
     <div class="hero-stat"><div class="num glow-num" id="at-contratos">—</div><div class="lbl">Contratos Acumulados</div><div class="cmp">2025: <b id="at-contratos25">—</b> &nbsp;<span class="delta" id="at-contratosdelta">—</span></div></div>
   </div>
   <div class="hero-stats">
     <div class="hero-stat"><div class="num glow-num" id="at-seguros">—</div><div class="lbl">Seguros Vendidos Acumulados</div><div class="cmp">2025: <b id="at-seguros25">—</b> &nbsp;<span class="delta" id="at-segurosdelta">—</span></div></div>
-    <div class="hero-stat"><div class="num glow-num" id="at-ocup">—</div><div class="lbl">Ocupação Média Jan–Set</div><div class="cmp">2025: <b id="at-ocup25">—</b> &nbsp;<span class="delta" id="at-ocupdelta">—</span></div></div>
+    <div class="hero-stat"><div class="num glow-num" id="at-ocup">—</div><div class="lbl">Ocupação Média Jan–Nov</div><div class="cmp">2025: <b id="at-ocup25">—</b> &nbsp;<span class="delta" id="at-ocupdelta">—</span></div></div>
   </div>
   <div class="hero-stats">
     <div class="hero-stat"><div class="num glow-num" id="at-dias">—</div><div class="lbl">Nº Dias de Aluguer Vendidos Acumulado</div><div class="cmp">2025: <b id="at-dias25">—</b> &nbsp;<span class="delta" id="at-diasdelta">—</span></div></div>
   </div>
 
-  <div class="subhead">Ranking acumulado por balcão — Jan–Set 2026 (crescimento vs 2025)</div>
+  <div class="subhead">Ranking acumulado por balcão — Jan–Nov 2026 (crescimento vs 2025)</div>
   <div class="ranking" id="ranking-acumtotal"></div>
 
-  <div class="subhead">Detalhe por balcão — Jan–Set 2026 vs 2025</div>
+  <div class="subhead">Detalhe por balcão — Jan–Nov 2026 vs 2025</div>
   <div class="grid4" id="grid-acumtotal"></div>
 
-  <div class="subhead">Seguros Acumulados — Nº de Seguros &amp; Faturação (Jan–Set 2026 vs 2025)</div>
+  <div class="subhead" id="at-seg-sub">Seguros Acumulados — Nº de Seguros &amp; Faturação</div>
   <div class="hero-stats">
     <div class="hero-stat"><div class="num glow-num" id="at-segnum">—</div><div class="lbl">Nº de Seguros Vendidos Acumulado</div><div class="cmp">2025: <b id="at-segnum25">—</b> &nbsp;<span class="delta" id="at-segnumdelta">—</span></div></div>
     <div class="hero-stat"><div class="num glow-num" id="at-segfat">—</div><div class="lbl">Faturação de Seguros Acumulada</div><div class="cmp">2025: <b id="at-segfat25">—</b> &nbsp;<span class="delta" id="at-segfatdelta">—</span></div></div>
@@ -1336,14 +1354,14 @@
 <section class="view" id="view-projecao">
   <div class="hero" style="padding-bottom:20px;">
     <h1 class="title-xl">Visão Consolidada<br>e Projeção a Dezembro 2026</h1>
-    <p class="subtitle">Janeiro a Setembro fechado. Q4 e fecho do ano em quatro cenários, com a margem de segurança.</p>
+    <p class="subtitle">Faturação fechada até Novembro e resultado contabilístico fechado até Outubro. Dezembro e fecho do ano em quatro cenários, com a margem de segurança.</p>
   </div>
 
   <div class="grid4" style="margin-bottom:26px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
-    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k1">—</div><div class="lbl">Faturação Jan–Set 2026 (fechado)</div><div class="cmp">2025 mesmo período: <b id="pj-k1b">—</b> &nbsp;<span class="delta" id="pj-k1d">—</span></div></div>
-    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k2">—</div><div class="lbl">Resultado acumulado Jan–Set 2026</div><div class="cmp">Todo o ano 2025: <b id="pj-k2b">—</b></div></div>
-    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k4">—</div><div class="lbl">Resultado acumulado SEM margem de viaturas</div><div class="cmp">Margem de viaturas Jan–Set: <b id="pj-k4b">—</b></div></div>
-    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k3">—</div><div class="lbl">Da faturação de todo 2025, já feita antes do Q4</div><div class="cmp">2025 completo: <b id="pj-k3b">—</b></div></div>
+    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k1">—</div><div class="lbl">Faturação Jan–Nov 2026 (fechado)</div><div class="cmp">2025 mesmo período: <b id="pj-k1b">—</b> &nbsp;<span class="delta" id="pj-k1d">—</span></div></div>
+    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k2">—</div><div class="lbl">Resultado acumulado Jan–Out 2026 (contabilidade)</div><div class="cmp">Todo o ano 2025: <b id="pj-k2b">—</b></div></div>
+    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k4">—</div><div class="lbl">Resultado acumulado SEM margem de viaturas</div><div class="cmp">Margem de viaturas Jan–Out: <b id="pj-k4b">—</b></div></div>
+    <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-k3">—</div><div class="lbl">Da faturação de todo 2025, já feita até Novembro</div><div class="cmp">2025 completo: <b id="pj-k3b">—</b></div></div>
   </div>
 
   <div class="pj-safe">
@@ -1351,7 +1369,7 @@
     <div class="sm" id="pj-safe-sm">—</div>
   </div>
 
-  <div class="subhead" style="margin-top:0; text-align:center;">Cenário para o Q4 e fecho do ano</div>
+  <div class="subhead" style="margin-top:0; text-align:center;">Cenário para Dezembro e fecho do ano</div>
   <div class="pj-pills" id="pj-pills"></div>
   <div class="pj-desc" id="pj-desc">—</div>
 
@@ -1361,7 +1379,7 @@
     <div class="hero-stat" style="min-width:0;"><div class="num glow-num" id="pj-r3">—</div><div class="lbl">Resultado projetado — ano 2026 SEM margem de viaturas</div><div class="cmp">Resultado de todo o 2025: <b id="pj-r3b">—</b> &nbsp;<span class="delta" id="pj-r3d">—</span></div></div>
   </div>
 
-  <div class="subhead" style="text-align:center;">Faturação mensal — 2025 vs 2026 (Out–Dez projetado)</div>
+  <div class="subhead" style="text-align:center;">Faturação mensal — 2025 vs 2026 (Dezembro projetado)</div>
   <div class="pj-chart" id="pj-chart"></div>
   <div class="pj-legend"><span><i style="background:rgba(255,255,255,.3)"></i>2025</span><span><i style="background:#5B5CF0"></i>2026 fechado</span><span><i style="background:#FFC107"></i>2026 projetado (cenário)</span></div>
 
@@ -1588,14 +1606,18 @@ const DATA = {
       JUNHO:{CACEM:{fat:38018.82,custo:15060.92,extPct:.347,apvPct:.653,result:22957.90,ocup:.76,contratos:85,seguros:56,hipay:0,dias:820},CASCAIS:{fat:21663.46,custo:14435.08,extPct:.542,apvPct:.458,result:7228.38,ocup:.60,contratos:66,seguros:30,hipay:221.39,dias:598},LOURES:{fat:30712.63,custo:13891.95,extPct:.606,apvPct:.394,result:16820.68,ocup:.85,contratos:94,seguros:36,hipay:1343.37,dias:855},LISBOA:{fat:28909.86,custo:13983.01,extPct:.440,apvPct:.560,result:14926.85,ocup:.72,contratos:82,seguros:42,hipay:446.69,dias:720}},
       JULHO:{CACEM:{fat:41906.96,custo:15896.97,extPct:.33,apvPct:.67,result:26009.99,ocup:.77,contratos:86,seguros:55,hipay:0,dias:891},CASCAIS:{fat:27152.79,custo:15074.00,extPct:.56,apvPct:.44,result:12078.79,ocup:.64,contratos:76,seguros:34,hipay:1772.57,dias:674},LOURES:{fat:40214.86,custo:14150.00,extPct:.67,apvPct:.33,result:26064.86,ocup:.75,contratos:97,seguros:46,hipay:6.04,dias:767},LISBOA:{fat:31931.38,custo:14305.00,extPct:.42,apvPct:.58,result:17626.38,ocup:.83,contratos:80,seguros:48,hipay:0,dias:835}},
       AGOSTO:{CACEM:{fat:33590.18,custo:18117.72,extPct:.35,apvPct:.65,result:15472.46,ocup:.65,contratos:62,seguros:35,hipay:24.35,dias:801},CASCAIS:{fat:26529.52,custo:15531.94,extPct:.68,apvPct:.32,result:10997.58,ocup:.67,contratos:66,seguros:30,hipay:654.96,dias:600},LOURES:{fat:21799.24,custo:15652.99,extPct:.74,apvPct:.26,result:6146.25,ocup:.53,contratos:76,seguros:29,hipay:0,dias:487},LISBOA:{fat:33748.66,custo:16141.25,extPct:.60,apvPct:.40,result:17607.41,ocup:.67,contratos:57,seguros:30,hipay:1030.49,dias:668}},
-      SETEMBRO:{CACEM:{fat:39934.06,custo:17548.03,extPct:.39,apvPct:.61,result:22386.03,ocup:.77,contratos:81,seguros:47,hipay:44.84,dias:850},CASCAIS:{fat:23320.85,custo:16604.90,extPct:.52,apvPct:.48,result:6715.95,ocup:.72,contratos:83,seguros:36,hipay:221.89,dias:677},LOURES:{fat:22081.41,custo:15750.63,extPct:.72,apvPct:.28,result:6303.03,ocup:.50,contratos:70,seguros:55,hipay:0,dias:435},LISBOA:{fat:24131.20,custo:15904.11,extPct:.29,apvPct:.71,result:8227.09,ocup:.64,contratos:78,seguros:50,hipay:48.51,dias:647}}
+      SETEMBRO:{CACEM:{fat:39934.06,custo:17548.03,extPct:.39,apvPct:.61,result:22386.03,ocup:.77,contratos:81,seguros:47,hipay:44.84,dias:850},CASCAIS:{fat:23320.85,custo:16604.90,extPct:.52,apvPct:.48,result:6715.95,ocup:.72,contratos:83,seguros:36,hipay:221.89,dias:677},LOURES:{fat:22081.41,custo:15750.63,extPct:.72,apvPct:.28,result:6303.03,ocup:.50,contratos:70,seguros:55,hipay:0,dias:435},LISBOA:{fat:24131.20,custo:15904.11,extPct:.29,apvPct:.71,result:8227.09,ocup:.64,contratos:78,seguros:50,hipay:48.51,dias:647}},
+      OUTUBRO:{CACEM:{fat:33936.76,custo:17852.17,extPct:0.2405,apvPct:0.7595,result:16084.59,ocup:0.81,contratos:64,seguros:34,hipay:126.12,dias:852},CASCAIS:{fat:26202.43,custo:16935.34,extPct:0.4763,apvPct:0.5237,result:9267.09,ocup:0.70,contratos:82,seguros:36,hipay:713.52,dias:668},LOURES:{fat:31365.47,custo:15601.64,extPct:0.5114,apvPct:0.4886,result:15763.83,ocup:0.75,contratos:109,seguros:44,hipay:0.00,dias:830},LISBOA:{fat:28753.34,custo:14360.18,extPct:0.3642,apvPct:0.6358,result:14393.16,ocup:0.69,contratos:88,seguros:59,hipay:176.56,dias:685}},
+      NOVEMBRO:{CACEM:{fat:35412.29,custo:17365.54,extPct:0.2653,apvPct:0.7347,result:18046.75,ocup:0.75,contratos:66,seguros:47,hipay:0.00,dias:808},CASCAIS:{fat:19472.91,custo:15849.13,extPct:0.6412,apvPct:0.3588,result:3623.78,ocup:0.56,contratos:66,seguros:37,hipay:0.00,dias:472},LOURES:{fat:27876.65,custo:14314.80,extPct:0.5225,apvPct:0.4775,result:13561.85,ocup:0.66,contratos:76,seguros:39,hipay:0.00,dias:628},LISBOA:{fat:30316.97,custo:14671.30,extPct:0.3484,apvPct:0.6516,result:15645.67,ocup:0.66,contratos:77,seguros:54,hipay:0.00,dias:666}}
     }
   },
   ytdMonths:['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO'],
   q1Months:['JANEIRO','FEVEREIRO','MARCO'],
   q2Months:['ABRIL','MAIO','JUNHO'],
   q3Months:['JULHO','AGOSTO','SETEMBRO'],
-  acumMonths:['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO'],
+  acumMonths:['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO'],
+  q4Months:['OUTUBRO','NOVEMBRO','DEZEMBRO'],
+  q4Closed:['OUTUBRO','NOVEMBRO'],
   janJunMonths:['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO'],
   monthLabels:{JANEIRO:'Jan',FEVEREIRO:'Fev',MARCO:'Mar',ABRIL:'Abr',MAIO:'Mai',JUNHO:'Jun'}
 };
@@ -1680,8 +1702,13 @@ function sumTotal(year, months, field){ return DATA.branches.reduce((s,b)=> s + 
 function avgBranch(year, months, branch, field){ return sumBranch(year,months,branch,field)/months.length; }
 function sumSegFat(year, months, branch){ return months.reduce((s,mo)=> s + ((DATA.segFat[year][mo]&&DATA.segFat[year][mo][branch])||0), 0); }
 function sumSegFatTotal(year, months){ return DATA.branches.reduce((s,b)=> s + sumSegFat(year,months,b), 0); }
+function segFatKnown(monthKey){
+  const aggMap={Q1TOTAL:DATA.q1Months, Q2TOTAL:DATA.q2Months, Q3TOTAL:DATA.q3Months, Q4TOTAL:DATA.q4Closed};
+  const ms=aggMap[monthKey]||[monthKey];
+  return ms.every(mo=>DATA.segFat[2026][mo]);
+}
 function getSegFat(year, monthKey, branch){
-  const aggMap={Q1TOTAL:DATA.q1Months, Q2TOTAL:DATA.q2Months, Q3TOTAL:DATA.q3Months};
+  const aggMap={Q1TOTAL:DATA.q1Months, Q2TOTAL:DATA.q2Months, Q3TOTAL:DATA.q3Months, Q4TOTAL:DATA.q4Closed};
   return aggMap[monthKey] ? sumSegFat(year,aggMap[monthKey],branch) : ((DATA.segFat[year][monthKey]&&DATA.segFat[year][monthKey][branch])||0);
 }
 
@@ -1752,31 +1779,35 @@ const PJ_M12=['JANEIRO','FEVEREIRO','MARCO','ABRIL','MAIO','JUNHO','JULHO','AGOS
 const PJ_LBL=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 let projSel='base';
 function pjCalc(){
-  const act=PJ_M12.slice(0,9), q4=PJ_M12.slice(9), q3=PJ_M12.slice(6,9);
+  const NF=11, NR=10;   // faturação fechada Jan–Nov; Demonstração de Resultados fechada Jan–Out
+  const act=PJ_M12.slice(0,NF), rest=PJ_M12.slice(NF), actR=PJ_M12.slice(0,NR), gapM=PJ_M12.slice(NR,NF), q4=PJ_M12.slice(9);
   const fatYTD=sumTotal(2026,act,'fat'), fatYTD25=sumTotal(2025,act,'fat');
-  const fat25Y=sumTotal(2025,PJ_M12,'fat'), q4_25=sumTotal(2025,q4,'fat');
-  const resYTD=PNL.totals2026.vals.slice(0,9).reduce((a,b)=>a+b,0), res25Y=PNL.totals2025.acumAno; // Jan–Set (a Projeção parte do fecho de Setembro)
-  const margemYTD=MARGEM.branches.reduce((s,b)=>s+MARGEM.m2026[b].vals.slice(0,9).reduce((a,v)=>a+v,0),0); // Jan–Set (alinhado com resYTD)
+  const fat25Y=sumTotal(2025,PJ_M12,'fat'), dec25=sumTotal(2025,rest,'fat'), q4_25=sumTotal(2025,q4,'fat');
+  const fatGap=sumTotal(2026,gapM,'fat');   // Novembro: faturação real, resultado contabilístico ainda por fechar
+  const resYTD=PNL.totals2026.vals.slice(0,NR).reduce((a,b)=>a+b,0), res25Y=PNL.totals2025.acumAno;   // Jan–Out
+  const margemYTD=MARGEM.branches.reduce((s,b)=>s+MARGEM.m2026[b].vals.slice(0,NR).reduce((a,v)=>a+v,0),0);
   const resSemYTD=resYTD-margemYTD, shareSem=resSemYTD/resYTD;
-  const rYTD=resYTD/fatYTD;
-  const resQ3=PNL.totals2026.vals.slice(6,9).reduce((a,b)=>a+b,0);
-  const rQ3=resQ3/sumTotal(2026,q3,'fat');
+  const rYTD=resYTD/sumTotal(2026,actR,'fat');
+  const resJO=PNL.totals2026.vals.slice(6,NR).reduce((a,b)=>a+b,0);
+  const rJO=resJO/sumTotal(2026,PJ_M12.slice(6,NR),'fat');
   const fatSepDec25=sumTotal(2025,['SETEMBRO'].concat(q4),'fat');
   const r25=(PNL.totals2025.acumAno-PNL.totals2025.acumPeriodoAgo)/fatSepDec25;
+  const q3=PJ_M12.slice(6,9);
   const gQ3=sumTotal(2026,q3,'fat')/sumTotal(2025,q3,'fat')-1;
-  const gSet=sumTotal(2026,['SETEMBRO'],'fat')/sumTotal(2025,['SETEMBRO'],'fat')-1;
+  const gON=sumTotal(2026,['OUTUBRO','NOVEMBRO'],'fat')/sumTotal(2025,['OUTUBRO','NOVEMBRO'],'fat')-1;
+  const pc=v=>(v>=0?'+':'')+(v*100).toFixed(1).replace('.',',')+'%';
   const scen=[
-    {id:'stress',label:'Stress',g:-0.20,r:r25,rtxt:'rácio do fim de 2025',desc:'Q4 20% abaixo do Q4 de 2025 — teste de resistência.'},
-    {id:'prud',label:'Prudente',g:0,r:r25,rtxt:'rácio do fim de 2025',desc:'Q4 igual ao Q4 de 2025, sem crescimento.'},
-    {id:'base',label:'Base',g:0.08,r:rQ3,rtxt:'rácio do Q3 2026',desc:'Q4 com +8% face a 2025 (entre o crescimento de Setembro, '+(gSet*100).toFixed(1)+'%, e o do Q3, '+(gQ3*100).toFixed(1)+'%).'},
-    {id:'otim',label:'Otimista',g:Math.round(gQ3*100)/100,r:rYTD,rtxt:'rácio acumulado 2026',desc:'Q4 ao ritmo do Q3 ('+(Math.round(gQ3*100))+'% face a 2025).'}
+    {id:'stress',label:'Stress',g:-0.20,r:r25,rtxt:'rácio do fim de 2025',desc:'Dezembro 20% abaixo de Dezembro de 2025 — teste de resistência.'},
+    {id:'prud',label:'Prudente',g:0,r:r25,rtxt:'rácio do fim de 2025',desc:'Dezembro igual a Dezembro de 2025, sem crescimento.'},
+    {id:'base',label:'Base',g:Math.round(gON*100)/100,r:rJO,rtxt:'rácio de Jul–Out 2026',desc:'Dezembro ao ritmo de Out–Nov 2026 ('+pc(gON)+' face a 2025).'},
+    {id:'otim',label:'Otimista',g:Math.round(gQ3*100)/100,r:rYTD,rtxt:'rácio acumulado Jan–Out 2026',desc:'Dezembro ao ritmo do Q3 ('+Math.round(gQ3*100)+'% face a 2025).'}
   ];
   scen.forEach(c=>{
-    c.fatQ4=q4_25*(1+c.g); c.fatY=fatYTD+c.fatQ4;
-    c.resQ4=c.fatQ4*c.r; c.resY=resYTD+c.resQ4;
-    c.resQ4s=c.resQ4*shareSem; c.resYs=resSemYTD+c.resQ4s;
+    c.fatDec=dec25*(1+c.g); c.fatY=fatYTD+c.fatDec;
+    c.resRest=(fatGap+c.fatDec)*c.r; c.resY=resYTD+c.resRest;      // Nov–Dez estimados com o rácio do cenário
+    c.resRests=c.resRest*shareSem; c.resYs=resSemYTD+c.resRests;
   });
-  return {act,q4,fatYTD,fatYTD25,fat25Y,q4_25,resYTD,res25Y,margemYTD,resSemYTD,shareSem,rYTD,rQ3,r25,gQ3,gSet,scen};
+  return {act,rest,NF,NR,fatYTD,fatYTD25,fat25Y,dec25,q4_25,fatGap,resYTD,res25Y,margemYTD,resSemYTD,shareSem,rYTD,rJO,r25,gQ3,gON,scen};
 }
 function renderProjecao(){
   const P=pjCalc(); const sel=P.scen.find(c=>c.id===projSel);
@@ -1786,11 +1817,17 @@ function renderProjecao(){
   $('pj-k2').textContent=fmtEUR0(P.resYTD); $('pj-k2b').textContent=fmtEUR0(P.res25Y);
   $('pj-k4').textContent=fmtEUR0(P.resSemYTD); $('pj-k4b').textContent=fmtEUR0(P.margemYTD);
   $('pj-k3').textContent=(P.fatYTD/P.fat25Y*100).toFixed(1)+'%'; $('pj-k3b').textContent=fmtEUR(P.fat25Y);
-  const need=P.fat25Y-P.fatYTD, pct=need/P.q4_25;
-  $('pj-safe-big').innerHTML=`Para igualar a faturação de <b>todo o 2025</b>, o Q4 só precisa de faturar <b>${fmtEUR0(need)}</b> — ${(pct*100).toFixed(0)}% do Q4 de 2025.`;
-  $('pj-safe-sm').textContent=`O Q4 pode ficar ${(100-pct*100).toFixed(0)}% abaixo do ano passado e 2026 continua ao nível de 2025. O resultado acumulado Jan–Set (${fmtEUR0(P.resYTD)}) já supera o resultado de todo o 2025 (${fmtEUR0(P.res25Y)}) e, mesmo sem a margem de viaturas, fica em ${fmtEUR0(P.resSemYTD)}.`;
+  const need=P.fat25Y-P.fatYTD;
+  if(need<=0){
+    $('pj-safe-big').innerHTML=`Até Novembro, 2026 já <b>ultrapassou</b> a faturação de <b>todo o 2025</b>: <b>${fmtEUR0(P.fatYTD)}</b> contra ${fmtEUR0(P.fat25Y)} (+${fmtEUR0(-need)}).`;
+  } else {
+    const pct=need/P.dec25;
+    $('pj-safe-big').innerHTML=`Para igualar a faturação de <b>todo o 2025</b>, Dezembro só precisa de faturar <b>${fmtEUR0(need)}</b> — ${(pct*100).toFixed(0)}% de Dezembro de 2025.`;
+  }
+  const supera=P.resYTD>=P.res25Y, superaS=P.resSemYTD>=P.res25Y;
+  $('pj-safe-sm').textContent=`Dezembro só acrescenta ao que já está feito. O resultado acumulado Jan–Out (${fmtEUR0(P.resYTD)}) ${supera?'já supera':'ainda não chega a'} o resultado de todo o 2025 (${fmtEUR0(P.res25Y)}) e, sem a margem de viaturas, fica em ${fmtEUR0(P.resSemYTD)}${superaS?', também acima do de 2025':''}.`;
   $('pj-pills').innerHTML=P.scen.map(c=>`<button class="pj-pill${c.id===projSel?' sel':''}" onclick="projSel='${c.id}'; renderProjecao();">${c.label}</button>`).join('');
-  $('pj-desc').textContent=sel.desc+' Resultado do Q4 estimado com o '+sel.rtxt+' ('+(sel.r*100).toFixed(1)+'% da faturação).';
+  $('pj-desc').textContent=sel.desc+' Resultado de Nov–Dez estimado com o '+sel.rtxt+' ('+(sel.r*100).toFixed(1)+'% da faturação).';
   $('pj-r1').textContent=fmtEUR0(sel.fatY); $('pj-r1b').textContent=fmtEUR0(P.fat25Y);
   $('pj-r1d').outerHTML=`<span class="delta ${growthClass(sel.fatY,P.fat25Y)}" id="pj-r1d">${growthLabel(sel.fatY,P.fat25Y)}</span>`;
   $('pj-r2').textContent=fmtEUR0(sel.resY); $('pj-r2b').textContent=fmtEUR0(P.res25Y);
@@ -1799,26 +1836,26 @@ function renderProjecao(){
   $('pj-r2d').outerHTML=`<span class="delta ${growthClass(sel.resY,P.res25Y)}" id="pj-r2d">${growthLabel(sel.resY,P.res25Y)}</span>`;
   // gráfico
   const v25=PJ_M12.map(m=>sumTotal(2025,[m],'fat'));
-  const v26=PJ_M12.map((m,i)=> i<9 ? sumTotal(2026,[m],'fat') : v25[i]*(1+sel.g));
+  const v26=PJ_M12.map((m,i)=> i<P.NF ? sumTotal(2026,[m],'fat') : v25[i]*(1+sel.g));
   const mx=Math.max(...v25,...v26);
-  $('pj-chart').innerHTML=PJ_M12.map((m,i)=>`<div class="pj-col"><div class="pj-bars"><div class="pj-b y25" style="height:${v25[i]/mx*100}%" title="2025: ${fmtEUR0(v25[i])}"></div><div class="pj-b ${i<9?'y26':'proj'}" style="height:${v26[i]/mx*100}%" title="2026: ${fmtEUR0(v26[i])}"></div></div><div class="pj-lbl">${PJ_LBL[i]}</div></div>`).join('');
+  $('pj-chart').innerHTML=PJ_M12.map((m,i)=>`<div class="pj-col"><div class="pj-bars"><div class="pj-b y25" style="height:${v25[i]/mx*100}%" title="2025: ${fmtEUR0(v25[i])}"></div><div class="pj-b ${i<P.NF?'y26':'proj'}" style="height:${v26[i]/mx*100}%" title="2026: ${fmtEUR0(v26[i])}"></div></div><div class="pj-lbl">${PJ_LBL[i]}</div></div>`).join('');
   // tabela cenários
-  let t='<thead><tr><th>Cenário</th><th>Q4 vs 2025</th><th>Faturação Q4</th><th>Faturação ano</th><th>vs 2025</th><th>Resultado ano</th><th>Resultado ano s/ margem viaturas</th></tr></thead><tbody>';
+  let t='<thead><tr><th>Cenário</th><th>Dez vs 2025</th><th>Faturação Dez</th><th>Faturação ano</th><th>vs 2025</th><th>Resultado ano</th><th>Resultado ano s/ margem viaturas</th></tr></thead><tbody>';
   P.scen.forEach(c=>{
-    t+=`<tr class="pj-row${c.id===projSel?' pj-selrow':''}" onclick="projSel='${c.id}'; renderProjecao();"><td><b>${c.label}</b></td><td>${c.g>=0?'+':''}${(c.g*100).toFixed(0)}%</td><td>${fmtEUR0(c.fatQ4)}</td><td>${fmtEUR0(c.fatY)}</td><td>${growthLabel(c.fatY,P.fat25Y)}</td><td>${fmtEUR0(c.resY)}</td><td>${fmtEUR0(c.resYs)}</td></tr>`;
+    t+=`<tr class="pj-row${c.id===projSel?' pj-selrow':''}" onclick="projSel='${c.id}'; renderProjecao();"><td><b>${c.label}</b></td><td>${c.g>=0?'+':''}${(c.g*100).toFixed(0)}%</td><td>${fmtEUR0(c.fatDec)}</td><td>${fmtEUR0(c.fatY)}</td><td>${growthLabel(c.fatY,P.fat25Y)}</td><td>${fmtEUR0(c.resY)}</td><td>${fmtEUR0(c.resYs)}</td></tr>`;
   });
   $('pj-table-scen').innerHTML=t+'</tbody>';
   // tabela por balcão
-  let b='<thead><tr><th>Balcão</th><th>Jan–Set 2026</th><th>Q4 2025</th><th>Q4 projetado</th><th>Ano projetado</th><th>Ano 2025</th><th>vs 2025</th></tr></thead><tbody>';
+  let b='<thead><tr><th>Balcão</th><th>Jan–Nov 2026</th><th>Dez 2025</th><th>Dez projetado</th><th>Ano projetado</th><th>Ano 2025</th><th>vs 2025</th></tr></thead><tbody>';
   let tot={a:0,q:0,p:0,y:0,y25:0};
   DATA.branches.forEach(br=>{
-    const a=sumBranch(2026,P.act,br,'fat'), q=sumBranch(2025,P.q4,br,'fat'), p=q*(1+sel.g), y25=sumBranch(2025,PJ_M12,br,'fat');
+    const a=sumBranch(2026,P.act,br,'fat'), q=sumBranch(2025,P.rest,br,'fat'), p=q*(1+sel.g), y25=sumBranch(2025,PJ_M12,br,'fat');
     tot.a+=a; tot.q+=q; tot.p+=p; tot.y+=a+p; tot.y25+=y25;
     b+=`<tr><td>${DATA.names[br]}</td><td>${fmtEUR0(a)}</td><td>${fmtEUR0(q)}</td><td>${fmtEUR0(p)}</td><td>${fmtEUR0(a+p)}</td><td>${fmtEUR0(y25)}</td><td>${growthLabel(a+p,y25)}</td></tr>`;
   });
   b+=`<tr class="total-row"><td>TOTAL</td><td>${fmtEUR0(tot.a)}</td><td>${fmtEUR0(tot.q)}</td><td>${fmtEUR0(tot.p)}</td><td>${fmtEUR0(tot.y)}</td><td>${fmtEUR0(tot.y25)}</td><td>${growthLabel(tot.y,tot.y25)}</td></tr></tbody>`;
   $('pj-table-br').innerHTML=b;
-  $('pj-notes').innerHTML=`<b>Pressupostos:</b> a faturação do Q4 parte dos valores reais de Out–Dez de 2025, de cada balcão, com o crescimento do cenário. O resultado do Q4 aplica à faturação o rácio resultado/faturação observado: ${(P.r25*100).toFixed(1)}% (Set–Dez 2025), ${(P.rQ3*100).toFixed(1)}% (Q3 2026) e ${(P.rYTD*100).toFixed(1)}% (acumulado 2026). O resultado <b>sem margem de viaturas</b> retira a repartição de margem da venda de viaturas de frota (Jan–Set, como na Demonstração de Resultados) e assume que no Q4 essa margem pesa como em Jan–Set (${((1-P.shareSem)*100).toFixed(0)}% do resultado). São estimativas, não compromissos.`;
+  $('pj-notes').innerHTML=`<b>Pressupostos:</b> a faturação de Janeiro a Novembro é real; Dezembro parte do valor real de Dezembro de 2025, de cada balcão, com o crescimento do cenário. O resultado contabilístico está fechado até Outubro (${fmtEUR0(P.resYTD)}); o de Novembro e Dezembro é estimado aplicando à faturação (Novembro real + Dezembro projetado) o rácio resultado/faturação observado: ${(P.r25*100).toFixed(1)}% (Set–Dez 2025), ${(P.rJO*100).toFixed(1)}% (Jul–Out 2026) e ${(P.rYTD*100).toFixed(1)}% (acumulado Jan–Out 2026). O resultado <b>sem margem de viaturas</b> retira a repartição de margem da venda de viaturas de frota (Jan–Out, como na Demonstração de Resultados) e assume que em Nov–Dez essa margem pesa como em Jan–Out (${((1-P.shareSem)*100).toFixed(0)}% do resultado). São estimativas, não compromissos.`;
 }
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -2210,7 +2247,7 @@ function renderVencedorQ3(){
     requestAnimationFrame(()=>setTimeout(()=>{ row.querySelector('.rank-bar-fill').style.width=(t.val/max*100)+'%'; },80+i*120));
   });
 
-  const annualMonths=DATA.ytdMonths.concat(DATA.q3Months); // Jan-Set
+  const annualMonths=DATA.acumMonths; // Jan–Nov (posição atual)
   const annualTotals=DATA.branches.map(b=>({b, val:sumBranch(2026,annualMonths,b,'fat')}));
   annualTotals.sort((a,b)=>b.val-a.val);
   const ymax=annualTotals[0].val;
@@ -2230,6 +2267,50 @@ function renderVencedorQ3(){
     const amtEl=document.getElementById('wt-q3-amt-'+sfx);
     if(nameEl) nameEl.textContent=DATA.names[winner.b];
     if(amtEl) amtEl.textContent=fmtEUR(winner.val);
+  });
+}
+
+function renderResumoQ4(){
+  const ms=DATA.q4Closed;
+  const t26=sumTotal(2026,ms,'fat'), t25=sumTotal(2025,ms,'fat');
+  const c26=sumTotal(2026,ms,'contratos'), c25=sumTotal(2025,ms,'contratos');
+  const s26=sumTotal(2026,ms,'seguros'), s25=sumTotal(2025,ms,'seguros');
+  let o26=0,o25=0; DATA.branches.forEach(b=>ms.forEach(mo=>{ o26+=DATA.m[2026][mo][b].ocup; o25+=DATA.m[2025][mo][b].ocup; }));
+  const n=DATA.branches.length*ms.length; o26/=n; o25/=n;
+  const $=id=>document.getElementById(id);
+  $('hs-q4total').textContent=fmtEUR(t26); $('hs-q4total25').textContent=fmtEUR(t25);
+  $('hs-q4delta').outerHTML=`<span class="delta ${t26>=t25?'up':'down'}" id="hs-q4delta">${pct((t26-t25)/t25*100)}</span>`;
+  $('hs-q4contratos').textContent=c26; $('hs-q4contratos25').textContent=c25;
+  $('hs-q4contratosdelta').outerHTML=`<span class="delta ${c26>=c25?'up':'down'}" id="hs-q4contratosdelta">${pct((c26-c25)/c25*100)}</span>`;
+  $('hs-q4seguros').textContent=s26; $('hs-q4seguros25').textContent=s25;
+  $('hs-q4segurosdelta').outerHTML=`<span class="delta ${s26>=s25?'up':'down'}" id="hs-q4segurosdelta">${pct((s26-s25)/s25*100)}</span>`;
+  $('hs-q4ocup').textContent=(o26*100).toFixed(0)+'%'; $('hs-q4ocup25').textContent=(o25*100).toFixed(0)+'%';
+  $('hs-q4ocupdelta').outerHTML=`<span class="delta ${o26>=o25?'up':'down'}" id="hs-q4ocupdelta">${pct((o26-o25)/o25*100)}</span>`;
+}
+function renderVencedorQ4(){
+  const totals=DATA.branches.map(b=>({b, val:sumBranch(2026,DATA.q4Closed,b,'fat')})).sort((a,b)=>b.val-a.val);
+  document.getElementById('w-name-q4').textContent=DATA.names[totals[0].b];
+  document.getElementById('w-amount-q4').textContent=fmtEUR(totals[0].val);
+  const max=totals[0].val;
+  const rankEl=document.getElementById('ranking-q4'); rankEl.innerHTML='';
+  totals.forEach((t,i)=>{
+    const row=document.createElement('div'); row.className='rank-row';
+    row.innerHTML=`<div class="rank-pos">${i+1}º</div><div class="rank-name">${DATA.names[t.b]}</div>
+      <div class="rank-bar-track"><div class="rank-bar-fill" style="background:${DATA.colors[t.b]};"></div></div>
+      <div class="rank-val mono">${fmtEUR(t.val)}</div>`;
+    rankEl.appendChild(row);
+    requestAnimationFrame(()=>setTimeout(()=>{ row.querySelector('.rank-bar-fill').style.width=(t.val/max*100)+'%'; },80+i*120));
+  });
+  const annual=DATA.branches.map(b=>({b, val:sumBranch(2026,DATA.acumMonths,b,'fat')})).sort((a,b)=>b.val-a.val);
+  const ymax=annual[0].val;
+  const arEl=document.getElementById('annual-rank-q4'); arEl.innerHTML='';
+  annual.forEach((t,i)=>{
+    const row=document.createElement('div'); row.className='ar-row';
+    row.innerHTML=`<div class="ar-pos">${i+1}º</div><div style="width:70px;">${DATA.names[t.b]}</div>
+      <div class="ar-track"><div class="ar-fill" style="background:${DATA.colors[t.b]};"></div></div>
+      <div class="ar-val">${fmtEUR0(t.val)}</div>`;
+    arEl.appendChild(row);
+    requestAnimationFrame(()=>setTimeout(()=>{ row.querySelector('.ar-fill').style.width=(t.val/ymax*100)+'%'; },80+i*120));
   });
 }
 
@@ -2314,8 +2395,11 @@ function renderTotalAcumulado(){
   document.getElementById('at-segnum25').textContent=seguros25;
   document.getElementById('at-segnumdelta').outerHTML=`<span class="delta ${(seguros>=seguros25)?'up':'down'}" id="at-segnumdelta">${pct((seguros-seguros25)/seguros25*100)}</span>`;
 
-  const segFatTotal26=DATA.branches.reduce((s,b)=>s+sumSegFat(2026,months,b),0);
-  const segFatTotal25=DATA.branches.reduce((s,b)=>s+sumSegFat(2025,months,b),0);
+  const segMonths=months.filter(mo=>DATA.segFat[2026][mo]);   // faturação de seguros só nos meses já enviados
+  const segNote=segMonths.length<months.length?` (Jan–${PJ_LBL[PJ_M12.indexOf(segMonths[segMonths.length-1])]}; restantes meses por enviar)`:'';
+  document.getElementById('at-seg-sub').textContent='Seguros Acumulados — Nº de Seguros & Faturação (Jan–'+PJ_LBL[PJ_M12.indexOf(months[months.length-1])]+' 2026 vs 2025)'+(segNote?' · Faturação de seguros'+segNote:'');
+  const segFatTotal26=DATA.branches.reduce((s,b)=>s+sumSegFat(2026,segMonths,b),0);
+  const segFatTotal25=DATA.branches.reduce((s,b)=>s+sumSegFat(2025,segMonths,b),0);
   document.getElementById('at-segfat').textContent=fmtEUR0(segFatTotal26);
   document.getElementById('at-segfat25').textContent=fmtEUR0(segFatTotal25);
   document.getElementById('at-segfatdelta').outerHTML=`<span class="delta ${(segFatTotal26>=segFatTotal25)?'up':'down'}" id="at-segfatdelta">${pct((segFatTotal26-segFatTotal25)/segFatTotal25*100)}</span>`;
@@ -2323,7 +2407,7 @@ function renderTotalAcumulado(){
   const segGrid=document.getElementById('seg-cmp-grid-acum'); segGrid.innerHTML='';
   DATA.branches.forEach(b=>{
     const seg26=sumBranch(2026,months,b,'seguros'), seg25=sumBranch(2025,months,b,'seguros');
-    const fat26=sumSegFat(2026,months,b), fat25=sumSegFat(2025,months,b);
+    const fat26=sumSegFat(2026,segMonths,b), fat25=sumSegFat(2025,segMonths,b);
     const dSeg=(seg26-seg25)/seg25*100, dFat=(fat26-fat25)/fat25*100;
     const card=document.createElement('div'); card.className='seg-cmp-card';
     card.style.setProperty('--branch-color', DATA.colors[b]);
@@ -2338,9 +2422,9 @@ function renderTotalAcumulado(){
 }
 
 function getMonthOrAgg(year, branch, monthKey){
-  const aggMap={Q1TOTAL:DATA.q1Months, Q2TOTAL:DATA.q2Months, Q3TOTAL:DATA.q3Months};
+  const aggMap={Q1TOTAL:DATA.q1Months, Q2TOTAL:DATA.q2Months, Q3TOTAL:DATA.q3Months, Q4TOTAL:DATA.q4Closed};
   if(aggMap[monthKey]){
-    const months=aggMap[monthKey].filter(mo=>DATA.m[year] && DATA.m[year][mo]);
+    const months=aggMap[monthKey].filter(mo=>DATA.m[2026] && DATA.m[2026][mo] && DATA.m[year] && DATA.m[year][mo]);
     if(months.length===0) return null;
     const fat=months.reduce((s,mo)=>s+DATA.m[year][mo][branch].fat,0);
     const custo=months.reduce((s,mo)=>s+DATA.m[year][mo][branch].custo,0);
@@ -2378,7 +2462,7 @@ function renderMensalGeneric(monthKey, gridId, allMonths, sparkLbls){
         <div class="b-stat"><div class="v">${d26.contratos}</div><div class="l">Contratos</div></div>
         <div class="b-stat"><div class="v">${(d26.ocup*100).toFixed(0)}%</div><div class="l">Ocupação</div></div>
         <div class="b-stat"><div class="v">${d26.seguros}</div><div class="l">Seguros</div></div>
-        <div class="b-stat"><div class="v">${fmtEUR0(segVal)}</div><div class="l">Fat. Seguros</div></div>
+        <div class="b-stat"><div class="v">${segFatKnown(monthKey)?fmtEUR0(segVal):'—'}</div><div class="l">Fat. Seguros</div></div>
         <div class="b-stat"><div class="v">${fmtEUR0(d26.custo)}</div><div class="l">Custo Rendas</div></div>
         <div class="b-stat"><div class="v">${fmtEUR0(d26.result)}</div><div class="l">Resultado</div></div>
         <div class="b-stat"><div class="v">${(d26.extPct*100).toFixed(0)}%</div><div class="l">Clientes Ext</div></div>
@@ -2392,6 +2476,7 @@ function renderMensalGeneric(monthKey, gridId, allMonths, sparkLbls){
 function renderMensal(monthKey){ renderMensalGeneric(monthKey, 'month-grid', DATA.q2Months, ['Abr','Mai','Jun']); }
 function renderMensalQ1(monthKey){ renderMensalGeneric(monthKey, 'month-grid-q1', DATA.q1Months, ['Jan','Fev','Mar']); }
 function renderMensalQ3(monthKey){ renderMensalGeneric(monthKey, 'month-grid-q3', DATA.q3Months, ['Jul','Ago','Set']); }
+function renderMensalQ4(monthKey){ renderMensalGeneric(monthKey, 'month-grid-q4', DATA.q4Closed, ['Out','Nov']); }
 document.querySelectorAll('.month-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.month-btn').forEach(b=>b.classList.remove('active'));
@@ -2404,6 +2489,13 @@ document.querySelectorAll('.month-btn-q1').forEach(btn=>{
     document.querySelectorAll('.month-btn-q1').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     renderMensalQ1(btn.dataset.month);
+  });
+});
+document.querySelectorAll('.month-btn-q4').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.month-btn-q4').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMensalQ4(btn.dataset.month);
   });
 });
 document.querySelectorAll('.month-btn-q3').forEach(btn=>{
@@ -3012,6 +3104,9 @@ renderVencedorQ3();
 renderMensalQ1('JANEIRO');
 renderMensal('ABRIL');
 renderMensalQ3('JULHO');
+renderResumoQ4();
+renderVencedorQ4();
+renderMensalQ4('OUTUBRO');
 renderTotalAcumulado();
 renderLineChart();
 renderAcumulado();

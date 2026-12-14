@@ -2712,20 +2712,98 @@ function emailSemMargemTotalAcum(){
   },0);
 }
 function buildPNLEmailHTML(){
+  const C={bg:'#14125a',card:'#1e2170',line:'#33399a',head:'#0e0b3a',txt:'#ffffff',mut:'#aeb3ea',pos:'#37d99a',neg:'#ff6b81'};
+  const F='font-family:Arial,Helvetica,sans-serif;';
+  const N=v=>Math.round(v).toLocaleString('pt-PT');
+  const col=v=>v<0?C.neg:C.pos;
   const t26=PNL.totals2026, t25=PNL.totals2025;
   const diff=t26.acum - t25.acumPeriodo;
-  const semMargemTotal=emailSemMargemTotalAcum();
-  let rows='';
-  rows+=emailRow('Resultado Acumulado 2026 (Jan–Nov)', fmtEUR0(t26.acum));
-  rows+=emailRow('Resultado Acumulado 2025 (Jan–Nov, mesmo período)', fmtEUR0(t25.acumPeriodo));
-  rows+=emailRow('Diferença 2026 vs 2025', (diff>=0?'+':'')+fmtEUR0(diff), diff>=0?'#1FA866':'#E63950');
-  rows+=emailRow('ORC Acumulado 2026', fmtEUR0(t26.orc));
-  rows+=emailRow('Desvio vs ORC 2026', (t26.desvio>=0?'+':'')+fmtEUR0(t26.desvio), t26.desvio>=0?'#1FA866':'#E63950');
-  rows+=emailRow('Resultado s/ Margem Viaturas (Jan–Out, Acum. Rede)', fmtEUR0(semMargemTotal));
-  rows+=emailSubhead('Por balcão — Acumulado 2025 vs 2026');
-  PNL.branches.forEach(b=>{ rows+=emailBranchCardPNL(b); });
-  return emailWrap('Demonstração de Resultados — Jan a Nov 2026', 'Resultado líquido por balcão · Free2Move Rent Santogal', rows,
-    'Comparação com 2025 no mesmo período (Jan–Nov). "Resultado s/ Margem Viaturas" retira a Repartição de Margem de cada mês e refere-se a Jan–Out (margem de Novembro ainda por enviar).');
+  const mths=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'];
+  const title=t=>`<div style="${F}text-align:center;color:${C.mut};font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 5px;">${t}</div>`;
+  const th=(t,al)=>`<td style="${F}padding:6px 5px;color:${C.mut};font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:${al||'right'};background:${C.head};white-space:nowrap;">${t}</td>`;
+  const dot=b=>`<span style="color:${DATA.colors[b]};font-size:11px;">&#9679;</span> `;
+  const nameTd=(b)=>`<td style="${F}padding:4px 6px;color:${C.txt};font-size:12px;font-weight:700;border-top:1px solid ${C.line};white-space:nowrap;">${dot(b)}${DATA.names[b]}</td>`;
+  const numTd=(v,opt)=>{opt=opt||{}; return `<td style="${F}padding:4px 5px;font-size:11.5px;text-align:right;border-top:1px solid ${C.line};white-space:nowrap;color:${opt.color||col(v)};${opt.bold?'font-weight:800;':''}">${opt.plus&&v>0?'+':''}${N(v)}</td>`;};
+  const dashTd=`<td style="${F}padding:4px 5px;font-size:11.5px;text-align:right;border-top:1px solid ${C.line};color:${C.mut};">&mdash;</td>`;
+  const totTd=(v,opt)=>{opt=opt||{}; return `<td style="${F}padding:6px 5px;font-size:12px;font-weight:800;text-align:right;border-top:2px solid ${C.line};white-space:nowrap;color:${opt.color||col(v)};">${opt.plus&&v>0?'+':''}${N(v)}</td>`;};
+  const tbl=inner=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;background:${C.card};border:1px solid ${C.line};border-radius:12px;overflow:hidden;">${inner}</table>`;
+
+  // KPIs
+  const kpi=(v,l,l2,color)=>`<td width="16%" valign="top" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;padding:9px 12px;${F}"><div style="color:${color||C.txt};font-size:19px;font-weight:800;white-space:nowrap;">${v}</div><div style="color:${C.mut};font-size:10px;text-transform:uppercase;letter-spacing:.03em;margin-top:5px;line-height:1.3;">${l}</div><div style="color:${C.mut};font-size:10px;margin-top:2px;line-height:1.3;">${l2}</div></td>`;
+  const sp='<td width="1%" style="font-size:0;line-height:0;">&nbsp;</td>';
+  const kpis=`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;"><tr>`+
+    kpi(N(t26.acum)+' &euro;','Resultado acumulado 2026','Jan–Nov')+sp+
+    kpi(N(t25.acumPeriodo)+' &euro;','Resultado acumulado 2025','Jan–Nov (mesmo período)')+sp+
+    kpi(N(t25.acumAno)+' &euro;','Resultado acumulado 2025','Ano completo (contexto)')+sp+
+    kpi((diff>=0?'+':'')+N(diff)+' &euro;','Diferença 2026 vs 2025','Jan–Nov vs Jan–Nov',col(diff))+sp+
+    kpi(N(t26.orc)+' &euro;','ORC acumulado 2026','Desvio: '+(t26.desvio>=0?'+':'')+N(t26.desvio)+' &euro;')+sp+
+    kpi((t26.desvio>=0?'+':'')+N(t26.desvio)+' &euro;','Desvio vs ORC 2026','Acumulado Jan–Nov',col(t26.desvio))+
+    `</tr></table>`;
+
+  // Resultado mês a mês
+  let t1=`<tr>${th('Balcão','left')}${mths.map(m=>th(m)).join('')}${th('Acum.')}${th('ORC')}${th('Desvio')}</tr>`;
+  PNL.branches.forEach(b=>{
+    const d=PNL.m2026[b];
+    t1+=`<tr>${nameTd(b)}${d.vals.map(v=>numTd(v)).join('')}${numTd(d.acum,{color:C.txt,bold:1})}${numTd(d.orc,{color:C.mut})}${numTd(d.desvio,{plus:1})}</tr>`;
+  });
+  t1+=`<tr><td style="${F}padding:6px;color:${C.txt};font-size:12px;font-weight:800;border-top:2px solid ${C.line};">TOTAL</td>${t26.vals.map(v=>totTd(v)).join('')}${totTd(t26.acum,{color:C.txt})}${totTd(t26.orc,{color:C.mut})}${totTd(t26.desvio,{plus:1})}</tr>`;
+
+  // Comparação acumulada por balcão
+  const cardRow=(l,v,color,bold)=>`<tr><td style="${F}padding:2px 0;color:${C.mut};font-size:11px;">${l}</td><td style="${F}padding:2px 0;text-align:right;font-size:${bold?13:11.5}px;font-weight:${bold?800:700};color:${color||C.txt};white-space:nowrap;">${v}</td></tr>`;
+  const card=b=>{
+    const d26=PNL.m2026[b], d25=PNL.y2025[b];
+    const base=Math.abs(d25.acumPeriodo);
+    const vr = base>0 ? ((d26.acum - d25.acumPeriodo)/base*100) : (d26.acum>0?100:0);
+    const up = d25.acumPeriodo<0 ? (d26.acum>d25.acumPeriodo) : (vr>=0);
+    const vtxt = Math.abs(vr)>=1000 ? '&gt;1000%' : Math.abs(vr).toFixed(1).replace('.',',')+'%';
+    return `<td width="24%" valign="top" style="background:${C.card};border:1px solid ${C.line};border-top:3px solid ${DATA.colors[b]};border-radius:12px;padding:10px 12px;${F}">`+
+      `<div style="color:${C.txt};font-size:13px;font-weight:800;margin-bottom:6px;">${dot(b)}${DATA.names[b]}</div>`+
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">`+
+        cardRow('2025 (Jan–Nov)',N(d25.acumPeriodo)+' &euro;')+
+        cardRow('2026 (Jan–Nov)',N(d26.acum)+' &euro;',C.txt,1)+
+        cardRow('ORC acum.',N(d26.orc)+' &euro;')+
+        cardRow('Desvio',(d26.desvio>=0?'+':'')+N(d26.desvio)+' &euro;',col(d26.desvio))+
+      `</table>`+
+      `<div style="margin-top:7px;text-align:center;background:${up?'#12503f':'#5a1f3a'};color:${up?C.pos:C.neg};font-weight:800;font-size:11px;padding:5px;border-radius:7px;">Variação 2026 vs 2025: ${up?'&#9650;':'&#9660;'} ${vtxt}</div>`+
+    `</td>`;
+  };
+  const sp2='<td width="1.3%" style="font-size:0;line-height:0;">&nbsp;</td>';
+  const cards=`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;"><tr>`+PNL.branches.map(card).join(sp2)+`</tr></table>`;
+
+  // Margem repartida
+  const nM=Math.max(...PNL.branches.map(b=>(MARGEM.m2026[b]||{vals:[]}).vals.length));
+  let t2=`<tr>${th('Balcão','left')}${mths.slice(0,nM).map(m=>th(m)).join('')}${th('Acum.')}</tr>`;
+  const mTot=new Array(nM).fill(0);
+  PNL.branches.forEach(b=>{
+    const v=MARGEM.m2026[b].vals; v.forEach((x,i)=>mTot[i]+=x);
+    t2+=`<tr>${nameTd(b)}${v.map(x=>numTd(x)).join('')}${numTd(v.reduce((a,c)=>a+c,0),{color:C.txt,bold:1})}</tr>`;
+  });
+  t2+=`<tr><td style="${F}padding:6px;color:${C.txt};font-size:12px;font-weight:800;border-top:2px solid ${C.line};">TOTAL</td>${mTot.map(x=>totTd(x)).join('')}${totTd(mTot.reduce((a,c)=>a+c,0),{color:C.txt})}</tr>`;
+
+  // Resultado sem repartição de margem
+  let t3=`<tr>${th('Balcão','left')}${mths.map(m=>th(m)).join('')}${th('Acum.')}</tr>`;
+  const dTot=new Array(mths.length).fill(0);
+  PNL.branches.forEach(b=>{
+    const pv=PNL.m2026[b].vals, mv=MARGEM.m2026[b].vals;
+    const df=pv.slice(0,mv.length).map((v,i)=>v-mv[i]);
+    df.forEach((x,i)=>dTot[i]+=x);
+    t3+=`<tr>${nameTd(b)}${mths.map((_,i)=>i<df.length?numTd(df[i]):dashTd).join('')}${numTd(df.reduce((a,c)=>a+c,0),{color:C.txt,bold:1})}</tr>`;
+  });
+  t3+=`<tr><td style="${F}padding:6px;color:${C.txt};font-size:12px;font-weight:800;border-top:2px solid ${C.line};">TOTAL</td>${mths.map((_,i)=>i<nM?totTd(dTot[i]):dashTd).join('')}${totTd(dTot.reduce((a,c)=>a+c,0),{color:C.txt})}</tr>`;
+
+  const logos=`<img src="${EMAIL_LOGO_F2M}" alt="Free2Move" style="height:24px;display:inline-block;vertical-align:middle;"><span style="display:inline-block;vertical-align:middle;width:1px;height:20px;background:rgba(255,255,255,.25);margin:0 12px;font-size:0;line-height:0;">&nbsp;</span><span style="display:inline-block;vertical-align:middle;background:#ffffff;border-radius:8px;padding:6px 10px 4px;line-height:0;"><img src="${EMAIL_LOGO_SANTOGAL}" alt="Santogal" style="height:16px;display:inline-block;vertical-align:middle;"></span>`;
+  return `<div style="${F}max-width:1000px;width:100%;background:${C.bg};border-radius:16px;padding:14px 20px 12px;color:${C.txt};">`+
+    `<div style="text-align:center;line-height:1;">${logos}</div>`+
+    `<div style="text-align:center;color:#37d9f5;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;">Contabilidade · Resultado líquido</div>`+
+    `<div style="text-align:center;color:${C.txt};font-size:24px;font-weight:800;margin:3px 0 4px;">Demonstração de Resultados &mdash; Jan a Nov 2026</div>`+
+    `<div style="text-align:center;color:${C.mut};font-size:11.5px;margin-bottom:12px;">Resultado contabilístico real por balcão · 2026 fechado até Novembro, comparado com Jan–Nov de 2025 (mesmo período). Valores em &euro;.</div>`+
+    kpis+
+    title('2026 — Resultado mês a mês por balcão')+tbl(t1)+
+    title('Comparação acumulada por balcão — 2025 vs 2026')+cards+
+    title('Repartição de margem de viaturas — por balcão, mês a mês (2026)')+tbl(t2)+
+    title('Resultado sem repartição de margem — o peso da margem de viaturas no resultado')+tbl(t3)+
+    `<div style="text-align:center;color:${C.mut};font-size:10.5px;margin-top:10px;">A margem de Novembro ainda não está disponível, por isso o acumulado sem margem refere-se a Jan–Out 2026. Valores em &euro;.</div>`+
+  `</div>`;
 }
 function buildPNLEmailText(){
   const t26=PNL.totals2026, t25=PNL.totals2025;

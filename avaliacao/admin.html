@@ -77,6 +77,12 @@ h2{font-size:16px;margin:0 0 10px}
       <a id="lSheet" target="_blank"><button>Abrir folha</button></a>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="box">
+      <div class="bar" style="margin-bottom:6px"><h2 style="margin:0;flex:1">📈 Volume de avaliações</h2><select id="vAno"></select></div>
+      <p class="muted" style="margin:0 0 8px" id="vResumo"></p>
+      <div class="scroll"><table id="tVol"></table></div>
+      <p class="muted" style="margin:8px 0 0">Nº de avaliações por mês (sem testes). ▲▼ = diferença face ao mês anterior. No mês em curso, a comparação é com o <b>mesmo período</b> do mês anterior (dia 1 até ao mesmo dia).</p>
+    </div>
     <div id="extraBox"></div>
     <div class="box"><h2>Por colaborador</h2><div class="scroll"><table id="tCol"></table></div></div>
     <div class="box"><h2>Média por pergunta</h2><div class="scroll"><table id="tPerg"></table></div></div>
@@ -130,7 +136,7 @@ function carregaExtra(html){
   scripts.forEach(function(s){ try { (new Function(s.textContent))(); } catch (e) { console.error(e); } });
 }
 $('logo').src = MEDIA.logo;
-var VERSAO_PAINEL = '1.7';
+var VERSAO_PAINEL = '1.9';
 $('ver').textContent = 'Painel ' + VERSAO_PAINEL;
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -187,6 +193,56 @@ function filtrar(){
 }
 function semTestes(rows){ return rows.filter(function(r){ return !r.tst; }); }
 
+var MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function dif(n, a){
+  if (!n && !a) return '';
+  var d = n - a;
+  return '<br><span style="font-size:11px;font-weight:600;color:' + (d > 0 ? '#1e7b46' : d < 0 ? '#a32d2d' : '#6b6880') + '">' +
+    (d > 0 ? '▲ +' + d : d < 0 ? '▼ −' + (-d) : '=') + '</span>';
+}
+function volume(){
+  var base = semTestes(ROWS), agora = new Date(), anoAtual = agora.getFullYear(), anos = {}, atual = $('vAno').value;
+  anos[anoAtual] = 1; base.forEach(function(r){ anos[new Date(r.t).getFullYear()] = 1; });
+  $('vAno').innerHTML = Object.keys(anos).sort().reverse().map(function(a){ return '<option value="' + a + '">Ano ' + a + '</option>'; }).join('');
+  $('vAno').value = atual && anos[atual] ? atual : String(anoAtual);
+  var ano = +$('vAno').value, ultMes = ano === anoAtual ? agora.getMonth() : 11, dia = agora.getDate();
+  // começa no primeiro mês com avaliações nesse ano (evita colunas vazias antes do arranque)
+  var mesesComDados = base.filter(function(r){ return new Date(r.t).getFullYear() === ano; }).map(function(r){ return new Date(r.t).getMonth(); });
+  var priMes = mesesComDados.length ? Math.min.apply(null, mesesComDados) : ultMes;
+  // contagem de um mês; no mês em curso o anterior é cortado ao mesmo dia
+  function conta(lista, a, m, corte){
+    var ini = new Date(a, m, 1).getTime(), fim = corte ? Math.min(new Date(a, m, corte + 1).getTime(), new Date(a, m + 1, 1).getTime()) : new Date(a, m + 1, 1).getTime();
+    return lista.filter(function(r){ return r.t >= ini && r.t < fim; }).length;
+  }
+  function linha(nome, sub, lista, total){
+    var h = '<tr' + (total ? ' style="background:#f6f4fa;font-weight:600"' : '') + '><td style="white-space:nowrap">' + nome + (sub ? '<br><span class="muted">' + sub + '</span>' : '') + '</td>', tot = 0;
+    for (var m = priMes; m <= ultMes; m++){
+      var emCurso = ano === anoAtual && m === agora.getMonth();
+      var n = conta(lista, ano, m), ant = conta(lista, ano, m - 1, emCurso ? dia : 0);
+      tot += n;
+      h += '<td style="text-align:center' + (emCurso ? ';background:#fbf8e8' : '') + '"><b>' + n + '</b>' + dif(n, ant) + '</td>';
+    }
+    return h + '<td style="text-align:center;background:#ece8f4"><b>' + tot + '</b></td></tr>';
+  }
+  var cab = '<tr><th>Balcão / colaborador</th>';
+  for (var m = priMes; m <= ultMes; m++) cab += '<th style="text-align:center">' + MES3[m] + (ano === anoAtual && m === agora.getMonth() ? '*' : '') + '</th>';
+  var h = cab + '<th style="text-align:center">Total</th></tr>';
+  Object.keys(CFG.balcoes).forEach(function(id){
+    var b = CFG.balcoes[id], doB = base.filter(function(r){ return r.b === id; });
+    h += linha('<b>Balcão ' + esc(b.nome) + '</b>', '', doB, true);
+    if (b.equipa.length > 1) b.equipa.forEach(function(c){ h += linha('&nbsp;&nbsp;' + esc(c.nome), '', doB.filter(function(r){ return r.c === c.id; })); });
+  });
+  h += linha('<b>Total 4 balcões</b>', '', base, true);
+  $('tVol').innerHTML = h;
+  // semana em curso vs mesmos dias da semana anterior
+  var h0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate()), seg = new Date(h0.getTime() - ((h0.getDay() + 6) % 7) * 864e5).getTime(), fim = h0.getTime() + 864e5;
+  var sem = base.filter(function(r){ return r.t >= seg && r.t < fim; }).length, semA = base.filter(function(r){ return r.t >= seg - 7 * 864e5 && r.t < fim - 7 * 864e5; }).length;
+  var mesN = conta(base, anoAtual, agora.getMonth()), mesA = conta(base, anoAtual, agora.getMonth() - 1, dia);
+  function txt(n, a){ var d = n - a; return '<b style="color:' + (d > 0 ? '#1e7b46' : d < 0 ? '#a32d2d' : '#6b6880') + '">' + (d > 0 ? '▲ +' + d : d < 0 ? '▼ −' + (-d) : '= igual') + '</b>'; }
+  $('vResumo').innerHTML = 'Esta semana: <b>' + sem + '</b> ' + txt(sem, semA) + ' vs mesmos dias da semana anterior (' + semA + ') · ' +
+    MES3[agora.getMonth()] + ' até hoje: <b>' + mesN + '</b> ' + txt(mesN, mesA) + ' vs ' + MES3[(agora.getMonth() + 11) % 12] + ' até dia ' + dia + ' (' + mesA + ')';
+}
+
 function render(){
   var todas = filtrar(), rows = semTestes(todas), ids = Object.keys(CFG.balcoes), fb = $('fb').value, fr = $('fr').value;
   var h = '';
@@ -238,9 +294,11 @@ function render(){
              : '<button class="tb" data-id="' + esc(r.id) + '" data-v="1" style="font-size:12px;padding:4px 8px">Marcar como teste</button>') + '</td></tr>';
   });
   $('tLista').innerHTML = tl;
+  volume();
   if (EXTRA && EXTRA.render) EXTRA.render();
 }
 ['per', 'fb', 'fr'].forEach(function(id){ $(id).onchange = render; });
+$('vAno').onchange = volume;
 
 
 $('tLista').onclick = function(e){

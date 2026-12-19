@@ -1067,7 +1067,7 @@ function buildGrupo(){
     +'<div class="sdiv"></div>'
     // Pack section
     +'<div class="stag">Tipos de Pack Vendidos</div>'
-    +'<div class="sti" style="margin-bottom:10px">Smart · Relax · Courtesy · Jan–Mai 2026 vs 2025</div>'
+    +'<div class="sti" style="margin-bottom:10px">Smart · Relax · Courtesy · 2026 vs 2025</div>'
     +'<div class="kr" style="grid-template-columns:repeat(4,1fr)">'+kPacks+'</div>'
     +'<div class="cg2">'
       +'<div class="cb"><h4>💊 Tipo de Pack — Nº Vendidos (2026 vs 2025)</h4><div class="csub">Smart · Relax · Courtesy por balcão</div><div style="height:220px"><canvas id="g-pack-comp"></canvas></div></div>'
@@ -1851,17 +1851,38 @@ function setYear(y,btn){
     for(var y=alvo;y>2026;y--){if(tem(y))return y;}
     return 2026;
   }
+  /* Packs por mês: reparte o total anual da folha pelos meses (pelo nº de seguros de cada mês)
+     sem arredondamentos a mais, para a soma dos meses dar exatamente o total da folha. */
+  function acertaPacks(d){
+    try{
+      if(!d||!d.data||!d.packs)return;
+      BL.forEach(function(b){var pk=d.packs[b],db=d.data[b];if(!pk||!db)return;
+        [['m26',''],['m25','25']].forEach(function(par){var yk=par[0],suf=par[1],Y=db[yk];if(!Y)return;
+          var w=MK.map(function(m){return Y[m]?(+Y[m].seg||0):0;}),W=w.reduce(function(a,x){return a+x;},0);if(!W)return;
+          ['smart','relax','courtesy'].forEach(function(f){var T=pk[f+suf];if(T==null||isNaN(T))return;T=Math.round(+T);
+            var raw=w.map(function(x){return T*x/W;}),fl=raw.map(Math.floor),rest=T-fl.reduce(function(a,x){return a+x;},0);
+            raw.map(function(x,i){return [x-fl[i],i];}).sort(function(a,b2){return b2[0]-a[0];}).slice(0,Math.max(0,rest)).forEach(function(o){fl[o[1]]++;});
+            MK.forEach(function(m,i){if(Y[m])Y[m][f]=fl[i];});});});});
+    }catch(e){}
+  }
   function preparaAnos(d){
     if(!d||!d.data)return d;
     var yb=escolheAno(d);window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
-    if(yb===2026)return d;
+    if(yb===2026){acertaPacks(d);return d;}
     var nd={},tot=0;
     BL.forEach(function(b){var r=d.data[b];nd[b]={m25:r[k(yb-1)],m26:r[k(yb)]};
       MK.forEach(function(m){var x=r[k(yb-1)]&&r[k(yb-1)][m];tot+=x?(+x.fat||0):0;});});
     var o={};for(var key in d)o[key]=d[key];
     o.data=nd;o.fat2025_anual=tot||d.fat2025_anual;
+    acertaPacks(o);
     return o;
   }
+  /* Resultado F2M: compara só os meses já fechados pela contabilidade no ano atual
+     (ex.: em Dezembro, Jan–Nov de 2026 contra Jan–Nov de 2025). */
+  if(typeof sumB==='function'){var _sb=sumB;sumB=function(b,yr,f){
+    if(f!=='res')return _sb(b,yr,f);
+    var fech=MK.filter(function(m){return BL.some(function(x){var r=S.data[x]&&S.data[x].m26&&S.data[x].m26[m];return r&&+r.res;});});
+    return getM().filter(function(m){return fech.indexOf(m)>=0;}).reduce(function(s,m){var r=S.data[b][yr][m];return s+(r?+r.res||0:0);},0);};}
   // Prémios 2026 continua a receber os dados reais de 2026, mesmo depois da troca de ano
   if(typeof premPayload==='function'){var _pp=premPayload;premPayload=function(){
     if(!S.raw||window.ANO_ATUAL===2026)return _pp();

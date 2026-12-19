@@ -308,6 +308,13 @@ footer{border-top-color:var(--c-line);color:var(--c-mut)}
 .tb-voltar:hover{background:#f1edff}
 #db.prem-mode .tb-voltar{display:inline-flex}
 #db.prem-mode .tb-pill,#db.prem-mode .btn-rl{display:none}
+/* v6 (19/12): barra dos períodos maior e mais legível */
+.pbar{padding:9px 18px;gap:6px}
+.plbl{font-size:10.5px;letter-spacing:1.2px}
+.pb{font-size:13px;padding:6px 13px;font-weight:600}
+.pb.active{font-weight:700}
+.ptxt{font-size:12px}
+.psep{height:20px}
 /* v5 (19/12): um pouco mais claro; separadores de cima sempre todos visíveis, sem deslizar */
 :root{--c-bg:#2b1f56;--c-card:#372a68;--c-card2:#403177;--c-line:#5a4aa6;--c-mut:#c4bce0}
 .pbar{background:#32255f}
@@ -1892,11 +1899,11 @@ function setYear(y,btn){
       setTimeout(function(){
         ini(d,label);
         repoe(est);
-        setTimeout(rfFecha,250);
-      },450);
+        setTimeout(rfFecha,200);
+      },250);
       return;
     }
-    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){ini(d,label);cur=0;},650);}
+    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){ini(d,label);cur=0;},250);}
     else{var e2=guarda();ini(d,label);repoe(e2);}
   };
   var lb=document.getElementById('lb');

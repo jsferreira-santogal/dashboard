@@ -1792,6 +1792,15 @@ function setYear(y,btn){
   function para(){if(tm){clearInterval(tm);tm=null;}}
   var _pg=pg;
   var rf=null,rfCur=0,rfTm=null,rfEstado=null;
+  function guarda(){return {panel:S.panel,p:S.p,months:Array.from(S.months||[]),y:window.scrollY};}
+  function repoe(est){
+    try{
+      if(!est)return;
+      if(est.panel&&est.panel!=='grupo'&&est.panel!=='premios'&&document.getElementById('p-'+est.panel))showPanel(est.panel);
+      if(est.p==='custom'&&est.months.length){est.months.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});}
+      window.scrollTo(0,est.y||0);
+    }catch(e){}
+  }
   function rfPinta(p){var f=document.getElementById('rfLf');if(f)f.style.width=p.toFixed(1)+'%';var t=document.getElementById('rfPct');if(t)t.textContent=Math.round(p)+'%';}
   function rfFecha(){if(rfTm){clearInterval(rfTm);rfTm=null;}var o=document.getElementById('rfPop');if(o)o.classList.remove('on');rf=null;}
   window.__rfAtualiza=function(){
@@ -1800,7 +1809,7 @@ function setYear(y,btn){
     if(!o){o=document.createElement('div');o.id='rfPop';o.setAttribute('role','dialog');o.setAttribute('aria-live','polite');
       o.innerHTML='<div class="rf-box"><div class="rf-t">A atualizar o dashboard…</div><div class="rf-lb"><div class="rf-lf" id="rfLf"></div></div><div class="rf-m" id="rfM">A ligar ao Google Sheets…</div><div class="rf-p" id="rfPct">0%</div></div>';
       document.body.appendChild(o);}
-    rfEstado={panel:S.panel,p:S.p,months:Array.from(S.months||[]),y:window.scrollY};
+    rfEstado=guarda();
     rf=true;rfCur=0;rfPinta(0);document.getElementById('rfM').textContent='A ligar ao Google Sheets…';
     requestAnimationFrame(function(){o.classList.add('on');});
     rfTm=setInterval(function(){rfCur+=(94-rfCur)*0.04;rfPinta(rfCur);},120);
@@ -1820,25 +1829,70 @@ function setYear(y,btn){
     if(!tm&&upVisivel())tm=setInterval(function(){if(!upVisivel()){para();return;}cur+=(94-cur)*0.04;pinta(cur);},120);
   };
   var _init=initData;
+  /* ── ANOS (preparado para 2027) ──
+     Até 31/12/2026 compara 2025 vs 2026. A partir de 1 de Janeiro de 2027 passa a 2026 vs 2027,
+     desde que o Google Sheets já envie os dados de 2027 (m27). Por dentro, o ano anterior fica sempre em "m25"
+     e o ano atual em "m26"; os textos no ecrã é que mostram os anos certos. Para ver antes do tempo: ?ano=2027 no endereço. */
+  window.ANO_ATUAL=2026;window.ANO_ANT=2025;S.raw=null;
+  function k(y){return 'm'+String(y).slice(-2);}
+  function escolheAno(d){
+    var hoje=new Date().getFullYear(),f=(location.search.match(/[?&]ano=(\d{4})/)||[])[1],alvo=f?+f:hoje;
+    var tem=function(y){return d&&d.data&&BL.every(function(b){return d.data[b]&&d.data[b][k(y)]&&d.data[b][k(y-1)];});};
+    for(var y=alvo;y>2026;y--){if(tem(y))return y;}
+    return 2026;
+  }
+  function preparaAnos(d){
+    if(!d||!d.data)return d;
+    var yb=escolheAno(d);window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
+    if(yb===2026)return d;
+    var nd={},tot=0;
+    BL.forEach(function(b){var r=d.data[b];nd[b]={m25:r[k(yb-1)],m26:r[k(yb)]};
+      MK.forEach(function(m){var x=r[k(yb-1)]&&r[k(yb-1)][m];tot+=x?(+x.fat||0):0;});});
+    var o={};for(var key in d)o[key]=d[key];
+    o.data=nd;o.fat2025_anual=tot||d.fat2025_anual;
+    return o;
+  }
+  // Prémios 2026 continua a receber os dados reais de 2026, mesmo depois da troca de ano
+  if(typeof premPayload==='function'){var _pp=premPayload;premPayload=function(){
+    if(!S.raw||window.ANO_ATUAL===2026)return _pp();
+    var keep=S.data;S.data={};BL.forEach(function(b){S.data[b]={m26:S.raw[b]&&S.raw[b].m26};});
+    try{return _pp();}finally{S.data=keep;}};}
+  // Textos e gráficos com os anos certos (só quando já estamos em 2027 ou depois)
+  function trocaAnos(s){if(window.ANO_ATUAL===2026||typeof s!=='string')return s;
+    return s.replace(/\b(2025|2026)\b/g,function(m){return m==='2025'?String(window.ANO_ANT):String(window.ANO_ATUAL);});}
+  if(typeof mkC==='function'){var _mk=mkC;mkC=function(id,type,data,opts){
+    if(window.ANO_ATUAL!==2026&&data){
+      if(Array.isArray(data.labels))data.labels=data.labels.map(function(l){return typeof l==='string'?trocaAnos(l):l;});
+      (data.datasets||[]).forEach(function(ds){if(typeof ds.label==='string')ds.label=trocaAnos(ds.label);});}
+    return _mk(id,type,data,opts);};}
+  function trataNo(n){
+    if(window.ANO_ATUAL===2026)return;
+    if(n.nodeType===3){
+      if(n.__anoFeito===n.nodeValue)return;
+      var p=n.parentNode;if(!p||p.closest&&p.closest('#p-contab,#p-premios,.topbar,script,style'))return;
+      var v=trocaAnos(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;n.__anoFeito=n.nodeValue;return;}
+    if(n.nodeType===1){if(n.matches&&n.matches('#p-contab,#p-premios,.topbar,script,style'))return;
+      var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),t;while((t=w.nextNode()))trataNo(t);}
+  }
+  var dbEl=document.getElementById('db');
+  if(dbEl&&window.MutationObserver){new MutationObserver(function(ms){if(window.ANO_ATUAL===2026)return;
+    ms.forEach(function(m){if(m.type==='characterData')trataNo(m.target);else m.addedNodes.forEach(trataNo);});})
+    .observe(dbEl,{childList:true,subtree:true,characterData:true});}
   initData=function(d,label){
+    d=preparaAnos(d);
+    var ini=function(a,b){_init(a,b);if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);};
     if(rf){
       if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);
       var est=rfEstado;
       setTimeout(function(){
-        _init(d,label);
-        try{
-          if(est){
-            if(est.panel&&est.panel!=='grupo'&&est.panel!=='premios'&&document.getElementById('p-'+est.panel))showPanel(est.panel);
-            if(est.p==='custom'&&est.months.length){est.months.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});}
-            window.scrollTo(0,est.y||0);
-          }
-        }catch(e){}
+        ini(d,label);
+        repoe(est);
         setTimeout(rfFecha,250);
       },450);
       return;
     }
-    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){_init(d,label);cur=0;},650);}
-    else _init(d,label);
+    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){ini(d,label);cur=0;},650);}
+    else{var e2=guarda();ini(d,label);repoe(e2);}
   };
   var lb=document.getElementById('lb');
   if(lb&&lb.style.display==='block'&&upVisivel()){var w=parseFloat((document.getElementById('lf')||{}).style&&document.getElementById('lf').style.width)||10;pg(Math.max(w,10));}

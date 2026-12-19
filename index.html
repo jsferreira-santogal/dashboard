@@ -1448,7 +1448,7 @@ function premEnsureLoaded(){
   if(!f||f.getAttribute('src')) return;
   var ld=document.getElementById('premLoad');
   f.addEventListener('load',function(){if(ld) ld.style.display='none';});
-  f.setAttribute('src','premios/index.html');
+  f.setAttribute('src','premios/index.html?v=20261219b'); /* mudar o v= sempre que o Prémios mudar, para o browser não usar uma cópia antiga */
   premLoadRep();
 }
 

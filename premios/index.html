@@ -3258,5 +3258,134 @@ renderPNL();
 renderReparacoes();
 renderProjecao();
 </script>
+<script>
+// ══ LIGAÇÃO AO DASHBOARD DELUXE — dados ao dia (dez. 2026) ══
+// Só funciona quando o Prémios está aberto dentro do Deluxe (separador "🏆 Prémios 2026").
+// REGRA: os meses fechados embutidos neste ficheiro NUNCA são alterados. Só os meses do trimestre
+// que ainda não estão fechados (hoje: Dezembro) entram "ao dia · provisório", vindos do Deluxe/Google Sheets.
+(function(){
+  if(window.parent===window) return;                       // aberto sozinho (/premios/) → fica tudo como está
+  const CLOSED26=new Set(Object.keys(DATA.m[2026]));        // meses fechados embutidos
+  const SEG_CLOSED26=new Set(Object.keys(DATA.segFat[2026]||{}));
+  const MLBL={OUTUBRO:'Out',NOVEMBRO:'Nov',DEZEMBRO:'Dez'};
+  const MNOME={OUTUBRO:'Outubro',NOVEMBRO:'Novembro',DEZEMBRO:'Dezembro'};
+  let live=[], asOf=null;
+  const p2=n=>String(n).padStart(2,'0');
+  const quando=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1)+' às '+p2(d.getHours())+':'+p2(d.getMinutes());
+  const okRow=r=>r&&DATA.branches.every(b=>r[b]&&isFinite(r[b].fat)&&isFinite(r[b].custo)&&isFinite(r[b].contratos)&&isFinite(r[b].ocup));
+
+  const css=document.createElement('style');
+  css.textContent=`.live-strip{margin:22px auto 0;max-width:980px;border:1px solid rgba(255,193,7,.55);background:linear-gradient(90deg,rgba(255,193,7,.12),rgba(139,92,246,.14));border-radius:14px;padding:14px 18px;text-align:left}
+  .live-strip .ls-h{font-size:12px;font-weight:800;letter-spacing:.06em;color:#FFC107;text-transform:uppercase;margin-bottom:10px}
+  .live-strip .ls-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .live-strip .ls-v{font-size:20px;font-weight:800;color:#fff}.live-strip .ls-l{font-size:11.5px;color:var(--text-muted,#aeb3ea)}
+  .live-strip .ls-n{font-size:11.5px;color:var(--text-muted,#aeb3ea);margin-top:10px;line-height:1.45}
+  @media(max-width:640px){#month-toggle-q4{flex-wrap:wrap;justify-content:center}}
+  .live-tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:700;color:#1a1033;background:#FFC107;vertical-align:middle}`;
+  document.head.appendChild(css);
+
+  function renderQ4Live(){
+    if(!live.length) return;
+    const fechados=DATA.q4Closed, todos=fechados.concat(live);
+    const lbl=todos.map(m=>MLBL[m]).join('–').replace(/^(\w+)–.*–(\w+)$/,'$1–$2');
+    const liveNome=live.map(m=>MNOME[m]).join(' e ');
+    const at=asOf?quando(asOf):'';
+    // ── Resumo Q4: faixa "ao dia" (os números fechados Out–Nov ficam como estão) ──
+    const hero=document.querySelector('#view-resumoq4 .hero');
+    if(hero){
+      let el=document.getElementById('q4-live-strip');
+      if(!el){ el=document.createElement('div'); el.id='q4-live-strip'; el.className='live-strip'; const st=hero.querySelector('.subtitle'); hero.insertBefore(el, st?st.nextSibling:null); }
+      const st=hero.querySelector('.subtitle');
+      if(st) st.textContent=`Cacém, Cascais, Loures e Lisboa — ${fechados.map(m=>MNOME[m]).join(' e ')} fechados, comparados com os mesmos meses de 2025. ${liveNome} já aparece ao dia (provisório) e passa a fechado quando fechar.`;
+      const fLive=sumTotal(2026,live,'fat'), fQ4=sumTotal(2026,todos,'fat');
+      const cLive=sumTotal(2026,live,'contratos'), sLive=sumTotal(2026,live,'seguros');
+      el.innerHTML=`<div class="ls-h">⏱ ${liveNome} ao dia · provisório · atualizado ${at}</div>
+        <div class="ls-g">
+          <div><div class="ls-v">${fmtEUR(fLive)}</div><div class="ls-l">Faturação ${liveNome} (até agora)</div></div>
+          <div><div class="ls-v">${fmtEUR(fQ4)}</div><div class="ls-l">Faturação Q4 ao dia (${lbl})</div></div>
+          <div><div class="ls-v">${cLive}</div><div class="ls-l">Contratos ${liveNome} (até agora)</div></div>
+          <div><div class="ls-v">${sLive}</div><div class="ls-l">Seguros ${liveNome} (até agora)</div></div>
+        </div>
+        <div class="ls-n">Vem do Dashboard Deluxe (Google Sheets) e atualiza sozinho. Os números acima desta faixa são os meses fechados (${fechados.map(m=>MNOME[m]).join(' e ')}). Não há comparação com 2025 enquanto ${liveNome} estiver a decorrer.</div>`;
+    }
+    // ── Vencedor Q4: líder provisório com Dezembro ao dia + corrida anual Jan–Dez ao dia ──
+    const sq=DATA.q4Closed, sa=DATA.acumMonths;
+    try{ DATA.q4Closed=todos; DATA.acumMonths=sa.concat(live.filter(m=>!sa.includes(m))); renderVencedorQ4(); }
+    finally{ DATA.q4Closed=sq; DATA.acumMonths=sa; }
+    const v=document.getElementById('view-vencedorq4');
+    if(v){
+      const sub=v.querySelector('.sec-head .subtitle');
+      if(sub) sub.innerHTML=`Classificação provisória: ${fechados.map(m=>MNOME[m]).join(' e ')} fechados + <b style="color:#FFC107;">${liveNome} ao dia</b> (atualizado ${at}). O vencedor do trimestre só fica definido quando ${liveNome} estiver fechado.`;
+      const tag=v.querySelector('.winner-tag');
+      if(tag) tag.textContent=`Maior faturação em ${lbl} entre os 4 balcões (${liveNome} ao dia, provisório). Reconhecimento simbólico, sem valor monetário associado.`;
+      const note=v.querySelector('.prize-card .note');
+      if(note) note.innerHTML=`Prémio Maior Faturação 2026 — atribuído em Dezembro, ao balcão com maior faturação acumulada no ano completo. Posição atual com base no acumulado Jan–Nov 2026 (fechado) + <b style="color:#FFC107;">${liveNome} ao dia</b>:`;
+    }
+    // ── Q4 em Detalhe: botão do mês ao dia ──
+    const dsub=document.querySelector('#view-q4detalhe .sec-head .subtitle');
+    if(dsub) dsub.textContent=`${fechados.map(m=>MNOME[m]).join(' e ')} 2026 fechados, comparados com os mesmos meses de 2025, balcão a balcão. ${liveNome} ao dia (provisório, atualizado ${at}) — o "Acumulado Q4" continua só com os meses fechados.`;
+    const tg=document.getElementById('month-toggle-q4');
+    if(tg){
+      live.forEach(m=>{
+        if(tg.querySelector(`[data-month="${m}"]`)) return;
+        const b=document.createElement('button'); b.className='month-btn-q4'; b.dataset.month=m; b.dataset.live='1';
+        b.innerHTML=`${MNOME[m]} <span class="live-tag">ao dia</span>`;
+        b.addEventListener('click',()=>{ tg.querySelectorAll('.month-btn-q4').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderLiveMonth(m); });
+        const tot=tg.querySelector('[data-month="Q4TOTAL"]'); tg.insertBefore(b,tot||null);
+      });
+      const act=tg.querySelector('.month-btn-q4.active');
+      if(act&&act.dataset.live) renderLiveMonth(act.dataset.month);
+    }
+  }
+  function renderLiveMonth(m){
+    renderMensalQ4(m);
+    const at=asOf?quando(asOf):'';
+    document.querySelectorAll('#month-grid-q4 .b-card').forEach((card,i)=>{
+      const b=DATA.branches[i], vs=card.querySelector('.vs');
+      const d25=DATA.m[2025][m]&&DATA.m[2025][m][b];
+      if(vs) vs.innerHTML=`<span style="color:#FFC107;font-weight:700;">ao dia · ${at}</span> &nbsp;<span style="opacity:.7;">${MNOME[m]} 2025 completo: ${d25?fmtEUR(d25.fat):'—'}</span>`;
+    });
+  }
+
+  function applyRep(rep, repAt){
+    if(!rep) return;
+    const ok=DATA.branches.every(b=>rep[b]&&[rep[b].n,rep[b].nSeguro,rep[b].apurado,rep[b].recebido].every(x=>typeof x==='number'&&isFinite(x)));
+    if(!ok) return;
+    DATA.branches.forEach(b=>{
+      const r=rep[b];
+      Object.assign(REP.totals2026[b],{n:r.n,nSeguro:r.nSeguro,nSemSeguro:r.n-r.nSeguro,apurado:r.apurado,recebido:r.recebido});
+    });
+    renderReparacoes();
+    const head=document.querySelector('#view-reparacoes .sec-head');
+    if(head){
+      let el=document.getElementById('rep-live-note');
+      if(!el){ el=document.createElement('div'); el.id='rep-live-note'; el.className='live-strip'; el.style.maxWidth='none'; head.appendChild(el); }
+      el.innerHTML=`<div class="ls-h" style="margin:0;">⏱ Processos, Apurado e Recebido 2026 ao dia · Google Sheets "REPARAÇÕES F2M-INSURANCE 2026" · atualizado ${repAt?quando(repAt):''}</div>
+        <div class="ls-n">Os Recondicionamentos continuam com os valores embutidos (Jan–Nov), até serem confirmados.</div>`;
+    }
+  }
+
+  function apply(p){
+    if(!p||!p.months) return;
+    asOf=p.asOf?new Date(p.asOf):new Date();
+    live=[];
+    DATA.q4Months.forEach(m=>{
+      if(CLOSED26.has(m)) return;                           // mês fechado: nunca é tocado
+      const r=p.months[m]; if(!okRow(r)) return;
+      DATA.m[2026][m]=JSON.parse(JSON.stringify(r));
+      if(!SEG_CLOSED26.has(m)&&p.segFat&&p.segFat[m]) DATA.segFat[2026][m]=Object.assign({},p.segFat[m]);
+      live.push(m);
+    });
+    renderQ4Live();
+    applyRep(p.rep, p.repAt?new Date(p.repAt):null);
+  }
+
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent) return;
+    const d=e.data; if(d&&d.type==='deluxe-live'){ try{ apply(d.payload); }catch(err){ console.error('Prémios · dados ao dia:',err); } }
+  });
+  try{ window.parent.postMessage({type:'premios-ready'},'*'); }catch(e){}
+})();
+</script>
 </body>
 </html>

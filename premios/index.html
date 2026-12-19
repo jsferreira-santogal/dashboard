@@ -652,6 +652,7 @@
   #slv-err{position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; color:#fff; font:600 18px 'Inter',sans-serif; padding:30px;}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(window.parent!==window)document.documentElement.classList.add("em-deluxe");</script>
 <style id="tema-central">
 /* ══ TEMA "CENTRAL DE PROGRAMAS" (dez. 2026) · só aparência ══
    Paleta, letra e fundos iguais à Central de Programas. Não muda dados, contas nem posições.
@@ -691,6 +692,10 @@ body{font-family:Barlow,'Inter',system-ui,sans-serif;font-size-adjust:.55;backgr
 body{background:#251a4b}
 .tabs{background:rgba(37,26,75,.92)}
 .tab-btn,.month-btn,.month-btn-q1,.month-btn-q3,.month-btn-q4,.pj-pill{background:#3a2c6c;border-color:#5a4aa6}
+/* Dentro do Deluxe: sem a barra de cima do Prémios (o Deluxe já tem a sua) */
+.em-deluxe .topbar{display:none}
+.em-deluxe .tabs{top:0;align-items:center}
+.em-deluxe .tabs .badge-sim{margin-left:auto;font-size:10.5px;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -3427,6 +3432,9 @@ renderProjecao();
   });
   try{ window.parent.postMessage({type:'premios-ready'},'*'); }catch(e){}
 })();
+</script>
+<script>
+(function(){if(window.parent===window)return;var b=document.querySelector('.topbar .badge-sim'),t=document.getElementById('tabs');if(b&&t&&!t.querySelector('.badge-sim'))t.appendChild(b.cloneNode(true));})();
 </script>
 </body>
 </html>

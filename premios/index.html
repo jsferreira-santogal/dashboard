@@ -673,6 +673,19 @@ body{font-family:Barlow,'Inter',system-ui,sans-serif;font-size-adjust:.55;backgr
 .intro-sub{color:#d9d0f2}
 .intro-btn{font-family:Poppins,system-ui,sans-serif;font-weight:600}
 .hero-stat,.pending-card{border-radius:16px}
+/* v3 (19/12): mesmas cores e botões do Deluxe / Central */
+:root{--glow-cyan:#2fcb8c;--glow-violet:#1f5fe0}
+.intro-title em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:rgba(255,255,255,.82);-webkit-text-fill-color:currentColor}
+.intro-btn,.pulse-cta,#cer3 .cer3-next,.apr-go{background:#1f5fe0;color:#fff;border-radius:10px;animation:none;box-shadow:0 10px 26px -10px rgba(31,95,224,.9)}
+.intro-btn:hover,.pulse-cta:hover,#cer3 .cer3-next:hover,.apr-go:hover{background:#2f6ff0;box-shadow:0 12px 28px -10px rgba(31,95,224,1)}
+.cer-open-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;box-shadow:none}
+.cer-open-btn:hover{background:rgba(255,255,255,.2)}
+.ddv-badge{background:#fff;color:#1e0046;box-shadow:none;animation:none;border-radius:10px}
+.month-btn,.month-btn-q1,.month-btn-q3,.month-btn-q4,.pj-pill{background:#2f2257;border-color:#4b3b80;color:#fff;border-radius:10px}
+.month-btn.active,.month-btn-q1.active,.month-btn-q3.active,.month-btn-q4.active,.pj-pill.sel{background:#fff;color:#1e0046;border-color:#fff;box-shadow:inset 0 -3px 0 #2fcb8c}
+.pj-b.y26{background:linear-gradient(180deg,#2fcb8c,#1f5fe0)}
+@keyframes textGlow{0%,100%{text-shadow:0 0 6px rgba(47,203,140,.35)}50%{text-shadow:0 0 18px rgba(47,203,140,.6),0 0 34px rgba(31,95,224,.45)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,203,140,.45)}70%{box-shadow:0 0 0 16px rgba(47,203,140,0)}100%{box-shadow:0 0 0 0 rgba(47,203,140,0)}}
 </style>
 </head>
 <body>

@@ -294,6 +294,8 @@ footer{border-top-color:var(--c-line);color:var(--c-mut)}
 .gs-toggle{background:none;border:1px solid rgba(255,255,255,.28);color:#d9d0f2;border-radius:99px;padding:6px 14px;font:500 13px Barlow,system-ui,sans-serif;cursor:pointer}
 .gs-toggle:hover{background:rgba(255,255,255,.1);color:#fff}
 .lb{margin-top:20px}
+.topbar .tb-brand{border-radius:10px;padding:4px 6px;margin:0 -6px;transition:background .15s}
+.topbar .tb-brand:hover{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -1777,6 +1779,9 @@ function setYear(y,btn){
   if(gp&&!document.getElementById('gsToggle')){var b=document.createElement('button');b.type='button';b.id='gsToggle';b.className='gs-toggle';b.textContent='⚙ Ligação ao Google Sheets';
     b.onclick=function(){var a=up.classList.toggle('gs-aberto');b.textContent=a?'✕ Fechar ligação':'⚙ Ligação ao Google Sheets';};gp.parentNode.insertBefore(b,gp);}
   window.__abreGS=function(){if(up&&!up.classList.contains('gs-aberto')){var t=document.getElementById('gsToggle');if(t)t.click();}};
+  var br=document.querySelector('.topbar .tb-brand');
+  if(br&&!br.dataset.rf){br.dataset.rf='1';br.title='Atualizar o dashboard';br.style.cursor='pointer';br.setAttribute('role','button');br.tabIndex=0;
+    var rf=function(){location.reload();};br.addEventListener('click',rf);br.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();rf();}});}
   var lm=document.getElementById('lm');
   if(lm&&!document.getElementById('lpct')){var s=document.createElement('div');s.id='lpct';s.style.cssText='font:600 15px Poppins,system-ui,sans-serif;color:#fff;opacity:.85;margin-top:6px;min-height:20px;font-variant-numeric:tabular-nums';lm.parentNode.insertBefore(s,lm.nextSibling);}
 })();

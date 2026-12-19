@@ -5,6 +5,9 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free2Move Rent — Dashboard Deluxe 2026</title>
+<script>/* ?ano=2027 no endereço: pede ao Google Sheets os dados desse ano (pré-visualização) */
+(function(){var a=(location.search.match(/[?&]ano=(\d{4})/)||[])[1];if(!a||!window.fetch)return;var f=window.fetch;
+window.fetch=function(u,o){if(typeof u==='string'&&u.indexOf('script.google.com')>=0&&!/[?&]ano=/.test(u))u+=(u.indexOf('?')>=0?'&':'?')+'ano='+a;return f.call(this,u,o);};})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -1879,8 +1882,10 @@ function setYear(y,btn){
     ms.forEach(function(m){if(m.type==='characterData')trataNo(m.target);else m.addedNodes.forEach(trataNo);});})
     .observe(dbEl,{childList:true,subtree:true,characterData:true});}
   initData=function(d,label){
+    var verD=d&&d._meta&&d._meta.versao;
     d=preparaAnos(d);
-    var ini=function(a,b){_init(a,b);if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);};
+    var ini=function(a,b){_init(a,b);if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);
+      var pl=document.querySelector('.tb-pill');if(pl)pl.title='Dados do Google Sheets: '+(verD||'versão antiga (sem número)')+' · anos '+window.ANO_ANT+' e '+window.ANO_ATUAL;};
     if(rf){
       if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);
       var est=rfEstado;

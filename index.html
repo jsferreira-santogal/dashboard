@@ -296,6 +296,14 @@ footer{border-top-color:var(--c-line);color:var(--c-mut)}
 .lb{margin-top:20px}
 .topbar .tb-brand{border-radius:10px;padding:4px 6px;margin:0 -6px;transition:background .15s}
 .topbar .tb-brand:hover{background:rgba(255,255,255,.12)}
+#rfPop{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,10,34,.35);backdrop-filter:blur(1.5px);opacity:0;pointer-events:none;transition:opacity .2s}
+#rfPop.on{opacity:1;pointer-events:auto}
+.rf-box{width:min(520px,100%);background:#1e0046 var(--c-img) center bottom/cover no-repeat;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px 24px 20px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.rf-t{font:700 19px Poppins,system-ui,sans-serif;color:#fff;margin-bottom:14px}
+.rf-lb{height:18px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.4)}
+.rf-lf{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c-grn),var(--c-blue),var(--c-grn));background-size:200% 100%;animation:lfShine 1.3s linear infinite;transition:width .35s ease-out;box-shadow:0 0 22px rgba(47,203,140,.6)}
+.rf-m{margin-top:12px;font:600 14px Barlow,system-ui,sans-serif;color:#fff}
+.rf-p{margin-top:2px;font:600 14px Poppins,system-ui,sans-serif;color:#d9d0f2;font-variant-numeric:tabular-nums}
 /* v4 (19/12): ainda mais claro */
 :root{--c-bg:#251a4b;--c-card:#31245e;--c-card2:#3a2c6c;--c-line:#52439a;--c-mut:#bdb4da}
 body::before{background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(47,203,140,.12),transparent 60%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(31,95,224,.18),transparent 65%),var(--c-bg)}
@@ -1766,7 +1774,28 @@ function setYear(y,btn){
   function pinta(p){var f=document.getElementById('lf');if(f)f.style.width=p.toFixed(1)+'%';var t=document.getElementById('lpct');if(t)t.textContent=Math.round(p)+'%';}
   function para(){if(tm){clearInterval(tm);tm=null;}}
   var _pg=pg;
+  var rf=null,rfCur=0,rfTm=null,rfEstado=null;
+  function rfPinta(p){var f=document.getElementById('rfLf');if(f)f.style.width=p.toFixed(1)+'%';var t=document.getElementById('rfPct');if(t)t.textContent=Math.round(p)+'%';}
+  function rfFecha(){if(rfTm){clearInterval(rfTm);rfTm=null;}var o=document.getElementById('rfPop');if(o)o.classList.remove('on');rf=null;}
+  window.__rfAtualiza=function(){
+    if(rf)return;
+    var o=document.getElementById('rfPop');
+    if(!o){o=document.createElement('div');o.id='rfPop';o.setAttribute('role','dialog');o.setAttribute('aria-live','polite');
+      o.innerHTML='<div class="rf-box"><div class="rf-t">A atualizar o dashboard…</div><div class="rf-lb"><div class="rf-lf" id="rfLf"></div></div><div class="rf-m" id="rfM">A ligar ao Google Sheets…</div><div class="rf-p" id="rfPct">0%</div></div>';
+      document.body.appendChild(o);}
+    rfEstado={panel:S.panel,p:S.p,months:Array.from(S.months||[]),y:window.scrollY};
+    rf=true;rfCur=0;rfPinta(0);document.getElementById('rfM').textContent='A ligar ao Google Sheets…';
+    requestAnimationFrame(function(){o.classList.add('on');});
+    rfTm=setInterval(function(){rfCur+=(94-rfCur)*0.04;rfPinta(rfCur);},120);
+    loadFromGSheets(true);
+  };
   pg=function(p,m){
+    if(rf){
+      if(m)document.getElementById('rfM').textContent=m;
+      if(p<=0){var mm=document.getElementById('rfM');mm.textContent='Não foi possível atualizar agora. Continuas com os dados que já tinhas.';if(rfTm){clearInterval(rfTm);rfTm=null;}setTimeout(rfFecha,2600);return;}
+      if(p>=100){if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);return;}
+      rfCur=Math.max(rfCur,p);rfPinta(rfCur);return;
+    }
     _pg(p,m);
     if(p<=0){para();cur=0;if(window.__abreGS&&upVisivel())__abreGS();var t=document.getElementById('lpct');if(t)t.textContent='';return;}
     if(p>=100){para();cur=100;pinta(100);return;}
@@ -1775,6 +1804,22 @@ function setYear(y,btn){
   };
   var _init=initData;
   initData=function(d,label){
+    if(rf){
+      if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);
+      var est=rfEstado;
+      setTimeout(function(){
+        _init(d,label);
+        try{
+          if(est){
+            if(est.panel&&est.panel!=='grupo'&&est.panel!=='premios'&&document.getElementById('p-'+est.panel))showPanel(est.panel);
+            if(est.p==='custom'&&est.months.length){est.months.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});}
+            window.scrollTo(0,est.y||0);
+          }
+        }catch(e){}
+        setTimeout(rfFecha,250);
+      },450);
+      return;
+    }
     if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){_init(d,label);cur=0;},650);}
     else _init(d,label);
   };
@@ -1786,7 +1831,7 @@ function setYear(y,btn){
   window.__abreGS=function(){if(up&&!up.classList.contains('gs-aberto')){var t=document.getElementById('gsToggle');if(t)t.click();}};
   var br=document.querySelector('.topbar .tb-brand');
   if(br&&!br.dataset.rf){br.dataset.rf='1';br.title='Atualizar o dashboard';br.style.cursor='pointer';br.setAttribute('role','button');br.tabIndex=0;
-    var rf=function(){location.reload();};br.addEventListener('click',rf);br.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();rf();}});}
+    var rfClique=function(){if(upVisivel()){location.reload();return;}if(window.__rfAtualiza)window.__rfAtualiza();};br.addEventListener('click',rfClique);br.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();rfClique();}});}
   var lm=document.getElementById('lm');
   if(lm&&!document.getElementById('lpct')){var s=document.createElement('div');s.id='lpct';s.style.cssText='font:600 15px Poppins,system-ui,sans-serif;color:#fff;opacity:.85;margin-top:6px;min-height:20px;font-variant-numeric:tabular-nums';lm.parentNode.insertBefore(s,lm.nextSibling);}
 })();

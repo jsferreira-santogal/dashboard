@@ -304,6 +304,16 @@ footer{border-top-color:var(--c-line);color:var(--c-mut)}
 .tb-voltar:hover{background:#f1edff}
 #db.prem-mode .tb-voltar{display:inline-flex}
 #db.prem-mode .tb-pill,#db.prem-mode .btn-rl{display:none}
+/* v5 (19/12): um pouco mais claro; separadores de cima sempre todos visíveis, sem deslizar */
+:root{--c-bg:#2b1f56;--c-card:#372a68;--c-card2:#403177;--c-line:#5a4aa6;--c-mut:#c4bce0}
+.pbar{background:#32255f}
+.pb{background:#41327a;border-color:#6252b0}
+@media(min-width:1401px) and (max-width:1750px){
+  .topbar .nb{padding:0 9px;font-size:12px}
+  .topbar .tnav{gap:2px}
+  .tb-pill{padding:4px 10px}
+  .topbar .tb-r{gap:10px}
+}
 .rf-box{width:min(520px,100%);background:#1e0046 var(--c-img) center bottom/cover no-repeat;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px 24px 20px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
 .rf-t{font:700 19px Poppins,system-ui,sans-serif;color:#fff;margin-bottom:14px}
 .rf-lb{height:18px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.4)}

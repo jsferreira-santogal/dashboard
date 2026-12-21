@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Dashboard Deluxe 2.1 · 21/12/2026 · Free2Move Rent Santogal · + Comparador anos -->
+<!-- Dashboard Deluxe 2.1 · 21/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
 <!-- saved from url=(0048)https://jsferreira-santogal.github.io/dashboard/ -->
 <html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -2068,7 +2068,9 @@ function setYear(y,btn){
       ['renda','fat','clt','stripe','apv'].forEach(function(f){tot[f]+=a[f];});
       var prev=i?A[i-1]:null;
       if(a.aberto){
-        h+=linha(a,prev,'ab',a.ano+'<small>em curso · ano incompleto</small>',null,false);
+        // Em Dezembro (11 meses fechados) o ano está praticamente fechado: mostra já a variação contra o ano anterior completo
+        var quase=!!(per&&!per.parcial&&per.ms.length>=11);
+        h+=linha(a,prev,'ab',a.ano+'<small>'+(quase?'quase fechado · '+MN[per.ms.length]+' em curso':'em curso · ano incompleto')+'</small>',null,quase);
         if(per&&A.length>1){
           var x=soma('m26',per.ms),y=soma('m25',per.ms),nm=nomeP(per.ms);
           var sub={renda:window.ANO_ANT+': '+eur(y.renda),fat:window.ANO_ANT+': '+eur(y.fat),clt:window.ANO_ANT+': '+eur(y.clt),stripe:window.ANO_ANT+': '+eur(y.stripe),apv:window.ANO_ANT+': '+eur(y.apv),res:window.ANO_ANT+': '+eur(y.fat-y.renda)};

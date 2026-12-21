@@ -376,6 +376,26 @@ body::before{background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(47,203,1
 @media(max-width:1100px){.cp-ch{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(170px,1fr)}}
 @media(max-width:640px){.cp-ch{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-src{text-align:left}}
 </style>
+<style id="telemovel-v23">
+/* Telemóvel (v2.3 · 21/12/2026): nada cortado — cartões a 2 colunas, separadores em várias linhas, barra de cima não fica presa */
+@media(max-width:640px){
+  .topbar{position:relative!important}
+  .topbar .tnav{flex-wrap:wrap!important;overflow:visible!important;gap:5px!important;padding-bottom:8px!important}
+  .topbar .nb{height:34px!important;border-radius:9px!important;flex:1 1 auto!important;justify-content:center;border-bottom:1px solid rgba(255,255,255,.26)!important;padding:0 10px!important}
+  .kr{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .kr:has(.kpi-seg){grid-template-columns:1fr!important}
+  .kpi{min-width:0}
+  .kl{overflow-wrap:normal;word-break:normal}
+  .kv{white-space:nowrap}
+  .up-logo-img{height:auto!important;max-height:104px;max-width:84vw}
+  #p-comp.active{height:auto!important}
+  .cp-ch{grid-template-columns:1fr!important;grid-auto-rows:250px!important}
+  .cp-hd .sti{font-size:19px}
+  .cp-src{text-align:left}
+  .cp-t th:first-child,.cp-t td:first-child{position:sticky;left:0;z-index:1;background:var(--c-card)}
+  .cp-t tr.ab td:first-child{background:#3b3075}.cp-t tr.sp td:first-child{background:#33416a}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -2101,6 +2121,7 @@ function setYear(y,btn){
   // Tudo num só ecrã: o painel ocupa a altura que sobra por baixo da barra de cima
   function ajusta(){
     var p=document.getElementById('p-comp');if(!p||!p.classList.contains('active'))return;
+    if(window.innerWidth<=640){p.style.height='';return;}   // no telemóvel a página desce normalmente
     var tb=document.querySelector('.topbar'),top=tb?tb.getBoundingClientRect().bottom:54;
     p.style.height=Math.max(520,window.innerHeight-top-20)+'px';
   }

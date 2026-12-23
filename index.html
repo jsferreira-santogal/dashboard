@@ -2,8 +2,8 @@
 <!-- Dashboard Deluxe 2.4 (= dados v2.4) · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
 <!-- saved from url=(0048)https://jsferreira-santogal.github.io/dashboard/ -->
 <html lang="pt"><head>
-<script>/* Abrir de novo (link, marcador, endereço) entra sempre no Deluxe; só o refresh mantém o separador onde estavas. */
-try{var _nv=performance.getEntriesByType('navigation')[0];if(_nv&&_nv.type==='navigate'&&location.hash==='#premios')history.replaceState(null,'',location.pathname+location.search);}catch(e){}</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<script>/* Abrir de novo entra no Deluxe; o refresh fica onde estavas. O separador já não vai no endereço (#premios), por isso marcadores e histórico abrem sempre no Deluxe. */
+try{if(location.hash==='#premios'){var _nv=performance.getEntriesByType('navigation')[0];history.replaceState(_nv&&_nv.type==='reload'?{prem:1}:null,'',location.pathname+location.search);}}catch(e){}</script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free2Move Rent — Dashboard Deluxe 2026</title>
@@ -827,7 +827,7 @@ function initData(d,label){
   updateLabels();
   startAutoRefresh();
   updateWarnBadge();
-  if(_wasPrem||location.hash==='#premios'){ showPanel('premios'); if(_wasPrem) PREM_LAST=_premLast; }
+  if(_wasPrem||(history.state&&history.state.prem)){ showPanel('premios'); if(_wasPrem) PREM_LAST=_premLast; }
   if(d.reparacoes&&!d.reparacoes.erro){PREM_REP=d.reparacoes;PREM_REP_AT=S.loadedAt;}
   premSend();
 }
@@ -1561,17 +1561,17 @@ window.addEventListener('message',function(e){
 });
 function premSetHash(on){
   try{
-    if(on){ if(location.hash!=='#premios') history.pushState({prem:1},'','#premios'); }
-    else if(location.hash==='#premios') history.replaceState(null,'',location.pathname+location.search);
+    if(on){ if(!(history.state&&history.state.prem)) history.pushState({prem:1},''); }   // endereço fica igual: o botão Voltar do browser continua a funcionar
+    else if(history.state&&history.state.prem) history.replaceState(null,'');
   }catch(e){}
 }
 function premVoltar(){
   if(history.state&&history.state.prem){history.back();return;}
   showPanel(PREM_LAST||'grupo');
 }
-window.addEventListener('popstate',function(){
+window.addEventListener('popstate',function(ev){
   if(document.getElementById('db').style.display!=='block') return;
-  if(location.hash==='#premios'){ if(S.panel!=='premios') showPanel('premios'); }
+  if(ev.state&&ev.state.prem){ if(S.panel!=='premios') showPanel('premios'); }
   else if(S.panel==='premios'){ showPanel(PREM_LAST||'grupo'); }
 });
 

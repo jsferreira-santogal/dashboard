@@ -1,4 +1,4 @@
-// Dashboard Santogal Rent v1.3
+// Dashboard Santogal Rent v1.4
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const CURTO=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const LOC=['Cacém','Abrunheira','Cascais','Alves Redol','Visconde Valmor','Alfragide','Loures'].map(n=>({n}));
@@ -73,22 +73,13 @@ function desenha(){
     K('Faturado / Rendas',pct(t.renda?t.fat/t.renda:null),'APV interno '+curto(t.apv))+
     K('Clientes a pagar',eur(t.ext),pct(t.fat?t.ext/t.fat:null)+' do faturado')+
     K('Taxa de ocupação',pct(oc),(oa!=null&&oc!=null?((oc-oa)>=0?'<span class="up">▲ ':'<span class="dn">▼ ')+Math.abs((oc-oa)*100).toLocaleString('pt-PT',{maximumFractionDigits:1})+' pts</span> · ':'')+t.dias.toLocaleString('pt-PT',{useGrouping:'always'})+' dias');
-  $('th').textContent='Por balcão · '+ano;
-  document.querySelector('thead').innerHTML='<tr><th>Balcão</th><th>Rendas</th><th>Faturado</th><th>Resultado</th><th>Fat./Rendas</th><th>Ocup.</th><th>Dias</th><th>'+(tem&&f.length?'vs '+prev:'')+'</th></tr>';
-  const linha=(nome,ls,i)=>{ const d=i>=0?data[ano+'|'+i]:null;
-    if(d&&!d.m) return '<tr data-i="'+i+'" class="'+(i===sel?'sel':'')+'"><td>'+nome+'</td><td colspan="7" style="color:var(--mut)">'+(d.sem?'sem separador de '+ano:'não foi possível ler')+'</td></tr>';
-    if(i>=0&&!d) return '<tr data-i="'+i+'"><td>'+nome+'</td><td colspan="7" style="color:var(--mut)">a ler…</td></tr>';
-    const s=soma(data,ano,ls,MESES), r=s.fat-s.renda;
-    if(!ls.some(j=>data[ano+'|'+j]?.m)) return '<tr><td>'+nome+'</td><td colspan="7">—</td></tr>';
-    return '<tr'+(i>=0?' data-i="'+i+'" class="'+(i===sel?'sel':'')+'"':'')+'><td>'+nome+'</td><td>'+curto(s.renda)+'</td><td>'+curto(s.fat)+'</td><td class="'+(r<0?'dn':'up')+'">'+curto(r)+'</td><td>'+pct(s.renda?s.fat/s.renda:null)+'</td><td>'+pct(ocup(data,ano,ls))+'</td><td>'+s.dias.toLocaleString('pt-PT',{useGrouping:'always'})+'</td><td>'+tag(cmp('fat',ls))+'</td></tr>'; };
-  document.querySelector('tbody').innerHTML=TODOS.map(i=>linha(LOC[i].n,[i],i)).join('');
-  document.querySelector('tfoot').innerHTML=linha('Total',TODOS,-1);
   $('vista').innerHTML=[['resumo','Por balcão'],['mapa','Mapa mensal']].map(([v,t])=>'<button class="ch" data-v="'+v+'" aria-pressed="'+(v===vista)+'">'+t+'</button>').join('');
-  document.querySelector('.g').classList.add('so'); $('mapa').hidden=false; $('kpis').hidden=vista==='mapa';
+  $('mapa').hidden=false; $('kpis').hidden=vista==='mapa';
   mapa(locs);
+  evolucao(locs);
   grafico(locs,prev,tem);
   const sem=TODOS.filter(i=>data[ano+'|'+i]?.sem).map(i=>LOC[i].n), mau=TODOS.filter(i=>data[ano+'|'+i]?.falha).map(i=>LOC[i].n);
-  const emCurso=ano===agora?'Os totais incluem o mês em curso; as comparações e a ocupação só contam meses fechados.':'';
+  const emCurso=ano===agora?'* Ano em curso: os totais incluem o mês em curso; as variações e a ocupação só contam meses fechados.':'';
   $('note').textContent=[aLer?'A ler as folhas…':'',mau.length?'Total incompleto, sem leitura de: '+mau.join(', ')+'.':'',sem.length?'Sem separador de '+ano+': '+sem.join(', ')+'.':'',emCurso].filter(Boolean).join('  ');
   $('when').textContent=aLer?'a atualizar…':lido?'atualizado '+(new Date(lido).toDateString()===new Date().toDateString()?'às ':'em '+new Date(lido).toLocaleDateString('pt-PT')+' às ')+new Date(lido).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'';
 }
@@ -99,7 +90,7 @@ function mapa(locs){
   const p0=v=>v==null||!isFinite(v)?'—':Math.round(v*100)+'%';
   const sinal=(v,lim)=>v==null||!isFinite(v)?['','']:v>=lim?['g1','up']:['r1','dn'];
   const cel=(t,[bg,cor]=['',''])=>'<td class="'+bg+' '+cor+'">'+t+'</td>';
-  const bal=vista==='resumo', comp=bal&&ANOS.includes(ano-1)&&fechados(ano).length;
+  const bal=vista==='resumo', comp=ANOS.includes(ano-1)&&fechados(ano).length;
   const vs=ls=>{ if(!comp) return ''; const c=ls.filter(i=>data[ano+'|'+i]?.m&&data[(ano-1)+'|'+i]?.m), f=fechados(ano); return '<td>'+tag(delta(soma(data,ano,c,f).fat,soma(data,ano-1,c,f).fat))+'</td>'; };
   const linha=(rot,s,taxa,vazio,extra='',tr='<tr>')=>{
     if(vazio) return tr+'<td>'+rot+'</td>'+'<td>—</td>'.repeat(10)+extra+'</tr>';
@@ -112,10 +103,26 @@ function mapa(locs){
     const s=soma(data,ano,ok,[k]);
     const t=ok.map(i=>data[ano+'|'+i].m[k]).filter(r=>r&&(r.renda||r.fat||r.dias)&&r.taxa!=null).map(r=>r.taxa);
     const aberto=ano===hoje.getFullYear()&&k===hoje.getMonth()?'<span class="ab">EM ABERTO</span>':'';
-    return linha(m+aberto,s,t.length?t.reduce((a,b)=>a+b,0)/t.length:null,!(s.renda||s.fat||s.dias)); }).join('');
+    // variação do mês face ao mesmo mês do ano anterior (só meses fechados)
+    let v='';
+    if(comp){ const c=ok.filter(i=>data[(ano-1)+'|'+i]?.m);
+      v='<td>'+(fechados(ano).includes(k)?tag(delta(soma(data,ano,c,[k]).fat,soma(data,ano-1,c,[k]).fat))||'—':'—')+'</td>'; }
+    return linha(m+aberto,s,t.length?t.reduce((a,b)=>a+b,0)/t.length:null,!(s.renda||s.fat||s.dias),v); }).join('');
   const msg=!ok.length?(locs.every(i=>data[ano+'|'+i]?.sem)?'Sem separador de '+ano+'.':aLer?'A ler…':'Sem valores para mostrar.'):'';
   $('mapa').innerHTML='<div class="t"><span>FACTURAÇÃO</span><span>'+nome.toUpperCase()+'</span><span>'+ano+'</span></div><div class="w">'+(msg?'<p style="padding:12px">'+msg+'</p>':
     '<table><thead><tr>'+[bal?'Balcão':'Mês','Rendas','Faturação','Clientes a Pagar','Clientes a Pagar %','APV Interno','APV Interno %','Objetivo Renda','Resultado','Taxa Ocup','Dias de Aluguer',...(comp?['vs '+(ano-1)]:[])].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+linhas+'</tbody><tfoot>'+linha(ano,soma(data,ano,ok,MESES),ocup(data,ano,ok),false,vs(ok))+'</tfoot></table>')+'</div>';
+}
+// evolução por anos: totais de cada ano e variação face ao anterior (mesmos meses fechados)
+function evolucao(locs){
+  const linhas=ANOS.map(y=>{
+    const ok=locs.filter(i=>data[y+'|'+i]?.m), s=soma(data,y,ok,MESES), res=s.fat-s.renda, f=fechados(y);
+    const c=ok.filter(i=>data[(y-1)+'|'+i]?.m), a=soma(data,y,c,f), b=soma(data,y-1,c,f);
+    const v=k=>ANOS.includes(y-1)&&f.length&&c.length?tag(delta(a[k],b[k]))||'—':'—';
+    const vazio=!(s.renda||s.fat);
+    return '<tr class="'+(y===ano?'sel':'')+'" data-y="'+y+'" style="cursor:pointer"><td>'+y+(y===agora?' *':'')+'</td>'+
+      (vazio?'<td>—</td>'.repeat(8):'<td>'+curto(s.renda)+'</td><td>'+v('renda').replace(/class="(up|dn)"/,'')+'</td><td>'+curto(s.fat)+'</td><td>'+v('fat')+'</td><td class="'+(res<0?'dn':'up')+'">'+curto(res)+'</td><td>'+pct(s.renda?s.fat/s.renda:null)+'</td><td>'+pct(ocup(data,y,ok))+'</td><td>'+s.dias.toLocaleString('pt-PT',{useGrouping:'always'})+'</td>')+'</tr>'; }).join('');
+  $('th').textContent='Evolução por anos · '+(sel<0?'Todos':LOC[sel].n);
+  $('evo').innerHTML='<table><thead><tr><th>Ano</th><th>Rendas</th><th>Var.</th><th>Faturação</th><th>Var.</th><th>Resultado</th><th>Objetivo</th><th>Ocup.</th><th>Dias</th></tr></thead><tbody>'+linhas+'</tbody></table>';
 }
 function grafico(locs,prev,tem){
   const box=$('chart'), W=box.clientWidth, H=box.clientHeight; if(!W||!H) return;

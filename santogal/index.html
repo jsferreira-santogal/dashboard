@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Dashboard Santogal Rent</title>
-<!-- Dashboard Santogal Rent v1.3 · 23/12/2026 -->
+<!-- Dashboard Santogal Rent v1.4 · 23/12/2026 -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1fb,#110a22);--card:light-dark(#fff,#1d1236);--ink:light-dark(#1a1430,#ece8f8);--mut:light-dark(#625a7a,#a79fc0);--line:light-dark(#e3ddf0,#33275a);--pur:#1e0046;--cur:light-dark(#4a2fb8,#9b85f5);--prev:light-dark(#c2b5ee,#4d3f86);--up:light-dark(#08752f,#4fd27a);--dn:light-dark(#c22f2f,#ff7b7b)}
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ h1{font:600 clamp(17px,2.2vw,26px)/1.1 Poppins,system-ui,sans-serif;margin:0}
 #when{font-size:12px;color:#d9d0f2}
 </style>
 <header>
-<div class="l"><img src="assets/stg_w.png" alt="Santogal"><span class="sep"></span><h1>Dashboard Santogal Rent</h1><span class="ver">v1.3</span></div>
+<div class="l"><img src="assets/stg_w.png" alt="Santogal"><span class="sep"></span><h1>Dashboard Santogal Rent</h1><span class="ver">v1.4</span></div>
 <div class="r"><span id="years" class="l"></span><button class="hb" id="ref">↻ Atualizar</button><span id="when"></span></div>
 </header>
 <style>
@@ -79,6 +79,11 @@ tfoot td{font-weight:600;border:0}
 #mapa .r1{background:color-mix(in srgb,var(--dn) 13%,transparent)}
 .ab{font-size:.75em;color:var(--dn);font-weight:600;margin-left:6px}
 @media (min-width:901px) and (max-height:570px){body{height:auto}.g.so #chart{min-height:180px}}
+.g{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.g h2{margin:0}
+#evo th,#evo td{padding:1px 4px}
+#chart{min-height:70px}
+@media (max-width:900px){.g{grid-template-columns:minmax(0,1fr)}#chart{height:240px;flex:none}#evo{overflow-x:auto}}
 </style>
 <main>
 <div class="bar"><div id="chips"></div><div id="vista"></div></div>
@@ -86,11 +91,11 @@ tfoot td{font-weight:600;border:0}
 <div id="kpis"></div>
 <section id="mapa" class="p" hidden></section>
 <div class="g">
-<section class="p"><h2 id="th">Por balcão</h2><div class="tw" style="flex:1;min-height:0"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+<section class="p"><h2 id="th">Evolução por anos</h2><div class="tw" id="evo" style="flex:1;min-height:0"></div></section>
 <section class="p"><h2><span id="ct">Faturado por mês</span><span class="leg" id="leg"></span></h2><div id="chart"><div id="tip"></div></div></section>
 </div>
 <div id="note">A ler as folhas…</div>
 </main>
-<script src="app.js?v=1.3"></script>
+<script src="app.js?v=1.4"></script>
 </body>
 </html>

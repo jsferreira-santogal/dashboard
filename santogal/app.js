@@ -1,4 +1,4 @@
-// Dashboard Santogal Rent v1.2
+// Dashboard Santogal Rent v1.3
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const CURTO=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const LOC=['Cacém','Abrunheira','Cascais','Alves Redol','Visconde Valmor','Alfragide','Loures'].map(n=>({n}));
@@ -25,7 +25,7 @@ const TODOS=LOC.map((_,i)=>i), MESES=MES.map((_,i)=>i);
 const agora=new Date().getFullYear();
 let ANOS=[]; for(let y=2025;y<=Math.max(2027,agora);y++) ANOS.push(y);
 let ano=Math.max(2025,agora), sel=-1, erroGeral='', lido=0, aLer=false;
-let data={}, vista='resumo';
+let data={}, vista='mapa';
 const GUARDA='stgrent.dados';
 const eur=v=>v==null?'—':v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €';
 const curto=v=>v==null?'—':Math.round(v).toLocaleString('pt-PT',{useGrouping:'always'})+' €';
@@ -83,9 +83,9 @@ function desenha(){
     return '<tr'+(i>=0?' data-i="'+i+'" class="'+(i===sel?'sel':'')+'"':'')+'><td>'+nome+'</td><td>'+curto(s.renda)+'</td><td>'+curto(s.fat)+'</td><td class="'+(r<0?'dn':'up')+'">'+curto(r)+'</td><td>'+pct(s.renda?s.fat/s.renda:null)+'</td><td>'+pct(ocup(data,ano,ls))+'</td><td>'+s.dias.toLocaleString('pt-PT',{useGrouping:'always'})+'</td><td>'+tag(cmp('fat',ls))+'</td></tr>'; };
   document.querySelector('tbody').innerHTML=TODOS.map(i=>linha(LOC[i].n,[i],i)).join('');
   document.querySelector('tfoot').innerHTML=linha('Total',TODOS,-1);
-  $('vista').innerHTML=[['resumo','Resumo'],['mapa','Mapa mensal']].map(([v,t])=>'<button class="ch" data-v="'+v+'" aria-pressed="'+(v===vista)+'">'+t+'</button>').join('');
-  document.querySelector('.g').classList.toggle('so',vista==='mapa'); $('mapa').hidden=vista!=='mapa'; $('kpis').hidden=vista==='mapa';
-  if(vista==='mapa') mapa(locs);
+  $('vista').innerHTML=[['resumo','Por balcão'],['mapa','Mapa mensal']].map(([v,t])=>'<button class="ch" data-v="'+v+'" aria-pressed="'+(v===vista)+'">'+t+'</button>').join('');
+  document.querySelector('.g').classList.add('so'); $('mapa').hidden=false; $('kpis').hidden=vista==='mapa';
+  mapa(locs);
   grafico(locs,prev,tem);
   const sem=TODOS.filter(i=>data[ano+'|'+i]?.sem).map(i=>LOC[i].n), mau=TODOS.filter(i=>data[ano+'|'+i]?.falha).map(i=>LOC[i].n);
   const emCurso=ano===agora?'Os totais incluem o mês em curso; as comparações e a ocupação só contam meses fechados.':'';
@@ -99,19 +99,23 @@ function mapa(locs){
   const p0=v=>v==null||!isFinite(v)?'—':Math.round(v*100)+'%';
   const sinal=(v,lim)=>v==null||!isFinite(v)?['','']:v>=lim?['g1','up']:['r1','dn'];
   const cel=(t,[bg,cor]=['',''])=>'<td class="'+bg+' '+cor+'">'+t+'</td>';
-  const linha=(rot,s,taxa,vazio)=>{
-    if(vazio) return '<tr><td>'+rot+'</td>'+'<td>—</td>'.repeat(10)+'</tr>';
+  const bal=vista==='resumo', comp=bal&&ANOS.includes(ano-1)&&fechados(ano).length;
+  const vs=ls=>{ if(!comp) return ''; const c=ls.filter(i=>data[ano+'|'+i]?.m&&data[(ano-1)+'|'+i]?.m), f=fechados(ano); return '<td>'+tag(delta(soma(data,ano,c,f).fat,soma(data,ano-1,c,f).fat))+'</td>'; };
+  const linha=(rot,s,taxa,vazio,extra='',tr='<tr>')=>{
+    if(vazio) return tr+'<td>'+rot+'</td>'+'<td>—</td>'.repeat(10)+extra+'</tr>';
     const res=s.fat-s.renda, obj=s.renda?s.fat/s.renda:null;
-    return '<tr><td>'+rot+'</td>'+cel(f2(s.renda))+cel(f2(s.fat))+cel(f2(s.ext))+cel(p0(s.fat?s.ext/s.fat:0),['','dn'])+cel(f2(s.apv))+cel(p0(s.fat?s.apv/s.fat:0),['','up'])
-      +cel(p0(obj),sinal(obj,1))+cel(f2(res),sinal(res,0))+cel(p0(taxa),sinal(taxa,0.7))+cel(s.dias.toLocaleString('pt-PT',{useGrouping:'always'}))+'</tr>'; };
-  const linhas=MES.map((m,k)=>{
+    return tr+'<td>'+rot+'</td>'+cel(f2(s.renda))+cel(f2(s.fat))+cel(f2(s.ext))+cel(p0(s.fat?s.ext/s.fat:0),['','dn'])+cel(f2(s.apv))+cel(p0(s.fat?s.apv/s.fat:0),['','up'])
+      +cel(p0(obj),sinal(obj,1))+cel(f2(res),sinal(res,0))+cel(p0(taxa),sinal(taxa,0.7))+cel(s.dias.toLocaleString('pt-PT',{useGrouping:'always'}))+extra+'</tr>'; };
+  const porBalcao=()=>TODOS.map(i=>{ const tr='<tr data-i="'+i+'" style="cursor:pointer">', d=data[ano+'|'+i];
+    return linha(LOC[i].n,soma(data,ano,[i],MESES),ocup(data,ano,[i]),!d?.m,comp?vs([i])||'<td>—</td>':'',tr); }).join('');
+  const linhas=bal?porBalcao():MES.map((m,k)=>{
     const s=soma(data,ano,ok,[k]);
     const t=ok.map(i=>data[ano+'|'+i].m[k]).filter(r=>r&&(r.renda||r.fat||r.dias)&&r.taxa!=null).map(r=>r.taxa);
     const aberto=ano===hoje.getFullYear()&&k===hoje.getMonth()?'<span class="ab">EM ABERTO</span>':'';
     return linha(m+aberto,s,t.length?t.reduce((a,b)=>a+b,0)/t.length:null,!(s.renda||s.fat||s.dias)); }).join('');
   const msg=!ok.length?(locs.every(i=>data[ano+'|'+i]?.sem)?'Sem separador de '+ano+'.':aLer?'A ler…':'Sem valores para mostrar.'):'';
   $('mapa').innerHTML='<div class="t"><span>FACTURAÇÃO</span><span>'+nome.toUpperCase()+'</span><span>'+ano+'</span></div><div class="w">'+(msg?'<p style="padding:12px">'+msg+'</p>':
-    '<table><thead><tr>'+['Mês','Rendas','Faturação','Clientes a Pagar','Clientes a Pagar %','APV Interno','APV Interno %','Objetivo Renda','Resultado','Taxa Ocup','Dias de Aluguer'].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+linhas+'</tbody><tfoot>'+linha(ano,soma(data,ano,ok,MESES),ocup(data,ano,ok),false)+'</tfoot></table>')+'</div>';
+    '<table><thead><tr>'+[bal?'Balcão':'Mês','Rendas','Faturação','Clientes a Pagar','Clientes a Pagar %','APV Interno','APV Interno %','Objetivo Renda','Resultado','Taxa Ocup','Dias de Aluguer',...(comp?['vs '+(ano-1)]:[])].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+linhas+'</tbody><tfoot>'+linha(ano,soma(data,ano,ok,MESES),ocup(data,ano,ok),false,vs(ok))+'</tfoot></table>')+'</div>';
 }
 function grafico(locs,prev,tem){
   const box=$('chart'), W=box.clientWidth, H=box.clientHeight; if(!W||!H) return;
@@ -137,7 +141,7 @@ document.addEventListener('click',e=>{
   const y=e.target.closest('[data-y]'), i=e.target.closest('[data-i]'), v=e.target.closest('[data-v]');
   if(y){ ano=+y.dataset.y; desenha(); }
   else if(v){ vista=v.dataset.v; desenha(); }
-  else if(i){ sel=+i.dataset.i; vista=sel<0?'resumo':'mapa'; desenha(); }
+  else if(i){ sel=+i.dataset.i; vista='mapa'; desenha(); }
 });
 $('ref').onclick=()=>carregar(true);
 addEventListener('resize',()=>desenha());

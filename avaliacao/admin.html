@@ -14,7 +14,9 @@
 :root{--navy:#141a6b;--plum:#22063f;--ink:#1d1240;--muted:#6b6880;--line:#e3e1ea;--star:#f5a623;--bg:#f4f3f8;--ok:#1e7b46;--okbg:#e9f6ee;--warn:#8a5200;--warnbg:#fff4e5}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--plum));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{background:linear-gradient(135deg,var(--navy),var(--plum));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(20,10,50,.25)}
+@media (max-width:600px){header{padding:8px 12px;gap:4px 10px}header img{width:220px}body header h1{flex:0 0 100%;font-size:15px;order:3}}
+@media print{header{position:static;box-shadow:none}}
 header img{width:300px;max-width:100%;height:auto}
 header h1{font-size:18px;font-weight:500;margin:0;flex:1}
 #verTopo{font-size:12px;background:rgba(255,255,255,.15);border-radius:12px;padding:3px 10px;white-space:nowrap}
@@ -137,7 +139,7 @@ function carregaExtra(html){
   scripts.forEach(function(s){ try { (new Function(s.textContent))(); } catch (e) { console.error(e); } });
 }
 $('logo').src = MEDIA.logo;
-var VERSAO_PAINEL = '2.2';
+var VERSAO_PAINEL = '2.3';
 function poeVersao(t){ $('ver').textContent = t; $('verTopo').textContent = t; }
 poeVersao('Painel ' + VERSAO_PAINEL);
 

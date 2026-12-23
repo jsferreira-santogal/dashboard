@@ -3,7 +3,7 @@ const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO
 const CURTO=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const LOC=['Cacém','Abrunheira','Cascais','Alves Redol','Visconde Valmor','Alfragide','Loures'].map(n=>({n}));
 // URL /exec do Apps Script (Código.gs) deste dashboard
-const API='';
+const API='https://script.google.com/macros/s/AKfycbwPluRrpIHiKOOodf2C0X7LsrNm5D8OyduCtRX0ZmCxss_NJCtqyFzBabDOa6lT3rx8/exec';
 
 // meses fechados de um ano (para médias e comparações justas)
 const fechados=(y,hoje=new Date())=>MES.map((_,m)=>m).filter(m=>new Date(y,m+1,1)<=hoje);

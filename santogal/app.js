@@ -1,4 +1,4 @@
-// Dashboard Santogal Rent v1.1
+// Dashboard Santogal Rent v1.2
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const CURTO=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const LOC=['Cacém','Abrunheira','Cascais','Alves Redol','Visconde Valmor','Alfragide','Loures'].map(n=>({n}));
@@ -25,7 +25,7 @@ const TODOS=LOC.map((_,i)=>i), MESES=MES.map((_,i)=>i);
 const agora=new Date().getFullYear();
 let ANOS=[]; for(let y=2025;y<=Math.max(2027,agora);y++) ANOS.push(y);
 let ano=Math.max(2025,agora), sel=-1, erroGeral='', lido=0, aLer=false;
-let data={};
+let data={}, vista='resumo';
 const GUARDA='stgrent.dados';
 const eur=v=>v==null?'—':v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €';
 const curto=v=>v==null?'—':Math.round(v).toLocaleString('pt-PT',{useGrouping:'always'})+' €';
@@ -83,18 +83,42 @@ function desenha(){
     return '<tr'+(i>=0?' data-i="'+i+'" class="'+(i===sel?'sel':'')+'"':'')+'><td>'+nome+'</td><td>'+curto(s.renda)+'</td><td>'+curto(s.fat)+'</td><td class="'+(r<0?'dn':'up')+'">'+curto(r)+'</td><td>'+pct(s.renda?s.fat/s.renda:null)+'</td><td>'+pct(ocup(data,ano,ls))+'</td><td>'+s.dias.toLocaleString('pt-PT',{useGrouping:'always'})+'</td><td>'+tag(cmp('fat',ls))+'</td></tr>'; };
   document.querySelector('tbody').innerHTML=TODOS.map(i=>linha(LOC[i].n,[i],i)).join('');
   document.querySelector('tfoot').innerHTML=linha('Total',TODOS,-1);
+  $('vista').innerHTML=[['resumo','Resumo'],['mapa','Mapa mensal']].map(([v,t])=>'<button class="ch" data-v="'+v+'" aria-pressed="'+(v===vista)+'">'+t+'</button>').join('');
+  document.querySelector('.g').classList.toggle('so',vista==='mapa'); $('mapa').hidden=vista!=='mapa'; $('kpis').hidden=vista==='mapa';
+  if(vista==='mapa') mapa(locs);
   grafico(locs,prev,tem);
   const sem=TODOS.filter(i=>data[ano+'|'+i]?.sem).map(i=>LOC[i].n), mau=TODOS.filter(i=>data[ano+'|'+i]?.falha).map(i=>LOC[i].n);
   const emCurso=ano===agora?'Os totais incluem o mês em curso; as comparações e a ocupação só contam meses fechados.':'';
   $('note').textContent=[aLer?'A ler as folhas…':'',mau.length?'Total incompleto, sem leitura de: '+mau.join(', ')+'.':'',sem.length?'Sem separador de '+ano+': '+sem.join(', ')+'.':'',emCurso].filter(Boolean).join('  ');
   $('when').textContent=aLer?'a atualizar…':lido?'atualizado '+(new Date(lido).toDateString()===new Date().toDateString()?'às ':'em '+new Date(lido).toLocaleDateString('pt-PT')+' às ')+new Date(lido).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'';
 }
+// mapa mensal acumulado, com as colunas das folhas
+function mapa(locs){
+  const nome=sel<0?'Todos os balcões':LOC[sel].n, ok=locs.filter(i=>data[ano+'|'+i]?.m), hoje=new Date();
+  const f2=v=>v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €';
+  const p0=v=>v==null||!isFinite(v)?'—':Math.round(v*100)+'%';
+  const sinal=(v,lim)=>v==null||!isFinite(v)?['','']:v>=lim?['g1','up']:['r1','dn'];
+  const cel=(t,[bg,cor]=['',''])=>'<td class="'+bg+' '+cor+'">'+t+'</td>';
+  const linha=(rot,s,taxa,vazio)=>{
+    if(vazio) return '<tr><td>'+rot+'</td>'+'<td>—</td>'.repeat(10)+'</tr>';
+    const res=s.fat-s.renda, obj=s.renda?s.fat/s.renda:null;
+    return '<tr><td>'+rot+'</td>'+cel(f2(s.renda))+cel(f2(s.fat))+cel(f2(s.ext))+cel(p0(s.fat?s.ext/s.fat:0),['','dn'])+cel(f2(s.apv))+cel(p0(s.fat?s.apv/s.fat:0),['','up'])
+      +cel(p0(obj),sinal(obj,1))+cel(f2(res),sinal(res,0))+cel(p0(taxa),sinal(taxa,0.7))+cel(s.dias.toLocaleString('pt-PT',{useGrouping:'always'}))+'</tr>'; };
+  const linhas=MES.map((m,k)=>{
+    const s=soma(data,ano,ok,[k]);
+    const t=ok.map(i=>data[ano+'|'+i].m[k]).filter(r=>r&&(r.renda||r.fat||r.dias)&&r.taxa!=null).map(r=>r.taxa);
+    const aberto=ano===hoje.getFullYear()&&k===hoje.getMonth()?'<span class="ab">EM ABERTO</span>':'';
+    return linha(m+aberto,s,t.length?t.reduce((a,b)=>a+b,0)/t.length:null,!(s.renda||s.fat||s.dias)); }).join('');
+  const msg=!ok.length?(locs.every(i=>data[ano+'|'+i]?.sem)?'Sem separador de '+ano+'.':aLer?'A ler…':'Sem valores para mostrar.'):'';
+  $('mapa').innerHTML='<div class="t"><span>FACTURAÇÃO</span><span>'+nome.toUpperCase()+'</span><span>'+ano+'</span></div><div class="w">'+(msg?'<p style="padding:12px">'+msg+'</p>':
+    '<table><thead><tr>'+['Mês','Rendas','Faturação','Clientes a Pagar','Clientes a Pagar %','APV Interno','APV Interno %','Objetivo Renda','Resultado','Taxa Ocup','Dias de Aluguer'].map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+linhas+'</tbody><tfoot>'+linha(ano,soma(data,ano,ok,MESES),ocup(data,ano,ok),false)+'</tfoot></table>')+'</div>';
+}
 function grafico(locs,prev,tem){
   const box=$('chart'), W=box.clientWidth, H=box.clientHeight; if(!W||!H) return;
   const mes=y=>MESES.map(m=>soma(data,y,locs,[m]).fat);
   const a=mes(ano), b=tem?mes(prev):MESES.map(()=>0);
   const max=Math.max(1,...a,...b); const passo=(()=>{const p=Math.pow(10,Math.floor(Math.log10(max/4)));return [1,2,2.5,5,10].map(x=>x*p).find(x=>x*4>=max)})(); const top=passo*4;
-  const l=46,r=4,tp=6,bt=18,w=(W-l-r)/12,h=H-tp-bt, Y=v=>tp+h-Math.max(0,v)/top*h;
+  if(H<40) return; const l=46,r=4,tp=6,bt=18,w=(W-l-r)/12,h=H-tp-bt, Y=v=>tp+h-Math.max(0,v)/top*h;
   const bw=Math.max(3,Math.min(18,(w-8)/2));
   const bar=(x,v,c)=>{ if(v<=0) return ''; const y=Y(v), rr=Math.min(4,bw/2,tp+h-y); return '<path fill="var('+c+')" d="M'+x+' '+(tp+h)+'V'+(y+rr)+'q0 -'+rr+' '+rr+' -'+rr+'h'+(bw-2*rr)+'q'+rr+' 0 '+rr+' '+rr+'V'+(tp+h)+'Z"/>'; };
   let s='';
@@ -110,9 +134,10 @@ function grafico(locs,prev,tem){
   box.onmouseleave=()=>$('tip').style.display='none';
 }
 document.addEventListener('click',e=>{
-  const y=e.target.closest('[data-y]'), i=e.target.closest('[data-i]');
+  const y=e.target.closest('[data-y]'), i=e.target.closest('[data-i]'), v=e.target.closest('[data-v]');
   if(y){ ano=+y.dataset.y; desenha(); }
-  else if(i){ const v=+i.dataset.i; sel=v===sel?-1:v; desenha(); }
+  else if(v){ vista=v.dataset.v; desenha(); }
+  else if(i){ sel=+i.dataset.i; vista=sel<0?'resumo':'mapa'; desenha(); }
 });
 $('ref').onclick=()=>carregar(true);
 addEventListener('resize',()=>desenha());

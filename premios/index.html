@@ -3056,9 +3056,12 @@ async function copyShareText(kind, btn){
   try{ await navigator.clipboard.writeText(text); shareToast(btn, '✅ Copiado!'); }
   catch(e){ shareToast(btn, '⚠️ Não copiou'); }
 }
+// Quem recebe o email das Reparações (equipa dos balcões). Para mudar a lista, é só aqui.
+const REP_DESTINATARIOS=['mstaborda@santogal.pt','macosta@santogal.pt','grtavares@santogal.pt','dcmartins@santogal.pt','cldias@santogal.pt'];
 function openGmailShare(kind){
   const subject = emailTitle(kind==='pnl' ? 'pnl' : 'rep');
-  window.open('https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent(subject), '_blank');
+  const para = kind==='pnl' ? '' : '&to='+encodeURIComponent(REP_DESTINATARIOS.join(','));
+  window.open('https://mail.google.com/mail/?view=cm&fs=1'+para+'&su='+encodeURIComponent(subject), '_blank');
 }
 
 function renderPNL(){

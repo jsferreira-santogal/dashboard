@@ -95,7 +95,7 @@ h2{font-size:16px;margin:0 0 10px}
     <div id="extraBox"></div>
     <div class="box"><h2>Por colaborador</h2><div class="scroll"><table id="tCol"></table></div></div>
     <div class="box"><h2>Média por pergunta</h2><div class="scroll"><table id="tPerg"></table></div></div>
-    <div class="box"><h2>Avaliações <span class="muted" id="nLista"></span></h2><div class="scroll"><table id="tLista"></table></div></div>
+    <div class="box"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0;flex:1">Avaliações <span class="muted" id="nLista"></span></h2><button id="bOcultas" hidden></button></div><div class="scroll"><table id="tLista"></table></div></div>
     <div class="box">
       <h2>Cartazes e links QR</h2>
       <div class="links" id="links"></div>
@@ -139,7 +139,7 @@ function carregaExtra(html){
   scripts.forEach(function(s){ try { (new Function(s.textContent))(); } catch (e) { console.error(e); } });
 }
 $('logo').src = MEDIA.logo;
-var VERSAO_PAINEL = '2.3';
+var VERSAO_PAINEL = '2.4';
 function poeVersao(t){ $('ver').textContent = t; $('verTopo').textContent = t; }
 poeVersao('Painel ' + VERSAO_PAINEL);
 
@@ -253,6 +253,7 @@ function volume(){
     MES3[agora.getMonth()] + ' até hoje: <b>' + mesN + '</b> ' + txt(mesN, mesA) + ' vs ' + MES3[(agora.getMonth() + 11) % 12] + ' até dia ' + dia + ' (' + mesA + ')';
 }
 
+var MAX_LISTA = 10, verOcultas = false;
 function render(){
   var todas = filtrar(), rows = semTestes(todas), ids = Object.keys(CFG.balcoes), fb = $('fb').value, fr = $('fr').value;
   var h = '';
@@ -293,7 +294,7 @@ function render(){
   var nt = todas.filter(function(r){ return r.tst; }).length;
   $('nLista').textContent = '(' + lista.length + ')' + (nt ? ' · ' + nt + ' de teste fora das contas' : '');
   var tl = '<tr><th>Data</th><th>Balcão</th><th>Colaborador</th><th>Cliente / viatura</th><th>Notas</th><th>Média</th><th>Comentário</th><th></th></tr>';
-  lista.slice(0, 300).forEach(function(r){
+  lista.slice(0, verOcultas ? lista.length : MAX_LISTA).forEach(function(r){
     var d = new Date(r.t);
     tl += '<tr' + (r.tst ? ' style="opacity:.55;background:#f6f5f9"' : '') + '><td style="white-space:nowrap">' + d.toLocaleDateString('pt-PT') + ' ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) +
       '</td><td>' + esc(CFG.balcoes[r.b] ? CFG.balcoes[r.b].nome : r.b) + '</td><td>' + esc(r.cn) + '</td><td>' + esc(r.nome) +
@@ -304,10 +305,14 @@ function render(){
              : '<button class="tb" data-id="' + esc(r.id) + '" data-v="1" style="font-size:12px;padding:4px 8px">Marcar como teste</button>') + '</td></tr>';
   });
   $('tLista').innerHTML = tl;
+  var oc = lista.length - MAX_LISTA;
+  $('bOcultas').hidden = oc <= 0;
+  $('bOcultas').textContent = verOcultas ? 'Esconder ocultas' : 'Ver ocultas (' + oc + ')';
   volume();
   if (EXTRA && EXTRA.render) EXTRA.render();
 }
-['per', 'fb', 'fr'].forEach(function(id){ $(id).onchange = render; });
+['per', 'fb', 'fr'].forEach(function(id){ $(id).onchange = function(){ verOcultas = false; render(); }; });
+$('bOcultas').onclick = function(){ verOcultas = !verOcultas; render(); };
 $('vAno').onchange = volume;
 
 

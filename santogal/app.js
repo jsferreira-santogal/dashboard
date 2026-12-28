@@ -1,4 +1,4 @@
-// Dashboard Santogal Rent v1.4
+// Dashboard Santogal Rent v1.5
 const MES=['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
 const CURTO=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const LOC=['Cacém','Abrunheira','Cascais','Alves Redol','Visconde Valmor','Alfragide','Loures'].map(n=>({n}));

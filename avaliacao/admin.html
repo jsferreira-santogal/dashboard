@@ -140,7 +140,7 @@ function carregaExtra(html){
   scripts.forEach(function(s){ try { (new Function(s.textContent))(); } catch (e) { console.error(e); } });
 }
 $('logo').src = MEDIA.logo;
-var VERSAO_PAINEL = '2.5';
+var VERSAO_PAINEL = '2.7';
 function poeVersao(t){ $('ver').textContent = t; $('verTopo').textContent = t; }
 poeVersao('Painel ' + VERSAO_PAINEL);
 
@@ -269,17 +269,19 @@ function parabens(){
       (foto ? '<img src="' + foto + '" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--star)">' : '') +
       '<div style="flex:1;min-width:200px"><b>' + esc(r.cn) + '</b> · ' + esc(b) + ' · <span class="st">' + n1(r.m) + ' ★</span> <span class="muted">' + new Date(r.t).toLocaleDateString('pt-PT') + '</span><br><i>“' + esc(r.com) + '”</i> <span class="muted">— ' + esc(r.nome.split(' ')[0]) + '</span></div>' +
       '<button class="pri pb" data-id="' + esc(r.id) + '" data-d="enviar" style="background:var(--ok);border-color:var(--ok)">✅ Enviar aos 4 balcões</button>' +
+      '<button class="pb" data-id="' + esc(r.id) + '" data-d="teste">👁 Só para mim</button>' +
       '<button class="pb" data-id="' + esc(r.id) + '" data-d="nao">✖ Não enviar</button></div>';
   }).join('') : '<p class="muted">Não há parabéns por enviar.</p>');
 }
 $('parLista').onclick = function(e){
   var b = e.target.closest('.pb'); if (!b) return;
   var id = b.getAttribute('data-id'), d = b.getAttribute('data-d');
-  if (!confirm(d === 'enviar' ? 'Enviar os parabéns aos 4 balcões?' : 'Não enviar esta avaliação? Sai da lista.')) return;
+  if (d !== 'teste' && !confirm(d === 'enviar' ? 'Enviar os parabéns aos 4 balcões?' : 'Não enviar esta avaliação? Sai da lista.')) return;
   var botoes = $('parLista').querySelectorAll('.pb');
   [].forEach.call(botoes, function(x){ x.disabled = true; });
-  $('mPar').textContent = ''; $('ePar').textContent = d === 'enviar' ? 'A enviar…' : 'A guardar…';
+  $('mPar').textContent = ''; $('ePar').textContent = d === 'nao' ? 'A guardar…' : 'A enviar…';
   google.script.run.withSuccessHandler(function(marca){
+    if (d === 'teste') { $('ePar').textContent = ''; $('mPar').textContent = 'Teste enviado só para ti.'; [].forEach.call(botoes, function(x){ x.disabled = false; }); return; }
     ROWS.forEach(function(r){ if (r.id === id) r.par = marca; });
     $('ePar').textContent = ''; $('mPar').textContent = d === 'enviar' ? 'Parabéns enviados aos 4 balcões.' : 'Guardado: não é enviado.'; render();
   }).withFailureHandler(function(err){ $('ePar').textContent = erro(err); [].forEach.call(botoes, function(x){ x.disabled = false; }); })

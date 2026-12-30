@@ -754,7 +754,7 @@ body{background:#2b1f56}
   <button class="tab-btn" data-view="reparacoes">🔧 Reparações F2M-Insurance</button>
   <a class="tab-btn" id="tabPontoSemanal" href="https://script.google.com/a/macros/santogal.pt/s/AKfycbyO6qGb7-i3_n2snKtgFhLXb9pNt_4-cUblcq62nTR4g1AlDPBlbKrO5ddHfOYVQLhf/exec" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📧 Ponto de Situação Semanal</a>
   <a class="tab-btn" id="tabPontoScript" href="https://script.google.com/home/projects/1D59CPL3-vB-FAoy0UIrvmTTunU7_PsyivBgBDnxYWhinm1gxJMKU_14r/edit" target="_blank" rel="noopener" title="Apps Script do Ponto de Situação Semanal" style="text-decoration:none;display:inline-block">⚙️ Script Semanal</a>
-  <a class="tab-btn" id="tab-btnRelGeral" href="#" onclick="return abrirRelatorioGeral()" title="Abre a folha para enviares o Relatório Geral (menu Relatório Geral v2.0)" style="text-decoration:none;display:inline-block">📑 Relatório Geral</a>
+  <a class="tab-btn" id="tab-btnRelGeral" href="https://script.google.com/a/macros/santogal.pt/s/AKfycbyO6qGb7-i3_n2snKtgFhLXb9pNt_4-cUblcq62nTR4g1AlDPBlbKrO5ddHfOYVQLhf/exec?p=geral" target="_blank" rel="noopener" title="Abre a página de envio do Relatório Geral numa janela nova" style="text-decoration:none;display:inline-block">📑 Relatório Geral</a>
 </nav>
 
 <!-- RESUMO Q1 -->
@@ -3451,21 +3451,6 @@ renderProjecao();
 </script>
 <script>
 (function(){if(window.parent===window)return;var b=document.querySelector('.topbar .badge-sim'),t=document.getElementById('tabs');if(b&&t&&!t.querySelector('.badge-sim'))t.appendChild(b.cloneNode(true));})();
-</script>
-<script>
-/* Botão Relatório Geral: abre a folha (menu do Relatório Geral). O link pede-se uma vez e fica só neste browser, porque este repositório é público. */
-function abrirRelatorioGeral(){
-  var k='rg_folha_link', u='';
-  try{u=localStorage.getItem(k)||'';}catch(e){}
-  if(!u){
-    u=(window.prompt('Só desta vez: cola o link da folha GESTÃO VALORES VIATURAS (fica guardado neste browser).')||'').trim();
-    if(!u) return false;
-    if(u.indexOf('https://docs.google.com/spreadsheets/')!==0){ window.alert('Esse não é um link de uma Google Sheet.'); return false; }
-    try{localStorage.setItem(k,u);}catch(e){}
-  }
-  window.open(u,'_blank','noopener');
-  return false;
-}
 </script>
 </body>
 </html>

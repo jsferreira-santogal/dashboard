@@ -752,6 +752,8 @@ body{background:#2b1f56}
   <button class="tab-btn" data-view="projecao">💼 Projeção a Dezembro</button>
   <button class="tab-btn" data-view="pnl">📊 Demonstração de Resultados</button>
   <button class="tab-btn" data-view="reparacoes">🔧 Reparações F2M-Insurance</button>
+  <a class="tab-btn" id="tabPontoSemanal" href="https://script.google.com/a/macros/santogal.pt/s/AKfycbyO6qGb7-i3_n2snKtgFhLXb9pNt_4-cUblcq62nTR4g1AlDPBlbKrO5ddHfOYVQLhf/exec" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📧 Ponto de Situação Semanal</a>
+  <a class="tab-btn" id="tabPontoScript" href="https://script.google.com/home/projects/1D59CPL3-vB-FAoy0UIrvmTTunU7_PsyivBgBDnxYWhinm1gxJMKU_14r/edit" target="_blank" rel="noopener" title="Apps Script do Ponto de Situação Semanal" style="text-decoration:none;display:inline-block">⚙️ Script Semanal</a>
 </nav>
 
 <!-- RESUMO Q1 -->
@@ -1910,7 +1912,7 @@ function renderProjecao(){
   $('pj-table-br').innerHTML=b;
   $('pj-notes').innerHTML=`<b>Pressupostos:</b> a faturação e o resultado contabilístico de Janeiro a Novembro são reais (resultado: ${fmtEUR0(P.resYTD)}); Dezembro parte do valor real de Dezembro de 2025, de cada balcão, com o crescimento do cenário. O resultado de Dezembro é estimado aplicando à sua faturação o rácio resultado/faturação observado: ${(P.r25*100).toFixed(1)}% (Set–Dez 2025), ${(P.rJO*100).toFixed(1)}% (Jul–Nov 2026) e ${(P.rYTD*100).toFixed(1)}% (acumulado Jan–Nov 2026). O resultado <b>sem margem de viaturas</b> retira a repartição de margem da venda de viaturas de frota (conhecida até Outubro, como na Demonstração de Resultados) e assume que em Nov–Dez essa margem pesa como em Jan–Out (${((1-P.shareSem)*100).toFixed(0)}% do resultado). São estimativas, não compromissos.`;
 }
-document.querySelectorAll('.tab-btn').forEach(btn=>{
+document.querySelectorAll('.tab-btn[data-view]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));

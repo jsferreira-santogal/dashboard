@@ -3443,5 +3443,7 @@ renderProjecao();
 <script>
 (function(){if(window.parent===window)return;var b=document.querySelector('.topbar .badge-sim'),t=document.getElementById('tabs');if(b&&t&&!t.querySelector('.badge-sim'))t.appendChild(b.cloneNode(true));})();
 </script>
+<script>/* v2.12 · abrir direto num separador: premios/?ver=pnl ou ?ver=reparacoes */
+(function(){var v=(location.search.match(/[?&]ver=([a-z0-9]+)/)||[])[1];if(!v)return;var b=document.querySelector('.tab-btn[data-view="'+v+'"]');if(b){b.click();window.scrollTo(0,0);}})();</script>
 </body>
 </html>

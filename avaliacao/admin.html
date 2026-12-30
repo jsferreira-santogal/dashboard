@@ -85,6 +85,7 @@ h2{font-size:16px;margin:0 0 10px}
       <button id="bTeste">Enviar teste (só para mim)</button><button id="bTodos">Enviar agora a todos</button>
       <div style="width:100%;margin:0"><span class="msg" id="mRes" style="min-height:0;margin:0"></span><span class="err" id="eRes" style="min-height:0;margin:0"></span></div>
     </div>
+    <div class="box" id="parBox" hidden style="border:2px solid var(--star)"><h2>🏆 Parabéns por enviar <span class="muted" id="nPar"></span></h2><div id="parLista"></div><div class="msg" id="mPar"></div><div class="err" id="ePar"></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="box">
       <div class="bar" style="margin-bottom:6px"><h2 style="margin:0;flex:1">📈 Volume de avaliações</h2><select id="vAno"></select></div>
@@ -139,7 +140,7 @@ function carregaExtra(html){
   scripts.forEach(function(s){ try { (new Function(s.textContent))(); } catch (e) { console.error(e); } });
 }
 $('logo').src = MEDIA.logo;
-var VERSAO_PAINEL = '2.4';
+var VERSAO_PAINEL = '2.5';
 function poeVersao(t){ $('ver').textContent = t; $('verTopo').textContent = t; }
 poeVersao('Painel ' + VERSAO_PAINEL);
 
@@ -253,8 +254,41 @@ function volume(){
     MES3[agora.getMonth()] + ' até hoje: <b>' + mesN + '</b> ' + txt(mesN, mesA) + ' vs ' + MES3[(agora.getMonth() + 11) % 12] + ' até dia ' + dia + ' (' + mesA + ')';
 }
 
+var PEDIDO = new URLSearchParams(location.search).get('parabens') || '';
+function parabens(){
+  var lista = ROWS.filter(function(r){ return r.parOk && !r.par; }).sort(function(a, b){ return (b.id === PEDIDO) - (a.id === PEDIDO) || b.t - a.t; });
+  var pedido = PEDIDO ? ROWS.filter(function(r){ return r.id === PEDIDO; })[0] : null;
+  $('parBox').hidden = !lista.length && !PEDIDO;
+  $('nPar').textContent = '(' + lista.length + ')';
+  var aviso = '';
+  if (PEDIDO && !lista.some(function(r){ return r.id === PEDIDO; }))
+    aviso = '<p class="muted">A avaliação deste email ' + (pedido && pedido.par ? 'já está tratada: <b>' + esc(pedido.par) + '</b>.' : 'não está disponível para envio.') + '</p>';
+  $('parLista').innerHTML = aviso + (lista.length ? lista.map(function(r){
+    var b = CFG.balcoes[r.b] ? CFG.balcoes[r.b].nome : r.b, foto = MEDIA.fotos[r.c];
+    return '<div class="bar" style="padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap">' +
+      (foto ? '<img src="' + foto + '" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--star)">' : '') +
+      '<div style="flex:1;min-width:200px"><b>' + esc(r.cn) + '</b> · ' + esc(b) + ' · <span class="st">' + n1(r.m) + ' ★</span> <span class="muted">' + new Date(r.t).toLocaleDateString('pt-PT') + '</span><br><i>“' + esc(r.com) + '”</i> <span class="muted">— ' + esc(r.nome.split(' ')[0]) + '</span></div>' +
+      '<button class="pri pb" data-id="' + esc(r.id) + '" data-d="enviar" style="background:var(--ok);border-color:var(--ok)">✅ Enviar aos 4 balcões</button>' +
+      '<button class="pb" data-id="' + esc(r.id) + '" data-d="nao">✖ Não enviar</button></div>';
+  }).join('') : '<p class="muted">Não há parabéns por enviar.</p>');
+}
+$('parLista').onclick = function(e){
+  var b = e.target.closest('.pb'); if (!b) return;
+  var id = b.getAttribute('data-id'), d = b.getAttribute('data-d');
+  if (!confirm(d === 'enviar' ? 'Enviar os parabéns aos 4 balcões?' : 'Não enviar esta avaliação? Sai da lista.')) return;
+  var botoes = $('parLista').querySelectorAll('.pb');
+  [].forEach.call(botoes, function(x){ x.disabled = true; });
+  $('mPar').textContent = ''; $('ePar').textContent = d === 'enviar' ? 'A enviar…' : 'A guardar…';
+  google.script.run.withSuccessHandler(function(marca){
+    ROWS.forEach(function(r){ if (r.id === id) r.par = marca; });
+    $('ePar').textContent = ''; $('mPar').textContent = d === 'enviar' ? 'Parabéns enviados aos 4 balcões.' : 'Guardado: não é enviado.'; render();
+  }).withFailureHandler(function(err){ $('ePar').textContent = erro(err); [].forEach.call(botoes, function(x){ x.disabled = false; }); })
+    .adminParabens(codigo, id, d);
+};
+
 var MAX_LISTA = 10, verOcultas = false;
 function render(){
+  parabens();
   var todas = filtrar(), rows = semTestes(todas), ids = Object.keys(CFG.balcoes), fb = $('fb').value, fr = $('fr').value;
   var h = '';
   ids.concat(['_t']).forEach(function(id){

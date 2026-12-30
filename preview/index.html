@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preview · Deluxe sem scroll</title></head><body style="background:#1e0046;color:#fff;font:16px system-ui;padding:40px">A carregar o preview…
+<script>
+fetch('../index.html?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  var i=t.lastIndexOf('</body>');
+  t=t.slice(0,i)+'<script src="preview/semscroll.js?v=2"><\/script>'+t.slice(i);
+  t=t.replace(/<head>/i,'<head><base href="../">');
+  document.open();document.write(t);document.close();
+});
+</script></body></html>

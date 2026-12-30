@@ -3062,7 +3062,7 @@ async function copyShareText(kind, btn){
 const REP_DESTINATARIOS=['mstaborda@santogal.pt','macosta@santogal.pt','grtavares@santogal.pt','dcmartins@santogal.pt','cldias@santogal.pt'];
 function openGmailShare(kind){
   const subject = emailTitle(kind==='pnl' ? 'pnl' : 'rep');
-  const para = kind==='pnl' ? '' : '&to='+encodeURIComponent(REP_DESTINATARIOS.join(','));
+  const para = '&to='+encodeURIComponent(kind==='pnl' ? 'jsferreira@santogal.pt' : REP_DESTINATARIOS.join(','));  // Demonstração de Resultados: vai sempre primeiro para o Marco
   window.open('https://mail.google.com/mail/?view=cm&fs=1'+para+'&su='+encodeURIComponent(subject), '_blank');
 }
 

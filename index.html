@@ -440,6 +440,7 @@ body::before{background:radial-gradient(ellipse 70% 50% at 100% 0%,rgba(47,203,1
       <button class="nb" onclick="showPanel('comp',this)"><span class="nd" style="background:linear-gradient(135deg,#2fcb8c,#1f5fe0)"></span>Comparador anos</button>
       <button class="nb nb-prem" onclick="showPanel('premios',this)"><span class="nd" style="background:linear-gradient(135deg,#f5c842,#8b5cf6)"></span>🏆 Prémios 2026</button>
       <a class="nb" id="nbPontoSemanal" href="https://script.google.com/a/macros/santogal.pt/s/AKfycbyO6qGb7-i3_n2snKtgFhLXb9pNt_4-cUblcq62nTR4g1AlDPBlbKrO5ddHfOYVQLhf/exec" target="_blank" rel="noopener" title="Abre o Ponto de Situação Semanal numa janela nova" style="text-decoration:none;display:inline-flex;align-items:center">📧 Ponto Semanal</a>
+      <a class="nb" id="nbRelGeral" href="#" onclick="return abrirRelatorioGeral()" title="Abre a folha para enviares o Relatório Geral (menu Relatório Geral v2.0)" style="text-decoration:none;display:inline-flex;align-items:center">📑 Relatório Geral</a>
     </div>
     <div class="tb-r">
       <div class="tb-pill"><span class="tbdot"></span><span class="tb-fn" id="tbf">GSheets · 09/07 11:27</span><span class="tb-updated" id="tbUpd">⟳ 8m33s</span></div>
@@ -1524,7 +1525,7 @@ function premEnsureLoaded(){
   if(!f||f.getAttribute('src')) return;
   var ld=document.getElementById('premLoad');
   f.addEventListener('load',function(){if(ld) ld.style.display='none';});
-  f.setAttribute('src','premios/index.html?v=20261230d'); /* mudar o v= sempre que o Prémios mudar, para o browser não usar uma cópia antiga */
+  f.setAttribute('src','premios/index.html?v=20261230e'); /* mudar o v= sempre que o Prémios mudar, para o browser não usar uma cópia antiga */
 }
 
 // ── Dados ao dia para o Prémios 2026 ──
@@ -2130,5 +2131,20 @@ function setYear(y,btn){
     var db=document.getElementById('db');if(db)db.classList.remove('comp-mode');
     return _id(d,label);};
 })();
+</script>
+<script>
+/* Botão Relatório Geral: abre a folha (menu do Relatório Geral). O link pede-se uma vez e fica só neste browser, porque este repositório é público. */
+function abrirRelatorioGeral(){
+  var k='rg_folha_link', u='';
+  try{u=localStorage.getItem(k)||'';}catch(e){}
+  if(!u){
+    u=(window.prompt('Só desta vez: cola o link da folha GESTÃO VALORES VIATURAS (fica guardado neste browser).')||'').trim();
+    if(!u) return false;
+    if(u.indexOf('https://docs.google.com/spreadsheets/')!==0){ window.alert('Esse não é um link de uma Google Sheet.'); return false; }
+    try{localStorage.setItem(k,u);}catch(e){}
+  }
+  window.open(u,'_blank','noopener');
+  return false;
+}
 </script>
 </body></html>

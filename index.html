@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Dashboard Deluxe 2.18 (dados v2.4) · 01/01/2027 · vários balcões nos botões de cima · anos anteriores sempre com botão · 2026 completo depois da passagem de ano · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
+<!-- Dashboard Deluxe 2.19 (dados v2.4) · 01/01/2027 · abre com os dados de 2027 do Google (2025 fechado) · vários balcões nos botões de cima · anos anteriores sempre com botão · 2026 completo depois da passagem de ano · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
 <!-- saved from url=(0048)https://jsferreira-santogal.github.io/dashboard/ -->
 <html lang="pt"><head>
 <script>/* Abrir de novo entra no Deluxe; o refresh fica onde estavas. O separador já não vai no endereço (#premios), por isso marcadores e histórico abrem sempre no Deluxe. */
@@ -1990,9 +1990,26 @@ function setYear(y,btn){
     if(sl){sl.m.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});
       if(sl.b.length>1)escolheBalcoes(sl.b);else if(IDS.indexOf(sl.panel)>=0){S.balc=new Set([BL[IDS.indexOf(sl.panel)]]);showPanel(sl.panel);}}
   }
+  /* v2.19: a partir de 2027 o Google Sheets já só envia 2026 e 2027. O 2025 é um ano fechado:
+     usa-se o que está guardado no Deluxe (bate ao cêntimo com a folha de comparação). */
+  function completa2025(d){
+    var falta=BL.some(function(b){return d.data[b]&&d.data[b].m26&&!d.data[b].m25;});
+    if(!falta)return false;
+    BL.forEach(function(b){if(d.data[b]&&!d.data[b].m25)d.data[b].m25=JSON.parse(JSON.stringify(EMBEDDED.data[b].m25));});
+    return true;
+  }
+  /* na vista de 2026, os totais de packs do Google "25" são os de 2026 (ano anterior a 2027) */
+  function packs2026(d){
+    var n={};BL.forEach(function(b){var g=(d.packs||{})[b]||{},e=(EMBEDDED.packs||{})[b]||{},o={};
+      ['val','smart','relax','courtesy','seg','vmed'].forEach(function(f){o[f]=g[f+'25'];o[f+'25']=e[f+'25'];});n[b]=o;});
+    d.packs=n;
+    var c=d.comparador&&d.comparador.anos||[],a=c.filter(function(x){return +x.ano===2025;})[0];
+    d.fat2025_anual=a?+a.fat:EMBEDDED.fat2025_anual;
+  }
   function preparaAnos(d){
     if(!d||!d.data)return d;
-    var yb=escolheAno(d);ULT=2026;for(var u=new Date().getFullYear();u>2026;u--){if(temAno(d,u)){ULT=u;break;}}window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
+    var sem25=completa2025(d);
+    var yb=escolheAno(d);if(sem25&&yb===2026)packs2026(d);ULT=2026;for(var u=new Date().getFullYear();u>2026;u--){if(temAno(d,u)){ULT=u;break;}}window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
     if(yb===2026){acertaPacks(d);return d;}
     var nd={},tot=0;
     BL.forEach(function(b){var r=d.data[b];nd[b]={m25:r[k(yb-1)],m26:r[k(yb)]};
@@ -2039,17 +2056,19 @@ function setYear(y,btn){
     d=preparaAnos(d);
     var ini=function(a,b){_init(a,b);botoesAno();if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);
       var pl=document.querySelector('.tb-pill');if(pl)pl.title='Dados do Google Sheets: '+(verD||'versão antiga (sem número)')+' · anos '+window.ANO_ANT+' e '+window.ANO_ATUAL;};
+    /* se algo falhar a abrir, diz porquê em vez de ficar parado nos 100% */
+    function abre(a,b){try{ini(a,b);}catch(e){var t=document.getElementById('lm');if(t)t.textContent='⚠ Não foi possível abrir: '+e.message;throw e;}}
     if(rf){
       if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);
       var est=rfEstado;
       setTimeout(function(){
-        ini(d,label);
+        abre(d,label);
         repoe(est);
         setTimeout(rfFecha,200);
       },250);
       return;
     }
-    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){ini(d,label);cur=0;},250);}
+    if(upVisivel()){para();cur=100;pinta(100);setTimeout(function(){abre(d,label);cur=0;},250);}
     else{var e2=guarda();ini(d,label);repoe(e2);}
   };
   var lb=document.getElementById('lb');
@@ -2204,5 +2223,5 @@ function setYear(y,btn){
     return _id(d,label);};
 })();
 </script>
-<script src="semscroll.js?v=2.18"></script>
+<script src="semscroll.js?v=2.19"></script>
 </body></html>

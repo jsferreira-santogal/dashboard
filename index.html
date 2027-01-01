@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Dashboard Deluxe 2.15 (dados v2.4) · 30/12/2026 · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
+<!-- Dashboard Deluxe 2.16 (dados v2.4) · 01/01/2027 · 2026 completo depois da passagem de ano · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
 <!-- saved from url=(0048)https://jsferreira-santogal.github.io/dashboard/ -->
 <html lang="pt"><head>
 <script>/* Abrir de novo entra no Deluxe; o refresh fica onde estavas. O separador já não vai no endereço (#premios), por isso marcadores e histórico abrem sempre no Deluxe. */
@@ -532,7 +532,12 @@ function tick(){
 tick();setInterval(tick,1000);
 function todayStr(){var n=new Date();return pad(n.getDate())+' '+MESES[n.getMonth()]+' '+n.getFullYear();}
 function periodoStr(){
-  if(S.p==='acum'&&S.months.size===0)return '1 Janeiro 2026 a '+todayStr();
+  if(S.p==='acum'&&S.months.size===0){
+    /* v2.16: depois de o ano fechar, o período acaba no último mês com dados e não no dia de hoje */
+    if((window.ANO_ATUAL||2026)===2026&&new Date().getFullYear()>2026&&S.data){var ms=getM(),i=MK.indexOf(ms[ms.length-1]);
+      return '1 Janeiro 2026 a '+new Date(2026,i+1,0).getDate()+' '+MESES[i]+' 2026';}
+    return '1 Janeiro 2026 a '+todayStr();
+  }
   if(S.months.size>0)return MK.filter(function(m){return S.months.has(m);}).map(function(m){return MSL[MK.indexOf(m)];}).join('+')+' 2026';
   return ML[MK.indexOf(S.p)]+' 2026';
 }
@@ -567,6 +572,7 @@ function detectPartialMonth(){
 function updateWarnBadge(){
   // Remove existing badges
   document.querySelectorAll('.warn-badge').forEach(function(el){el.remove();});
+  if((window.ANO_ATUAL||2026)<new Date().getFullYear()) return;
   var partial=detectPartialMonth();
   if(!partial) return;
   var mLabel=MSL[MK.indexOf(partial)];
@@ -1899,9 +1905,14 @@ function setYear(y,btn){
      e o ano atual em "m26"; os textos no ecrã é que mostram os anos certos. Para ver antes do tempo: ?ano=2027 no endereço. */
   window.ANO_ATUAL=2026;window.ANO_ANT=2025;S.raw=null;
   function k(y){return 'm'+String(y).slice(-2);}
+  /* v2.16: um ano novo só passa a ser o principal quando já tiver faturação (folha vazia não conta) */
+  function temAno(d,y){
+    if(!d||!d.data||!BL.every(function(b){return d.data[b]&&d.data[b][k(y)]&&d.data[b][k(y-1)];}))return false;
+    return BL.some(function(b){return MK.some(function(m){var r=d.data[b][k(y)][m];return r&&+r.fat>0;});});
+  }
   function escolheAno(d){
     var hoje=new Date().getFullYear(),f=(location.search.match(/[?&]ano=(\d{4})/)||[])[1],alvo=f?+f:hoje;
-    var tem=function(y){return d&&d.data&&BL.every(function(b){return d.data[b]&&d.data[b][k(y)]&&d.data[b][k(y-1)];});};
+    var tem=function(y){return temAno(d,y);};
     for(var y=alvo;y>2026;y--){if(tem(y))return y;}
     return 2026;
   }
@@ -1919,9 +1930,26 @@ function setYear(y,btn){
             MK.forEach(function(m,i){if(Y[m])Y[m][f]=fl[i];});});});});
     }catch(e){}
   }
+  /* v2.16: carregar em "2026" mostra sempre o 2026 inteiro (contra 2025), mesmo depois de 2027 ter dados. */
+  var HA27=false;
+  function irAno(a){try{sessionStorage.setItem('deluxeAno',a);}catch(e){}
+    var q=location.search.replace(/[?&]ano=\d{4}/,'').replace(/^&/,'?');
+    if(a)q+=(q?'&':'?')+'ano='+a;
+    location.href=location.pathname+q;}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.pb[data-y="2025"]');
+    if(b&&window.ANO_ATUAL===2027){e.stopPropagation();e.preventDefault();irAno('2026');}
+  },true);
+  function botoesAno(){
+    var ref=document.querySelector('.pb[data-y="2026"]');if(!ref)return;
+    if(window.ANO_ATUAL===2026&&HA27&&!document.getElementById('bt2027')){var v=document.createElement('button');v.id='bt2027';v.className='pb';v.textContent='Ver 2027';
+      v.onclick=function(){irAno('');};ref.parentNode.insertBefore(v,ref.nextSibling);}
+    var a;try{a=sessionStorage.getItem('deluxeAno');sessionStorage.removeItem('deluxeAno');}catch(e){}
+    if(a==='2026'&&window.ANO_ATUAL===2026)ref.click();
+  }
   function preparaAnos(d){
     if(!d||!d.data)return d;
-    var yb=escolheAno(d);window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
+    var yb=escolheAno(d);HA27=temAno(d,2027);window.ANO_ATUAL=yb;window.ANO_ANT=yb-1;S.raw=d.data;
     if(yb===2026){acertaPacks(d);return d;}
     var nd={},tot=0;
     BL.forEach(function(b){var r=d.data[b];nd[b]={m25:r[k(yb-1)],m26:r[k(yb)]};
@@ -1966,7 +1994,7 @@ function setYear(y,btn){
   initData=function(d,label){
     var verD=d&&d._meta&&d._meta.versao;
     d=preparaAnos(d);
-    var ini=function(a,b){_init(a,b);if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);
+    var ini=function(a,b){_init(a,b);botoesAno();if(window.ANO_ATUAL!==2026&&dbEl)trataNo(dbEl);
       var pl=document.querySelector('.tb-pill');if(pl)pl.title='Dados do Google Sheets: '+(verD||'versão antiga (sem número)')+' · anos '+window.ANO_ANT+' e '+window.ANO_ATUAL;};
     if(rf){
       if(rfTm){clearInterval(rfTm);rfTm=null;}rfCur=100;rfPinta(100);
@@ -2133,5 +2161,5 @@ function setYear(y,btn){
     return _id(d,label);};
 })();
 </script>
-<script src="semscroll.js?v=2.15"></script>
+<script src="semscroll.js?v=2.16"></script>
 </body></html>

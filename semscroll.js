@@ -1,4 +1,4 @@
-/* Dashboard Deluxe 2.15 · 30/12/2026 · tudo numa página que desce, no computador e no telemóvel; nada para os lados. */
+/* Dashboard Deluxe 2.16 · 01/01/2027 · tudo numa página que desce, no computador e no telemóvel; nada para os lados. */
 (function(){
 var db=document.getElementById('db');if(!db)return;
 var main=db.querySelector('.main'),tel=matchMedia('(max-width:899px),(max-height:500px)').matches;

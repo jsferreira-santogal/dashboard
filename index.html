@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Dashboard Deluxe 2.17 (dados v2.4) · 01/01/2027 · anos anteriores sempre com botão · 2026 completo depois da passagem de ano · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
+<!-- Dashboard Deluxe 2.18 (dados v2.4) · 01/01/2027 · vários balcões nos botões de cima · anos anteriores sempre com botão · 2026 completo depois da passagem de ano · Sem scroll no computador e no telemóvel · Prémios abre direto num separador · Prémios com botão para o Deluxe · Prémios abre sem ecrã de entrada · + Fecho do Mês Geral · Relatório Geral abre a página de envio · + botão Relatório Geral · 23/12/2026 · Free2Move Rent Santogal · + Comparador anos (variação do ano em curso a partir de Dezembro) -->
 <!-- saved from url=(0048)https://jsferreira-santogal.github.io/dashboard/ -->
 <html lang="pt"><head>
 <script>/* Abrir de novo entra no Deluxe; o refresh fica onde estavas. O separador já não vai no endereço (#premios), por isso marcadores e histórico abrem sempre no Deluxe. */
@@ -946,6 +946,8 @@ function mkRk(defs,activeB){
 
 // ── GRUPO ──
 function buildGrupo(){
+  /* v2.18: a vista de grupo usa só os balcões escolhidos (nenhum escolhido = os 4) */
+  const BL=balcoesEscolhidos();
   var activeMths=getM();
   var s25=S.y!=='2026',s26=S.y!=='2025';
   function tot(yr){
@@ -968,8 +970,8 @@ function buildGrupo(){
     fatSeg:gS(T25,'fat_seg')};
   g26.mdia=g26.contr?g26.dias/g26.contr:0; g25.mdia=g25.contr?g25.dias/g25.contr:0;
   g26.pen=g26.contr?g26.seg/g26.contr:0;   g25.pen=g25.contr?g25.seg/g25.contr:0;
-  g26.ocup=T26.reduce(function(s,t){return s+t.ocup;},0)/4;
-  g25.ocup=T25.reduce(function(s,t){return s+t.ocup;},0)/4;
+  g26.ocup=T26.reduce(function(s,t){return s+t.ocup;},0)/BL.length;
+  g25.ocup=T25.reduce(function(s,t){return s+t.ocup;},0)/BL.length;
 
   // Pack aggregates 2026 and 2025
   var pkG={smart:0,relax:0,courtesy:0,val:0};
@@ -991,7 +993,7 @@ function buildGrupo(){
   var pgP26=pgF26/pN*12;
   var pgP25=pgF25/pN*12;
   var pgVf=(pgP26/(pgP25||1)-1)*100;
-  var fat25anual=S.fat2025_anual||1165845.37;
+  var fat25anual=BL.length===4?(S.fat2025_anual||1165845.37):BL.reduce(function(s,b){return s+MK.reduce(function(a,m){var r=S.data[b].m25[m];return a+(r?+r.fat||0:0);},0);},0);
   var pgObj=fat25anual*1.10;
   var pgAbove=pgP26>=pgObj;
   function projKpi(label,val,sub,c,badge){
@@ -1015,7 +1017,7 @@ function buildGrupo(){
 
   // Seguros por balcão — sempre visível
   var kBalSeg = '<div class="seg-row-label">Seguros · Nº &amp; Fat.</div>'
-    + '<div class="kr" style="grid-template-columns:repeat(4,1fr);margin-top:6px">'
+    + '<div class="kr" style="grid-template-columns:repeat('+BL.length+',1fr);margin-top:6px">'
     + BL.map(function(b,i){
         var s26=T26[i].seg, s25=T25[i].seg;
         var f26=T26[i].fat_seg, f25=T25[i].fat_seg;
@@ -1071,9 +1073,9 @@ function buildGrupo(){
     {t:'🏠 APV Interno',fn:function(b){return sumB(b,'m26','apv');},fmt:fE},
     {t:'💳 HiPay/Stripe',fn:function(b){return sumB(b,'m26','stripe');},fmt:fE},
     {t:'📋 Nº Seguros',fn:function(b){return sumB(b,'m26','seg');},fmt:function(v){return v.toFixed(0)+' seg';}},
-    {t:'💊 Smart (nº)',fn:function(b){return S.packs[b]?S.packs[b].smart||0:0;},fmt:function(v){return v.toFixed(0);}},
-    {t:'💊 Relax (nº)',fn:function(b){return S.packs[b]?S.packs[b].relax||0:0;},fmt:function(v){return v.toFixed(0);}},
-    {t:'💶 Fat. Seguros',fn:function(b){return S.packs[b]?S.packs[b].val||0:0;},fmt:fE},
+    {t:'💊 Smart (nº)',fn:function(b){return sumB(b,'m26','smart');},fmt:function(v){return v.toFixed(0);}},
+    {t:'💊 Relax (nº)',fn:function(b){return sumB(b,'m26','relax');},fmt:function(v){return v.toFixed(0);}},
+    {t:'💶 Fat. Seguros',fn:function(b){return sumB(b,'m26','fat_seg');},fmt:fE},
     {t:'📅 Dias Aluguer',fn:function(b){return sumB(b,'m26','dias');},fmt:function(v){return v.toFixed(0)+' d';}},
     {t:'👥 Contratos',fn:function(b){return sumB(b,'m26','contr');},fmt:function(v){return v.toFixed(0);}},
     {t:'🏠 Taxa Ocupação',fn:function(b){return ocupB(b,'m26')*100;},fmt:function(v){return fN(v,2)+'%';}},
@@ -1130,11 +1132,11 @@ function buildGrupo(){
     +'</tr>';
 
   document.getElementById('p-grupo').innerHTML=
-    '<div class="stag" style="margin-top:4px">Grupo · 4 Balcões</div>'
+    '<div class="stag" style="margin-top:4px">'+(BL.length===4?'Grupo · 4 Balcões':BL.length+' balcões · '+BL.join(' + '))+'</div>'
     +'<div class="sti">Dashboard Consolidado</div>'
     +'<div class="ssub"><span class="pdyn">'+pTxt+'</span></div>'
     +'<div class="legbar">'+BL.map(function(b){return '<div class="legi"><div class="legsq" style="background:'+COL[b].c26+'"></div>'+b+' 2026</div><div class="legi"><div class="legsq" style="background:'+COL[b].c25+'"></div>'+b+' 2025</div>';}).join('')+'</div>'
-    +'<div class="kr" style="grid-template-columns:repeat(4,1fr)">'+kBal+'</div>'
+    +'<div class="kr" style="grid-template-columns:repeat('+BL.length+',1fr)">'+kBal+'</div>'
     +kBalSeg
     +'<div class="kr" style="grid-template-columns:repeat(6,1fr)">'+kGrp+'</div>'
     +'<div class="sdiv"></div>'
@@ -1191,7 +1193,7 @@ function buildGrupo(){
     +'<div class="rkg">'+mkRk(rkDefs,null)+'</div>'
     +'<div class="sdiv"></div>'
     +'<div class="stag">Tabela Resumo</div><div style="height:6px"></div>'
-    +'<div class="tbox"><div class="tbh"><h4>Comparação 4 Balcões + Total</h4><span><span class="pdyn">'+pTxt+'</span></span></div>'
+    +'<div class="tbox"><div class="tbh"><h4>Comparação '+BL.length+' Balcões + Total</h4><span><span class="pdyn">'+pTxt+'</span></span></div>'
     +'<div class="tsc"><table><thead>'+thead+'</thead><tbody>'+tRows+totRow+'</tbody></table></div></div>'
     ;
 
@@ -1348,9 +1350,9 @@ function buildBalcao(b){
     {t:'🏠 APV Interno',fn:function(x){return sumB(x,'m26','apv');},fmt:fE},
     {t:'💳 HiPay/Stripe',fn:function(x){return sumB(x,'m26','stripe');},fmt:fE},
     {t:'📋 Nº Seguros',fn:function(x){return sumB(x,'m26','seg');},fmt:function(v){return v.toFixed(0)+' seg';}},
-    {t:'💊 Smart',fn:function(x){return S.packs[x]?S.packs[x].smart||0:0;},fmt:function(v){return v.toFixed(0);}},
-    {t:'💊 Relax',fn:function(x){return S.packs[x]?S.packs[x].relax||0:0;},fmt:function(v){return v.toFixed(0);}},
-    {t:'💶 Fat. Seguros',fn:function(x){return S.packs[x]?S.packs[x].val||0:0;},fmt:fE},
+    {t:'💊 Smart',fn:function(x){return sumB(x,'m26','smart');},fmt:function(v){return v.toFixed(0);}},
+    {t:'💊 Relax',fn:function(x){return sumB(x,'m26','relax');},fmt:function(v){return v.toFixed(0);}},
+    {t:'💶 Fat. Seguros',fn:function(x){return sumB(x,'m26','fat_seg');},fmt:fE},
     {t:'📅 Dias Aluguer',fn:function(x){return sumB(x,'m26','dias');},fmt:function(v){return v.toFixed(0)+' d';}},
     {t:'👥 Contratos',fn:function(x){return sumB(x,'m26','contr');},fmt:function(v){return v.toFixed(0);}},
     {t:'🏠 Ocupação',fn:function(x){return ocupB(x,'m26')*100;},fmt:function(v){return fN(v,2)+'%';}},
@@ -1503,6 +1505,34 @@ function rebuildCurrent(){
   else buildBalcao(BL[IDS.indexOf(S.panel)]);
   updateLabels();
 }
+/* ── v2.18: os botões dos balcões somam-se, como os dos meses. Carregar outra vez retira; "Grupo" volta aos 4. ── */
+function balcoesEscolhidos(){return S.balc&&S.balc.size>1?BL.filter(function(b){return S.balc.has(b);}):BL;}
+function marcaBalcoes(){
+  if(!S.balc||!S.balc.size||['premios','contab','comp'].indexOf(S.panel)>=0)return;
+  document.querySelectorAll('.tnav .nb').forEach(function(x){x.classList.remove('active');});
+  IDS.forEach(function(id,i){if(S.balc.has(BL[i])){var x=document.querySelector('.tnav .nb[onclick*="\''+id+'\'"]');if(x)x.classList.add('active');}});
+}
+function escolheBalcoes(lista){
+  if(lista.length>=BL.length)lista=[];
+  S.balc=new Set(lista);
+  var id=lista.length===1?IDS[BL.indexOf(lista[0])]:'grupo';
+  showPanel(id);
+  if(S.data){if(id==='grupo')buildGrupo();else buildBalcao(lista[0]);updateLabels();}
+  marcaBalcoes();
+}
+document.addEventListener('click',function(e){
+  var x=e.target.closest&&e.target.closest('.tnav button.nb');if(!x)return;
+  var m=(x.getAttribute('onclick')||'').match(/showPanel\('([a-z]+)'/);if(!m)return;
+  var i=IDS.indexOf(m[1]);
+  if(i<0&&m[1]!=='grupo')return; /* Dem. Resultados, Comparador e Prémios ficam como estavam */
+  e.stopPropagation();e.preventDefault();
+  if(m[1]==='grupo'){escolheBalcoes([]);return;}
+  var atual=new Set(S.balc||[]);
+  /* vindo de outro separador, mostra o que já estava escolhido mais o balcão carregado */
+  var noutro=['premios','contab','comp'].indexOf(S.panel)>=0;
+  if(atual.has(BL[i])&&!noutro)atual.delete(BL[i]);else atual.add(BL[i]);
+  escolheBalcoes(BL.filter(function(b){return atual.has(b);}));
+},true);
 function showPanel(id,btn){
   if(!btn) btn=document.querySelector('.tnav .nb[onclick*="\''+id+'\'"]');
   var db=document.getElementById('db');
@@ -1522,6 +1552,7 @@ function showPanel(id,btn){
   db.classList.remove('prem-mode');
   premSetHash(false);
   S.panel=id;updateLabels();
+  setTimeout(marcaBalcoes,0);
   if(id==='contab') buildContabPanel();
 }
 
@@ -1862,12 +1893,14 @@ function setYear(y,btn){
   function para(){if(tm){clearInterval(tm);tm=null;}}
   var _pg=pg;
   var rf=null,rfCur=0,rfTm=null,rfEstado=null;
-  function guarda(){return {panel:S.panel,p:S.p,months:Array.from(S.months||[]),y:window.scrollY};}
+  function guarda(){return {panel:S.panel,p:S.p,months:Array.from(S.months||[]),y:window.scrollY,balc:Array.from(S.balc||[]),ano:S.y};}
   function repoe(est){
     try{
       if(!est)return;
       if(est.panel&&est.panel!=='grupo'&&est.panel!=='premios'&&document.getElementById('p-'+est.panel))showPanel(est.panel);
       if(est.p==='custom'&&est.months.length){est.months.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});}
+      if(est.balc&&est.balc.length>1)escolheBalcoes(est.balc);
+      var ab=est.ano&&document.querySelector('.pb[data-y="'+est.ano+'"]');if(ab&&S.y!==est.ano)setYear(est.ano,ab);
       window.scrollTo(0,est.y||0);
     }catch(e){}
   }
@@ -1934,7 +1967,7 @@ function setYear(y,btn){
      Para ver o ano P abre-se a vista de P (2025 vê-se dentro da vista de 2026). */
   var ULT=2026;
   function irAno(p){var vista=Math.max(p,2026);
-    try{sessionStorage.setItem('deluxeAno',String(p));}catch(e){}
+    try{sessionStorage.setItem('deluxeAno',String(p));sessionStorage.setItem('deluxeSel',JSON.stringify({m:Array.from(S.months),b:Array.from(S.balc||[]),panel:S.panel}));}catch(e){}
     var q=location.search.replace(/[?&]ano=\d{4}/,'').replace(/^&/,'?');
     if(vista!==ULT)q+=(q?'&':'?')+'ano='+vista;
     location.href=location.pathname+q;}
@@ -1953,6 +1986,9 @@ function setYear(y,btn){
     for(var q=window.ANO_ATUAL+1;q<=ULT;q++)novo(q,depois);
     var a;try{a=+sessionStorage.getItem('deluxeAno');sessionStorage.removeItem('deluxeAno');}catch(e){}
     if(a&&Math.max(a,2026)===window.ANO_ATUAL)(a===window.ANO_ATUAL?ref:ant).click();
+    var sl;try{sl=JSON.parse(sessionStorage.getItem('deluxeSel'));sessionStorage.removeItem('deluxeSel');}catch(e){}
+    if(sl){sl.m.forEach(function(m){var b=document.querySelector('.pb[data-p="'+m+'"]');if(b&&!S.months.has(m))toggleM(m,b);});
+      if(sl.b.length>1)escolheBalcoes(sl.b);else if(IDS.indexOf(sl.panel)>=0){S.balc=new Set([BL[IDS.indexOf(sl.panel)]]);showPanel(sl.panel);}}
   }
   function preparaAnos(d){
     if(!d||!d.data)return d;
@@ -2168,5 +2204,5 @@ function setYear(y,btn){
     return _id(d,label);};
 })();
 </script>
-<script src="semscroll.js?v=2.17"></script>
+<script src="semscroll.js?v=2.18"></script>
 </body></html>
